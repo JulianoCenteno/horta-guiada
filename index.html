@@ -171,6 +171,39 @@ details.faq p { padding: 0 1rem 1rem; }
 .total { font-size: 1.25rem; }
 
 .demo { background: var(--tinta); color: var(--sol); text-align: center; font-size: 0.8rem; font-weight: 700; padding: 0.35rem; }
+/* ---- 2 planos + pop-up (iguais aos da página direta site/) ---- */
+.planos { display: flex; flex-direction: column; gap: 1rem; }
+.plano { position: relative; background: var(--cartao); border: 2px solid var(--linha); border-radius: 20px; padding: 1.3rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.plano.destaque { border: 3px solid var(--folha); box-shadow: 0 10px 30px rgba(19,74,39,0.14); }
+.plano .fita { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--folha); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 0.3rem 0.9rem; border-radius: 999px; }
+.plano h3 { font-size: 1.35rem; text-align: center; }
+.plano .preco .por { font-size: 2.8rem; }
+.plano .preco .por small { font-size: 1.1rem; }
+.plano .preco .cent { font-size: 1.5rem; }
+.lista-plano { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.97rem; }
+.lista-plano li { display: grid; grid-template-columns: 26px 1fr; gap: 0.55rem; align-items: start; }
+.lista-plano li::before { content: ""; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: var(--folha) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.lista-plano li.nao { color: var(--tinta-suave); text-decoration: line-through; text-decoration-color: rgba(68,84,74,0.5); }
+.lista-plano li.nao::before { background: #E4E9E5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2344544A' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.lista-plano li.bonus-l::before { background-color: var(--sol); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316231A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11h16v9H4zM2.5 7h19v4h-19zM12 7v13M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z'/%3E%3C/svg%3E"); }
+.plano .btn.secundario { border-color: var(--tinta-suave); color: var(--tinta); }
+
+.capas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; }
+.capas img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; border: 1px solid var(--linha); background: #fff; }
+
+/* Pop-up do desconto */
+.fundo-popup { position: fixed; inset: 0; background: rgba(22,35,26,0.62); z-index: 50; display: none; align-items: flex-end; justify-content: center; padding: 0.8rem; }
+.fundo-popup.aberto { display: flex; animation: aparece 0.2s ease-out; }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+.popup { background: var(--cartao); border-radius: 22px; max-width: 520px; width: 100%; max-height: calc(100vh - 1.6rem); overflow-y: auto; padding: 1.4rem 1.15rem 1.1rem; display: flex; flex-direction: column; gap: 0.85rem; border-top: 8px solid var(--sol); animation: sobe 0.25s ease-out; }
+@keyframes sobe { from { transform: translateY(40px); } to { transform: none; } }
+.popup h2 { text-align: center; font-size: 1.5rem; }
+.popup .capas { margin: 0 auto; max-width: 320px; }
+.popup .preco .por { font-size: 3.1rem; }
+.popup .economia { align-self: center; background: var(--alerta); color: #fff; font-weight: 700; padding: 0.3rem 0.9rem; border-radius: 999px; font-size: 0.92rem; }
+.aviso-teste { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 0.8rem 1.1rem; border-radius: 12px; z-index: 60; max-width: 92vw; font-size: 0.92rem; display: none; }
+.aviso-teste.mostrar { display: block; }
+
 footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); text-align: center; display: flex; flex-direction: column; gap: 0.4rem; }
 </style>
 </head>
@@ -283,55 +316,86 @@ footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); t
     </div>
 
     <div class="secao" id="oferta">
-      <span class="etiqueta">O que você recebe</span>
-      <h2>Horta Guiada: plano anual</h2>
-      <ul class="lista-check">
-        <li>App com o seu projeto ideal e mais de 10 projetos para escolher</li>
-        <li>Montagem passo a passo, uma etapa por tela, com lista de compras</li>
-        <li>Tarefa do dia, calendário de colheita e lembretes no WhatsApp</li>
-        <li>Calculadora do adubo em colheres e leitura da fitinha de acidez</li>
-        <li>Doutor da Planta: diagnóstico por foto</li>
-        <li>Letra grande, botão "Ouvir" e uma pessoa de verdade para tirar dúvidas</li>
-      </ul>
-      <h3>E mais 5 bônus:</h3>
-      <div class="bonus">
-        <div class="b"><span class="num">Bônus 1</span><div><strong>Horta Sem Abaixar</strong><br><span class="suave pequeno">Projetos na altura da cintura e reservatório que não precisa carregar.</span></div></div>
-        <div class="b"><span class="num">Bônus 2</span><div><strong>Primeira Semana Guiada</strong><br><span class="suave pequeno">Um áudio de 2 minutos para cada dia, do dia 1 ao 7.</span></div></div>
-        <div class="b"><span class="num">Bônus 3</span><div><strong>Cartão do Vendedor</strong><br><span class="suave pequeno">A lista de compras em letra grande para mostrar no balcão da loja.</span></div></div>
-        <div class="b"><span class="num">Bônus 4</span><div><strong>Receitas da Horta</strong><br><span class="suave pequeno">Saladas, sucos verdes e temperos com o que você colher.</span></div></div>
-        <div class="b"><span class="num">Bônus 5</span><div><strong>Clube da Colheita</strong><br><span class="suave pequeno">Grupo de avisos no WhatsApp e uma live mensal de perguntas.</span></div></div>
-      </div>
+      <span class="etiqueta">Escolha o seu plano</span>
+      <h2>Comece a sua horta hoje</h2>
+      <p class="suave">Pagamento único, 12 meses de acesso. Sem mensalidade.</p>
+      <div class="planos" style="margin-top:0.6rem">
+        <article class="plano destaque" aria-labelledby="t-completo">
+          <span class="fita">Recomendado</span>
+          <h3 id="t-completo">Horta Guiada Completo</h3>
+          <div class="preco"><p class="de">De R$197</p><p class="por"><small>R$</small>29<span class="cent">,90</span></p><p class="suave pequeno">pagamento único · ou parcelado no cartão</p></div>
+          <ul class="lista-plano">
+            <li><span><strong>Todos os projetos</strong> (mais de 10): janela, área de serviço, varanda, quintal, torre e tomate</span></li>
+            <li><span>Quiz que escolhe o <strong>projeto ideal</strong> para o seu espaço</span></li>
+            <li><span>Montagem passo a passo e lista de compras</span></li>
+            <li><span>Tela "Hoje": a tarefa de 2 minutos e o calendário de colheita</span></li>
+            <li><span>Calculadora do adubo em colheres e leitura da fitinha de acidez</span></li>
+            <li><span><strong>Doutor da Planta</strong>: diagnóstico por foto</span></li>
+            <li><span>Letra grande, botão "Ouvir" e uma pessoa de verdade para tirar dúvidas</span></li>
+            <li class="bonus-l"><span><strong>+ 5 bônus:</strong> Horta Sem Abaixar, Primeira Semana Guiada (áudios), Cartão do Vendedor, Receitas da Horta e Clube da Colheita</span></li>
+          </ul>
+          <div class="capas" aria-hidden="true">
+            <img src="site/capas/bonus-1.jpg" alt=""><img src="site/capas/bonus-2.jpg" alt=""><img src="site/capas/bonus-3.jpg" alt=""><img src="site/capas/bonus-4.jpg" alt=""><img src="site/capas/bonus-5.jpg" alt="">
+          </div>
+          <a class="btn sol" href="#" data-plano="completo">Quero o Completo</a>
+        </article>
 
-      <div class="cartao sol preco">
-        <p class="de">De R$197</p>
-        <p>por apenas</p>
-        <p class="por"><small>R$</small>37</p>
-        <p class="suave pequeno">12 meses de acesso · ou parcelado no cartão</p>
-        <a class="btn" data-checkout href="https://appdigitalhub.com.br/c/68C4D7B7">Quero começar a minha horta</a>
-        <p class="suave pequeno">Acesso enviado no seu WhatsApp e e-mail.</p>
+        <article class="plano basico" aria-labelledby="t-basico">
+          <h3 id="t-basico">Horta Guiada Básico</h3>
+          <div class="preco"><p class="de">De R$47</p><p class="por"><small>R$</small>9<span class="cent">,90</span></p><p class="suave pequeno">pagamento único</p></div>
+          <ul class="lista-plano">
+            <li><span><strong>3 projetos de janela</strong>, sem bomba: Pote Kratky, Caixa Kratky e Janela de Temperos</span></li>
+            <li><span>Montagem passo a passo e lista de compras</span></li>
+            <li><span>Tela "Hoje": a tarefa de 2 minutos e o calendário de colheita</span></li>
+            <li><span>Calculadora do adubo em colheres e leitura da fitinha de acidez</span></li>
+            <li><span>Letra grande e botão "Ouvir"</span></li>
+            <li class="nao"><span>Projetos de varanda, quintal, torre e tomate</span></li>
+            <li class="nao"><span>Doutor da Planta (diagnóstico por foto)</span></li>
+            <li class="nao"><span>Os 5 bônus</span></li>
+          </ul>
+          <p class="pequeno" id="nota-basico" hidden></p>
+          <a class="btn secundario" href="#" data-plano="basico">Quero o Básico</a>
+        </article>
       </div>
 
       <div class="cartao garantia">
         <div class="selo"><b>30</b>dias</div>
-        <div><h3>Garantia de 30 dias</h3><p class="pequeno">Use o app por 30 dias. Se não achar fácil, ou simplesmente não gostar, mande uma mensagem e devolvemos todo o seu dinheiro.</p></div>
+        <div><h3>Garantia de 30 dias nos dois planos</h3><p class="pequeno">Use o app por 30 dias. Se não achar fácil, ou simplesmente não gostar, mande uma mensagem e devolvemos todo o seu dinheiro.</p></div>
       </div>
     </div>
 
     <div class="secao">
       <h2>Perguntas frequentes</h2>
+      <details class="faq"><summary>Qual a diferença entre o Básico e o Completo?</summary><p>O Básico tem 3 projetos pequenos de janela, que não usam bomba. O Completo libera todos os projetos (varanda, quintal, torre, tomate), o Doutor da Planta e os 5 bônus. Se começar pelo Básico, dá para passar para o Completo depois, dentro do app.</p></details>
       <details class="faq"><summary>Não sou bom com celular. Vou conseguir?</summary><p>Foi pensado para isso: letra grande, uma tarefa por tela, botão "Ouvir" que lê tudo em voz alta e entrada com código pelo WhatsApp, sem senha. E se travar, tem uma pessoa para ajudar.</p></details>
       <details class="faq"><summary>Moro em apartamento. Serve para mim?</summary><p>Serve. Tem projetos para janela, mesa, área de serviço e varanda. O quiz escolhe o que cabe no seu espaço.</p></details>
       <details class="faq"><summary>Quanto vou gastar com o material?</summary><p>Depende do projeto. Os menores começam por volta de R$30 a R$60 e o app mostra a estimativa antes de você comprar. Os valores mudam de cidade para cidade.</p></details>
       <details class="faq"><summary>Preciso entender de hidroponia?</summary><p>Não. O app explica tudo com palavras simples e diz o que fazer em cada dia.</p></details>
       <details class="faq"><summary>É pagamento único ou mensal?</summary><p>Você paga uma vez e usa por 12 meses. Depois disso, renova só se quiser.</p></details>
       <details class="faq"><summary>Como recebo o acesso?</summary><p>Logo depois do pagamento chega um link no seu WhatsApp e no seu e-mail. É só tocar e o app abre no celular.</p></details>
-      <a class="btn sol" data-checkout href="https://appdigitalhub.com.br/c/68C4D7B7">Quero começar a minha horta</a>
+      <button class="btn sol" type="button" data-ir="oferta">Escolher o meu plano</button>
     </div>
   </section>
 
 </main>
 
-<div class="barra-cta" id="barra-cta"><div class="wrap"><a class="btn sol" data-checkout href="https://appdigitalhub.com.br/c/68C4D7B7">Quero começar a minha horta · R$37</a></div></div>
+<div class="barra-cta" id="barra-cta"><div class="wrap"><button class="btn sol" type="button" data-ir="oferta">Ver os planos · a partir de R$9,90</button></div></div>
+
+<!-- POP-UP: quem clica no Básico recebe o Completo com desconto -->
+<div class="fundo-popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titulo" aria-hidden="true">
+  <div class="popup">
+    <span class="etiqueta escura" style="align-self:center">Espere! Oferta só desta página</span>
+    <h2 id="popup-titulo">Leve o Completo com desconto</h2>
+    <p class="centro">Por só <strong>R$10 a mais</strong> que o Básico, você libera <strong>todos os projetos</strong>, o <strong>Doutor da Planta</strong> e os <strong>5 bônus</strong>.<span id="pp-proj"></span></p>
+    <div class="preco"><p class="de">De R$29,90</p><p class="por"><small>R$</small>19<span style="font-size:1.6rem">,90</span></p></div>
+    <span class="economia">Você economiza R$10</span>
+    <div class="capas" aria-hidden="true"><img src="site/capas/bonus-1.jpg" alt=""><img src="site/capas/bonus-2.jpg" alt=""><img src="site/capas/bonus-3.jpg" alt=""><img src="site/capas/bonus-4.jpg" alt=""><img src="site/capas/bonus-5.jpg" alt=""></div>
+    <a class="btn sol" href="#" data-plano="desconto">Sim! Quero o Completo por R$19,90</a>
+    <a class="btn link" href="#" data-plano="basico-direto">Não, obrigado. Quero só o Básico por R$9,90</a>
+  </div>
+</div>
+
+<div class="aviso-teste" id="aviso" role="status"></div>
 
 <footer class="wrap">
   <p>Horta Guiada © 2026</p>
@@ -433,6 +497,10 @@ footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); t
     if (resp.sol === "pouco") extra += '<p class="pequeno"><strong>Pouco sol?</strong> O app mostra como usar uma lâmpada de LED para plantas.</p>';
     if (resp.companhia === "familia") extra += '<p class="pequeno"><strong>Filhos ou netos por perto?</strong> Eles podem acompanhar a horta pelo celular deles.</p>';
     if (resp.objetivo === "renda") extra += '<p class="pequeno"><strong>Pensando em renda extra?</strong> Depois da compra você vai ver uma oferta especial sobre isso.</p>';
+    var noBasico = ["kratky-4", "temperos"].indexOf(id) >= 0, nb = document.getElementById("nota-basico");
+    nb.hidden = false;
+    nb.innerHTML = noBasico ? "<strong>O seu projeto ideal (" + esc(p.nome) + ") está incluído no Básico.</strong>" : "<strong>Atenção:</strong> o seu projeto ideal (" + esc(p.nome) + ") <strong>não</strong> está no Básico. Ele faz parte do Completo.";
+    document.getElementById("pp-proj").innerHTML = noBasico ? "" : " Inclusive o seu projeto ideal, <strong>" + esc(p.nome) + "</strong>.";
     document.getElementById("r-motivos").innerHTML = "<h3>Escolhemos este porque você disse</h3><ul class='lista-check'>" + motivos + "</ul>" + extra;
     mostrar("t-resultado");
   }
@@ -441,8 +509,8 @@ footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); t
   window.addEventListener("scroll", function () {
     var vp = document.querySelector("#t-resultado.ativa .vplayer"), barra = document.getElementById("barra-cta");
     if (!vp) return;
-    var r = vp.getBoundingClientRect();
-    barra.classList.toggle("mostrar", !(r.top < window.innerHeight && r.bottom > 0));
+    var na = function (el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; };
+    barra.classList.toggle("mostrar", !na(vp) && !na(document.querySelector("#oferta .planos")));
   }, { passive: true });
   if (location.search) document.querySelectorAll("[data-checkout]").forEach(function (a) { a.href = a.href + (a.href.indexOf("?") < 0 ? "?" : "&") + location.search.slice(1); });
 
@@ -461,6 +529,62 @@ footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); t
     else if (d === "capa") { mostrar("t-capa"); }
     else { mostrar("t-" + d); }
   });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  // Links do checkout no Digital Hub: preencher quando as 3 ofertas forem cadastradas.
+  var CHECKOUT = {
+    completo: "",   // Horta Guiada Completo R$29,90
+    desconto: "",   // Horta Guiada Completo (oferta do pop-up) R$19,90
+    basico: ""      // Horta Guiada Básico R$9,90
+  };
+
+  var popup = document.getElementById("popup");
+  var aviso = document.getElementById("aviso");
+  var ultimoFoco = null;
+
+  function comUtm(url) {
+    if (!location.search) return url;
+    return url + (url.indexOf("?") < 0 ? "?" : "&") + location.search.slice(1);
+  }
+  function irCheckout(chave) {
+    var url = CHECKOUT[chave];
+    if (!url) {
+      aviso.textContent = "Página de teste: o checkout do plano \"" + chave + "\" ainda não foi cadastrado.";
+      aviso.classList.add("mostrar");
+      clearTimeout(irCheckout.t); irCheckout.t = setTimeout(function () { aviso.classList.remove("mostrar"); }, 3500);
+      return;
+    }
+    location.href = comUtm(url);
+  }
+  function abrirPopup() {
+    ultimoFoco = document.activeElement;
+    popup.classList.add("aberto"); popup.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    popup.querySelector("[data-plano='desconto']").focus();
+  }
+  function fecharPopup() {
+    popup.classList.remove("aberto"); popup.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-plano]");
+    if (b) {
+      ev.preventDefault();
+      var p = b.getAttribute("data-plano");
+      if (p === "basico") { abrirPopup(); return; }
+      if (p === "basico-direto") { fecharPopup(); irCheckout("basico"); return; }
+      if (p === "desconto") { fecharPopup(); irCheckout("desconto"); return; }
+      irCheckout("completo"); return;
+    }
+    if (ev.target === popup) fecharPopup();
+  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && popup.classList.contains("aberto")) fecharPopup(); });
+
 })();
 </script>
 <script src="video/player.js" defer></script>
