@@ -239,7 +239,7 @@ main.wrap { display: flex; flex-direction: column; gap: 1.4rem; padding-top: 1.2
 
   <section class="secao">
     <h2 class="centro">Assista antes de montar a sua horta</h2>
-    <div class="video vsl"><video src="../video/vsl.mp4" poster="../video/vsl-capa.jpg" controls playsinline webkit-playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture width="720" height="1280" aria-label="Vídeo: por que as hortas caseiras morrem e como o app resolve"></video></div>
+    <div class="vplayer" data-id="vsl" data-src="../video/vsl.mp4" data-poster="../video/vsl-capa.jpg" data-label="Vídeo: por que as hortas caseiras morrem e como o app resolve"></div>
     <a class="btn sol" href="#planos">Quero começar a minha horta</a>
   </section>
 
@@ -420,10 +420,13 @@ main.wrap { display: flex; flex-direction: column; gap: 1.4rem; padding-top: 1.2
   function barraCta() {
     var r = planos.getBoundingClientRect(), passou = window.scrollY > window.innerHeight * 1.2;
     var vendo = r.top < window.innerHeight && r.bottom > 0;
+    var vp = document.querySelector(".vplayer"), rv = vp ? vp.getBoundingClientRect() : null;
+    if (rv && rv.top < window.innerHeight && rv.bottom > 0) vendo = true;
     barra.classList.toggle("mostrar", passou && !vendo);
   }
   window.addEventListener("scroll", barraCta, { passive: true }); barraCta();
 })();
 </script>
+<script src="../video/player.js" defer></script>
 </body>
 </html>

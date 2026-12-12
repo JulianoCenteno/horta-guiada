@@ -244,7 +244,7 @@ footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); t
 
     <div class="secao">
       <h2 class="centro">Assista antes de montar a sua horta</h2>
-      <div class="video vsl"><video src="video/vsl.mp4" poster="video/vsl-capa.jpg" controls playsinline webkit-playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture width="720" height="1280" aria-label="Vídeo: por que as hortas caseiras morrem e como o app resolve"></video></div>
+      <div class="vplayer" data-id="vsl" data-src="video/vsl.mp4" data-poster="video/vsl-capa.jpg" data-label="Vídeo: por que as hortas caseiras morrem e como o app resolve"></div>
       <button class="btn sol" type="button" data-ir="oferta">Quero o meu plano de horta</button>
     </div>
 
@@ -384,6 +384,7 @@ footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); t
   function mostrar(id) {
     document.querySelectorAll(".tela").forEach(function (t) { t.classList.toggle("ativa", t.id === id); });
     document.getElementById("barra-cta").classList.toggle("mostrar", id === "t-resultado");
+    setTimeout(function () { window.dispatchEvent(new Event("scroll")); }, 50);
     window.scrollTo(0, 0);
     var h = document.querySelector("#" + id + " h1, #" + id + " h2");
     if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
@@ -436,6 +437,13 @@ footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); t
     mostrar("t-resultado");
   }
 
+  // A barra fixa some enquanto o vídeo está na tela, para não cobrir o player.
+  window.addEventListener("scroll", function () {
+    var vp = document.querySelector("#t-resultado.ativa .vplayer"), barra = document.getElementById("barra-cta");
+    if (!vp) return;
+    var r = vp.getBoundingClientRect();
+    barra.classList.toggle("mostrar", !(r.top < window.innerHeight && r.bottom > 0));
+  }, { passive: true });
   if (location.search) document.querySelectorAll("[data-checkout]").forEach(function (a) { a.href = a.href + (a.href.indexOf("?") < 0 ? "?" : "&") + location.search.slice(1); });
 
   document.addEventListener("click", function (ev) {
@@ -455,5 +463,6 @@ footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); t
   });
 })();
 </script>
+<script src="video/player.js" defer></script>
 </body>
 </html>
