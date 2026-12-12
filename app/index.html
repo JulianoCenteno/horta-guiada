@@ -630,6 +630,7 @@ details.faq p { padding: 0 1rem 1rem; }
   };
 
   telas.doutor = function () {
+    if (basico()) return '<h1>Doutor da Planta</h1><p>Tire uma foto da folha ou da raiz e veja a causa provável e o que fazer agora.</p>' + cartaoCompleto("Libere o Doutor da Planta") + '<button class="btn secundario" data-ir="fita" type="button">Medir a acidez da água</button>';
     var h = '<h1>Doutor da Planta</h1><p>Tire uma foto da folha ou da raiz e veja o que fazer.</p>';
     h += '<section class="cartao"><label class="btn" for="foto-doutor" style="cursor:pointer">Tirar ou escolher uma foto</label><input id="foto-doutor" type="file" accept="image/*" style="position:absolute;left:-9999px">' +
       (S.fotoDoutor ? '<img src="' + S.fotoDoutor + '" alt="Foto da planta enviada" style="border-radius:12px;max-height:240px;object-fit:cover;width:100%">' : "") + '</section>';
@@ -720,7 +721,7 @@ details.faq p { padding: 0 1rem 1rem; }
     h += '<div class="filtros">' + filtros.map(function (f) { return '<button class="filtro" type="button" data-acao="filtro" data-f="' + f[0] + '" aria-pressed="' + (S.filtro === f[0]) + '">' + f[1] + '</button>'; }).join("") + '</div>';
     var lista = PROJETOS.filter(function (p) { return S.filtro === "todos" || p.tags.indexOf(S.filtro) >= 0; });
     h += '<div class="projetos">' + lista.map(function (p) {
-      return '<button class="projeto-item" type="button" data-acao="ver-projeto" data-id="' + p.id + '"><span class="mini">' + desenho(p.img || p.tipo) + '</span><span><strong>' + esc(p.nome) + '</strong><br><span class="suave pequeno">' + p.plantas + ' ' + rotuloPlantas(p) + ' · ' + esc(p.custo) + (p.premium ? " · <strong>Premium</strong>" : "") + (p.id === S.projetoId ? " · <strong>sua horta</strong>" : "") + '</span></span></button>';
+      return '<button class="projeto-item" type="button" data-acao="ver-projeto" data-id="' + p.id + '"><span class="mini">' + desenho(p.img || p.tipo) + '</span><span><strong>' + esc(p.nome) + '</strong><br><span class="suave pequeno">' + p.plantas + ' ' + rotuloPlantas(p) + ' · ' + esc(p.custo) + (p.premium ? " · <strong>Premium</strong>" : "") + (projetoLiberado(p.id) ? "" : " · <strong>no Completo</strong>") + (p.id === S.projetoId ? " · <strong>sua horta</strong>" : "") + '</span></span></button>';
     }).join("") + '</div>';
     return h;
   };
@@ -756,6 +757,11 @@ details.faq p { padding: 0 1rem 1rem; }
     if (r.sol === "pouco") h += '<section class="cartao alerta"><p><strong>Pouco sol:</strong> escolha o cantinho mais claro da casa ou use uma lâmpada de LED para plantas. O app mostra como na montagem.</p></section>';
     if (r.sol === "tarde") h += '<section class="cartao alerta"><p><strong>Sol forte à tarde:</strong> deixe o reservatório na sombra e, se puder, use uma tela de sombra nas horas mais quentes.</p></section>';
     if (r.experiencia === "terra") h += '<section class="cartao agua"><p><strong>Se a horta na terra não deu certo, a culpa não foi sua.</strong> Agora o app acompanha você todos os dias e avisa antes do problema aparecer.</p></section>';
+    if (!projetoLiberado(p.id)) {
+      h += cartaoCompleto("Este projeto está no plano Completo");
+      h += '<div class="btns"><button class="btn secundario" data-acao="escolher" data-id="kratky-4" type="button">Começar pela Caixa Kratky (incluída no Básico)</button><button class="btn secundario" data-ir="projetos" type="button">Ver os projetos</button></div>';
+      return h;
+    }
     h += '<div class="btns"><button class="btn" data-acao="escolher" data-id="' + p.id + '" type="button">É este! Começar a montagem ' + ICONE_SETA + '</button><button class="btn secundario" data-ir="projetos" type="button">Ver outros projetos</button></div>';
     return h;
   };
@@ -765,14 +771,24 @@ details.faq p { padding: 0 1rem 1rem; }
     h += '<section class="cartao"><div class="desenho">' + desenho(p.img || p.tipo) + '</div><div class="etiquetas"><span class="chip">' + p.plantas + ' ' + rotuloPlantas(p) + '</span>' + (p.semAbaixar ? '<span class="chip">Sem abaixar</span>' : "") + '<span class="chip">' + esc(p.nivel) + '</span></div>' +
       '<div><div class="linha-info"><span>Onde</span><span>' + esc(p.espaco) + '</span></div><div class="linha-info"><span>Custo estimado</span><span>' + esc(p.custo) + '</span></div><div class="linha-info"><span>Energia</span><span>' + esc(p.energia) + '</span></div><div class="linha-info"><span>Etapas de montagem</span><span>' + etapas(p).length + '</span></div></div></section>';
     if (p.premium) h += '<section class="cartao hoje"><span class="etiqueta sol">Projeto Premium</span><p>O guia completo deste projeto, com cuidados e colheita, está no PDF dos Projetos Premium.</p><a class="btn agua" href="../produtos/horta-guiada-projetos-premium.pdf">Abrir o guia em PDF</a></section>';
+    if (!projetoLiberado(p.id)) return h + cartaoCompleto("Este projeto está no plano Completo");
     h += p.id === S.projetoId ? '<p><strong>Esta já é a sua horta.</strong></p>' : '<button class="btn" data-acao="escolher" data-id="' + p.id + '" type="button">Quero montar este</button>';
     return h;
   };
 
   /* ---------------- Plus e Loja ---------------- */
   // Links de compra no Digital Hub: preencher quando os produtos forem cadastrados.
-  var COMPRA = { plusAnual: "", plusMensal: "", ervas: "" };
-  var CODIGOS = { PLUS: "plus", ERVAS: "ervas" };
+  var COMPRA = { plusAnual: "", plusMensal: "", ervas: "", completo: "" };
+  var CODIGOS = { PLUS: "plus", ERVAS: "ervas", COMPLETO: "completo" };
+  // Plano Básico (site, R$9,90): link de acesso com ?plano=basico. Libera só os projetos de janela sem bomba.
+  // Quem compra o Completo depois recebe o código COMPLETO (ou o link com ?code=COMPLETO).
+  var BASICO_PROJETOS = ["kratky-1", "kratky-4", "temperos"];
+  function basico() { return S.plano === "basico" && !tem("completo"); }
+  function projetoLiberado(id) { return !basico() || BASICO_PROJETOS.indexOf(id) >= 0; }
+  function cartaoCompleto(titulo) {
+    return '<section class="cartao hoje"><span class="etiqueta sol">Plano Completo</span><h2>' + esc(titulo) + '</h2><p>O Completo libera todos os projetos (varanda, quintal, torre e tomate), o Doutor da Planta e os 5 bônus.</p>' +
+      '<div class="btns">' + botaoCompra(COMPRA.completo, "Quero o Completo") + '</div>' + formCodigo("completo") + '</section>';
+  }
   var PLUS_MES = {
     n: 1, nome: "Microverdes na janela", pdf: "../produtos/plus-projeto-01-microverdes.pdf",
     resumo: "Verdinhas cheias de sabor, colhidas em 7 a 12 dias, num pratinho na janela.",
@@ -789,6 +805,10 @@ details.faq p { padding: 0 1rem 1rem; }
     if (!id) return false;
     S.liberado = S.liberado || {}; S.liberado[id] = true; salvar(); return id;
   }
+  (function planoDaUrl() {
+    var m = location.search.match(/[?&]plano=basico/i);
+    if (m && !tem("completo")) { S.plano = "basico"; if (S.exemplo && !projetoLiberado(S.projetoId)) S.projetoId = "kratky-4"; salvar(); try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} }
+  })();
   (function codigoDaUrl() {
     var m = location.search.match(/[?&]code=([^&]+)/i);
     if (m && liberar(decodeURIComponent(m[1]))) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} }
@@ -992,6 +1012,7 @@ details.faq p { padding: 0 1rem 1rem; }
         }
         break;
       case "escolher":
+        if (!projetoLiberado(alvo.getAttribute("data-id"))) { S.vendo = alvo.getAttribute("data-id"); ir("verProjeto"); break; }
         S.projetoId = alvo.getAttribute("data-id"); S.exemplo = false; S.inicio = null; S.passo = 0; S.passosFeitos = {};
         S.feitasEm = {}; S.diario = []; historico = ["hoje"]; ir("montagem", true);
         break;
