@@ -659,6 +659,8 @@ details.faq p { padding: 0 1rem 1rem; }
     var h = '<h1>Ajuda</h1>';
     h += '<section class="cartao verde"><h2>Falar com uma pessoa</h2><p>Nossa equipe responde pelo WhatsApp de segunda a sábado, das 8h às 18h.</p><button class="btn" data-acao="whatsapp" type="button">Abrir conversa no WhatsApp</button></section>';
     h += '<section class="cartao"><h2>Primeira Semana Guiada</h2><p>Os recados dos 7 primeiros dias da horta.</p><button class="btn secundario" data-ir="semana" type="button">Abrir os recados</button></section>';
+    h += '<section class="cartao hoje"><span class="etiqueta sol">Novidade todo mês</span><h2>Horta Guiada Plus</h2><p>' + (tem("plus") ? 'Projeto do Mês, Desafio, lembretes e encontros ao vivo.' : 'Lembretes no WhatsApp, Doutor da Planta sem limite e um projeto novo todo mês.') + '</p><button class="btn" data-ir="plus" type="button">' + (tem("plus") ? 'Abrir o Plus' : 'Conhecer o Plus') + '</button></section>';
+    h += '<section class="cartao"><h2>Guias extras</h2><p>Ervas e chás, horta de inverno e outros projetos.</p><button class="btn secundario" data-ir="loja" type="button">Ver os guias</button></section>';
     h += '<section class="cartao"><h2>Acesso Família</h2><p>Filhos e netos acompanham a horta pelo celular deles.</p><button class="btn secundario" data-ir="familia" type="button">Ver quem acompanha</button></section>';
     h += '<h2>Perguntas comuns</h2>';
     var faq = [
@@ -767,8 +769,71 @@ details.faq p { padding: 0 1rem 1rem; }
     return h;
   };
 
+  /* ---------------- Plus e Loja ---------------- */
+  // Links de compra no Digital Hub: preencher quando os produtos forem cadastrados.
+  var COMPRA = { plusAnual: "", plusMensal: "", ervas: "" };
+  var CODIGOS = { PLUS: "plus", ERVAS: "ervas" };
+  var PLUS_MES = {
+    n: 1, nome: "Microverdes na janela", pdf: "../produtos/plus-projeto-01-microverdes.pdf",
+    resumo: "Verdinhas cheias de sabor, colhidas em 7 a 12 dias, num pratinho na janela.",
+    desafio: [["5", "Montar a primeira bandeja"], ["15", "Colher e usar no primeiro prato"], ["20", "Montar a segunda bandeja, com outra semente"], ["30", "Mandar a foto do prato preferido no encontro do mês"]]
+  };
+  var LOJA = [
+    { id: "ervas", nome: "Ervas e Chás da Horta", texto: "6 ervas fáceis na água, com receitas de chás e temperos.", img: "img/ervas.jpg", pdf: "../produtos/ervas-e-chas-da-horta.pdf", preco: "R$ 19,90" },
+    { id: "inverno", nome: "Horta de Inverno", texto: "O que plantar e como proteger a horta nos meses frios.", emBreve: true },
+    { id: "netos", nome: "Horta com os Netos", texto: "Um projeto pequeno para fazer junto com as crianças.", emBreve: true }
+  ];
+  function tem(id) { return !!(S.liberado && S.liberado[id]); }
+  function liberar(codigo) {
+    var id = CODIGOS[String(codigo || "").trim().toUpperCase()];
+    if (!id) return false;
+    S.liberado = S.liberado || {}; S.liberado[id] = true; salvar(); return id;
+  }
+  (function codigoDaUrl() {
+    var m = location.search.match(/[?&]code=([^&]+)/i);
+    if (m && liberar(decodeURIComponent(m[1]))) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} }
+  })();
+  function botaoCompra(link, texto) {
+    return link ? '<a class="btn" href="' + link + '">' + texto + '</a>' : '<button class="btn" type="button" data-acao="em-breve">' + texto + '</button>';
+  }
+  function formCodigo(id) {
+    return '<form class="btns form-codigo" data-para="' + id + '"><label class="suave" for="cod-' + id + '">Já comprou? Digite o código que chegou no seu e-mail</label><input class="campo" id="cod-' + id + '" autocomplete="off" autocapitalize="characters"><button class="btn secundario" type="submit">Liberar</button></form>';
+  }
+
+  telas.plus = function () {
+    var h = '<button class="btn secundario" data-volta="1" type="button">' + ICONE_VOLTA + ' Voltar</button><span class="etiqueta sol">Horta Guiada Plus</span>';
+    if (!tem("plus")) {
+      h += '<h1>A sua horta com novidade todo mês</h1><p>O app já guia a sua horta. O Plus vai além:</p>';
+      h += '<section class="cartao verde"><ul class="passos"><li><strong>Doutor da Planta sem limite</strong> de fotos</li><li><strong>Lembrete no WhatsApp</strong> no dia certo de cada cuidado</li><li><strong>Projeto do Mês</strong>: um projeto novo e fácil todo mês</li><li><strong>Desafio do Mês</strong>, com recado em áudio</li><li><strong>Encontro ao vivo</strong> mensal para tirar dúvidas, com gravação</li></ul></section>';
+      h += '<section class="cartao"><h2>Este mês: ' + esc(PLUS_MES.nome) + '</h2><p>' + esc(PLUS_MES.resumo) + '</p></section>';
+      h += '<div class="btns">' + botaoCompra(COMPRA.plusMensal, "Quero o Plus") + '</div><p class="suave pequeno">Cancela quando quiser. O app continua funcionando sem o Plus.</p>';
+      return h + formCodigo("plus");
+    }
+    h += '<h1>Seu mês no Plus</h1>';
+    h += '<section class="cartao hoje"><span class="etiqueta">Projeto do Mês ' + PLUS_MES.n + '</span><h2>' + esc(PLUS_MES.nome) + '</h2><p>' + esc(PLUS_MES.resumo) + '</p><a class="btn agua" href="' + PLUS_MES.pdf + '">Abrir o guia em PDF</a></section>';
+    var feitos = S.desafio || {};
+    h += '<section class="cartao"><h2>Desafio do Mês</h2><p>Usar a sua colheita em 3 pratos diferentes.</p>' + PLUS_MES.desafio.map(function (d, i) {
+      return '<button class="opcao" type="button" data-acao="desafio" data-i="' + i + '"><span class="marcador" aria-hidden="true"' + (feitos[i] ? ' style="background:var(--folha);border-color:var(--folha)"' : "") + '></span><span><strong>Dia ' + d[0] + ':</strong> ' + esc(d[1]) + '</span></button>';
+    }).join("") + '<button class="btn secundario" type="button" data-acao="ouvir-desafio">Ouvir o recado do desafio</button></section>';
+    h += '<section class="cartao verde"><h2>Lembretes no WhatsApp</h2><p>' + (S.lembretes ? '<strong>Ligados.</strong> Os avisos chegam no seu celular só quando tiver algo para fazer. Para parar, responda PARAR.' : 'Receba um aviso curto no dia certo: trocar a água, medir a acidez, colher.') + '</p>' + (S.lembretes ? '' : '<button class="btn" type="button" data-acao="lembretes">Ligar lembretes no WhatsApp</button>') + '</section>';
+    h += '<section class="cartao"><h2>Encontros ao vivo</h2><p>Um encontro por mês para tirar dúvidas. O link chega no WhatsApp no dia. As gravações aparecem aqui.</p><p class="suave pequeno">Nenhuma gravação ainda.</p></section>';
+    h += '<section class="cartao"><h2>Doutor da Planta sem limite</h2><p>Tire quantas fotos quiser.</p><button class="btn secundario" data-ir="doutor" type="button">Abrir o Doutor da Planta</button></section>';
+    return h;
+  };
+
+  telas.loja = function () {
+    var h = '<button class="btn secundario" data-volta="1" type="button">' + ICONE_VOLTA + ' Voltar</button><h1>Guias extras</h1><p>Projetos novos para a sua horta, em letra grande.</p>';
+    h += LOJA.map(function (x) {
+      var s = '<section class="cartao">' + (x.img ? '<img src="' + x.img + '" alt="" style="width:100%;border-radius:12px;max-height:180px;object-fit:cover">' : '') + '<h2>' + esc(x.nome) + '</h2><p>' + esc(x.texto) + '</p>';
+      if (x.emBreve) return s + '<p class="suave"><strong>Em breve</strong></p></section>';
+      if (tem(x.id)) return s + '<a class="btn agua" href="' + x.pdf + '">Abrir o guia em PDF</a></section>';
+      return s + '<div class="btns">' + botaoCompra(COMPRA[x.id], "Quero este guia · " + x.preco) + '</div>' + formCodigo(x.id) + '</section>';
+    }).join("");
+    return h;
+  };
+
   /* ---------------- Roteador ---------------- */
-  var ABA_DE = { hoje: "hoje", horta: "horta", montagem: "horta", compras: "horta", adubo: "horta", fita: "horta", projetos: "horta", verProjeto: "horta", familia: "ajuda", semana: "hoje", doutor: "doutor", diario: "diario", ajuda: "ajuda", quiz: "", montando: "", resultado: "" };
+  var ABA_DE = { hoje: "hoje", horta: "horta", montagem: "horta", compras: "horta", adubo: "horta", fita: "horta", projetos: "horta", verProjeto: "horta", familia: "ajuda", plus: "ajuda", loja: "ajuda", semana: "hoje", doutor: "doutor", diario: "diario", ajuda: "ajuda", quiz: "", montando: "", resultado: "" };
   var historico = [];
   var atual = "hoje";
 
@@ -811,6 +876,13 @@ details.faq p { padding: 0 1rem 1rem; }
       S.familia.push({ nome: nome, parentesco: par });
       S.conviteTexto = "Oi, " + nome + "! Estou com uma horta em casa e quero que você acompanhe pelo celular. Toque no link para entrar: horta-guiada.app/familia (link de exemplo)";
       desenhar(); aviso("Convite criado.");
+    });
+    document.querySelectorAll(".form-codigo").forEach(function (fc) {
+      fc.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var id = liberar(fc.querySelector("input").value);
+        if (id) { desenhar(); aviso("Pronto! Liberado no seu app."); } else aviso("Código não encontrado. Confira no e-mail da compra.");
+      });
     });
     var al = document.getElementById("ajuste-letra");
     if (al) al.addEventListener("click", abrirLetra);
@@ -904,6 +976,10 @@ details.faq p { padding: 0 1rem 1rem; }
       case "ouvir-semana": falar(document.getElementById("texto-semana").innerText); break;
       case "fam-remover": S.familia.splice(Number(alvo.getAttribute("data-i")), 1); S.conviteTexto = null; desenhar(); break;
       case "fam-copiar": copiar(S.conviteTexto, "Convite copiado. Cole no WhatsApp."); break;
+      case "desafio": S.desafio = S.desafio || {}; var di = alvo.getAttribute("data-i"); S.desafio[di] = !S.desafio[di]; desenhar(); if (S.desafio[di]) aviso("Muito bem! Mais um passo do desafio."); break;
+      case "lembretes": S.lembretes = true; desenhar(); aviso("Lembretes ligados. A mensagem de boas-vindas chega no WhatsApp."); break;
+      case "ouvir-desafio": falar("Desafio do mês. Neste mês, a meta é colher a sua primeira bandeja de microverdes e usar em três pratos diferentes. No dia cinco, monte a primeira bandeja. No dia quinze, colha e use no primeiro prato. No dia vinte, monte a segunda bandeja, com outra semente. E no fim do mês, mande a foto do seu prato preferido no encontro ao vivo. Vamos juntos!"); break;
+      case "em-breve": aviso("A compra por aqui abre em breve. Fale com a gente em Ajuda."); break;
       case "filtro": S.filtro = alvo.getAttribute("data-f"); desenhar(); break;
       case "ver-projeto": S.vendo = alvo.getAttribute("data-id"); ir("verProjeto"); break;
       case "quiz-volta": S.quizI = Math.max(0, (S.quizI || 1) - 1); desenhar(); break;
