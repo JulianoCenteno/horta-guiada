@@ -4,7 +4,7 @@
 - `app/` — protótipo do aplicativo (PWA de arquivo único), pensado para o público 50+.
 - `app/img/` — logo e imagens geradas no ChatGPT.
 
-Publicado no GitHub Pages: https://julianocenteno.github.io/horta-guiada/
+Publicado na Vercel (projeto horta-guiada, deploy automático a cada push): https://horta-guiada.vercel.app/
 
 ## Produtos dos order bumps
 - `produtos/horta-guiada-projetos-premium.pdf` — Projetos Premium: tomate, morango e pimentão (12 páginas).
