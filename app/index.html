@@ -1068,5 +1068,65 @@ details.faq p { padding: 0 1rem 1rem; }
   desenhar();
 })();
 </script>
+<script src="/rastreio.js" data-pagina="app"></script>
+<script>
+/* Cadastro obrigatório na primeira vez que abre o app (aparece no painel /admin). */
+(function () {
+  "use strict";
+  var CH = "hg_cliente";
+  function plano() {
+    try { var st = JSON.parse(localStorage.getItem("hortaGuiada-v1") || "{}"); if (st.liberado && st.liberado.completo) return "completo"; return st.plano === "basico" ? "basico" : "completo"; } catch (e) { return null; }
+  }
+  function lerCli() { try { return JSON.parse(localStorage.getItem(CH) || "null"); } catch (e) { return null; } }
+  function enviar(c) {
+    if (!window.hgRpc) return Promise.reject();
+    return window.hgRpc("hg_cadastro", { p_email: c.email, p_nome: c.nome, p_whatsapp: c.whatsapp, p_plano: plano(), p_sid: window.hgSid || null })
+      .then(function (r) { if (!r.ok) throw new Error("erro " + r.status); c.enviado = true; try { localStorage.setItem(CH, JSON.stringify(c)); } catch (e) {} });
+  }
+  var cli = lerCli();
+  if (cli && cli.email) {
+    if (!cli.enviado) enviar(cli).catch(function () {});
+    if (window.hgEv) hgEv("abriu", null, { plano: plano() }, cli.email);
+    return;
+  }
+  var css = document.createElement("style");
+  css.textContent = "#cad{position:fixed;inset:0;z-index:9999;background:var(--papel,#F6F9F5);overflow:auto;padding:1.5rem 1.2rem 3rem}" +
+    "#cad .caixa{max-width:460px;margin:0 auto}#cad h1{font-size:1.7rem;line-height:1.2;margin:.6rem 0}#cad p{font-size:1.1rem}" +
+    "#cad label{display:block;font-weight:700;font-size:1.1rem;margin:1.1rem 0 .4rem}#cad .btn{width:100%;margin-top:1.4rem}" +
+    "#cad .erro{color:#B3261E;font-weight:700;min-height:1.4em;margin-top:.8rem}#cad .logo{font-size:2.6rem}";
+  document.head.appendChild(css);
+  var d = document.createElement("div");
+  d.id = "cad"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "cad-t");
+  d.innerHTML = '<div class="caixa"><div class="logo" aria-hidden="true">🌱</div><h1 id="cad-t">Bem-vindo à Horta Guiada!</h1>' +
+    '<p>Antes de começar, deixe seus dados. Assim a gente consegue te ajudar se precisar.</p>' +
+    '<form id="cad-f" novalidate>' +
+    '<label for="cad-nome">Seu nome</label><input class="campo" id="cad-nome" autocomplete="name" required>' +
+    '<label for="cad-email">E-mail usado na compra</label><input class="campo" id="cad-email" type="email" inputmode="email" autocomplete="email" required>' +
+    '<label for="cad-zap">WhatsApp com DDD</label><input class="campo" id="cad-zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" required>' +
+    '<p class="erro" id="cad-erro" role="alert"></p>' +
+    '<button class="btn" type="submit">Entrar no app</button></form></div>';
+  document.body.appendChild(d);
+  document.body.style.overflow = "hidden";
+  setTimeout(function () { var n = document.getElementById("cad-nome"); if (n) n.focus(); }, 50);
+  document.getElementById("cad-f").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var nome = document.getElementById("cad-nome").value.trim();
+    var email = document.getElementById("cad-email").value.trim().toLowerCase();
+    var zap = document.getElementById("cad-zap").value.replace(/\D/g, "");
+    var er = document.getElementById("cad-erro");
+    if (nome.length < 2) { er.textContent = "Escreva o seu nome."; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { er.textContent = "Confira o e-mail. Ele precisa ter @ e ponto."; return; }
+    if (zap.length < 10 || zap.length > 13) { er.textContent = "Confira o WhatsApp com DDD. Exemplo: 11 91234-5678."; return; }
+    var c = { nome: nome, email: email, whatsapp: zap, em: new Date().toISOString() };
+    try { localStorage.setItem(CH, JSON.stringify(c)); } catch (e) {}
+    var btn = ev.target.querySelector("button"); btn.disabled = true; btn.textContent = "Entrando...";
+    var fim = function () {
+      if (window.hgEv) hgEv("cadastro", null, { plano: plano() }, email);
+      document.body.style.overflow = ""; d.remove();
+    };
+    enviar(c).then(fim, fim);
+  });
+})();
+</script>
 </body>
 </html>

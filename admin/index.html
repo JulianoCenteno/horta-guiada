@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Horta Guiada</title>
+<style>
+:root { --verde: #1F6B3A; --verde2: #E4F1E7; --tinta: #16231A; --suave: #5B6B60; --linha: #DCE3DD; --papel: #F5F7F4; --sol: #F2B705; --verm: #B3261E; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--papel); }
+header { background: var(--verde); color: #fff; padding: 14px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+header h1 { font-size: 18px; margin: 0; flex: 1; }
+header select, header button { font: inherit; border-radius: 8px; border: 0; padding: 7px 10px; }
+header button { background: rgba(255,255,255,.18); color: #fff; cursor: pointer; }
+main { max-width: 1180px; margin: 0 auto; padding: 18px 16px 60px; }
+.card { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; }
+.card h2 { font-size: 16px; margin: 0 0 4px; }
+.card .sub { color: var(--suave); font-size: 13px; margin: 0 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.kpi { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 14px 16px; }
+.kpi b { display: block; font-size: 24px; }
+.kpi span { color: var(--suave); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+th { color: var(--suave); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tabela { overflow-x: auto; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lado { border: 2px solid var(--linha); border-radius: 14px; padding: 14px; }
+.lado.ganha { border-color: var(--verde); background: var(--verde2); }
+.lado h3 { margin: 0 0 8px; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
+.selo { background: var(--verde); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 99px; }
+.linha { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--linha); }
+.linha:last-child { border: 0; }
+.bar { height: 22px; background: var(--verde2); border-radius: 6px; position: relative; min-width: 2px; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--verde); border-radius: 6px; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #EEF1EE; }
+.tag.quiz { background: #E6EEFF; color: #2448A8; } .tag.site { background: #FFF2CC; color: #7A5A00; }
+.tag.pago { background: var(--verde2); color: var(--verde); } .tag.pendente { background: #FFF2CC; color: #7A5A00; }
+.tag.reembolsado, .tag.chargeback, .tag.recusado, .tag.cancelado { background: #FDE7E5; color: var(--verm); }
+.abas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.abas button { font: inherit; border: 1px solid var(--linha); background: #fff; border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.abas button[aria-pressed=true] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+input.busca { font: inherit; padding: 8px 12px; border: 1px solid var(--linha); border-radius: 8px; width: 100%; max-width: 320px; }
+.btn { font: inherit; background: var(--verde); color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; font-weight: 600; }
+.btn.claro { background: #fff; color: var(--tinta); border: 1px solid var(--linha); }
+.login { max-width: 380px; margin: 12vh auto; }
+.login input { font: inherit; width: 100%; padding: 12px; border: 1px solid var(--linha); border-radius: 10px; margin: 8px 0; }
+.err { color: var(--verm); font-weight: 600; min-height: 1.4em; }
+.vazio { color: var(--suave); padding: 10px 0; }
+.dica { background: #FFF8E1; border: 1px solid #F3E2A6; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 10px; }
+@media (max-width: 640px) { .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  "use strict";
+  var SB = "https://ugspxkamxdvqgmnjbmdb.supabase.co/rest/v1/rpc/";
+  var KEY = "sb_publishable_uXHklW9jalciqmZQBLfUdQ_2uNETJ7g";
+  var raiz = document.getElementById("raiz");
+  var chave = sessionStorage.getItem("hg_admin") || "";
+  var dias = Number(sessionStorage.getItem("hg_dias") || 7);
+  var D = null, aba = "vendas", busca = "";
+
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function brl(v) { return "R$ " + Number(v || 0).toFixed(2).replace(".", ","); }
+  function pct(a, b) { return b ? (100 * a / b).toFixed(1).replace(".", ",") + "%" : "—"; }
+  function dt(s) { if (!s) return "—"; var d = new Date(s); return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
+  function dia(s) { var p = String(s).split("-"); return p[2] + "/" + p[1]; }
+  function zap(n) { n = String(n || "").replace(/\D/g, ""); if (!n) return ""; if (n.length <= 11) n = "55" + n; return "https://wa.me/" + n; }
+
+  async function rpc(nome, corpo) {
+    var r = await fetch(SB + nome, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(corpo || {}) });
+    var t = await r.text(), j = t ? JSON.parse(t) : null;
+    if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("erro " + r.status));
+    return j;
+  }
+
+  async function telaLogin(msg) {
+    var existe = true;
+    try { existe = await rpc("hg_admin_existe"); } catch (e) {}
+    if (!existe) {
+      raiz.innerHTML = '<div class="card login"><h2>Primeiro acesso ao painel</h2><p class="sub">Crie a chave que vai proteger este painel. Guarde em lugar seguro: ela não pode ser recuperada por aqui.</p>' +
+        '<input id="k1" type="password" autocomplete="new-password" placeholder="Nova chave (mínimo 8 caracteres)"><input id="k2" type="password" autocomplete="new-password" placeholder="Repita a chave">' +
+        '<p class="err" id="err">' + esc(msg || "") + '</p><button class="btn" id="criar">Criar chave e entrar</button></div>';
+      $("#criar").onclick = async function () {
+        var a = $("#k1").value, b = $("#k2").value;
+        if (a.length < 8) { $("#err").textContent = "Use pelo menos 8 caracteres."; return; }
+        if (a !== b) { $("#err").textContent = "As duas chaves não são iguais."; return; }
+        try { await rpc("hg_admin_criar", { p_chave: a }); chave = a; sessionStorage.setItem("hg_admin", a); carregar(); }
+        catch (e) { $("#err").textContent = e.message; }
+      };
+      return;
+    }
+    raiz.innerHTML = '<div class="card login"><h2>Painel · Horta Guiada</h2><p class="sub">Digite a chave do painel.</p>' +
+      '<input id="k" type="password" autocomplete="current-password" placeholder="Chave"><p class="err" id="err">' + esc(msg || "") + '</p><button class="btn" id="ent">Entrar</button></div>';
+    var ent = function () { chave = $("#k").value; sessionStorage.setItem("hg_admin", chave); carregar(); };
+    $("#ent").onclick = ent;
+    $("#k").onkeydown = function (e) { if (e.key === "Enter") ent(); };
+    $("#k").focus();
+  }
+
+  async function carregar() {
+    if (!chave) return telaLogin();
+    try { D = await rpc("hg_painel", { p_chave: chave, p_dias: dias }); }
+    catch (e) {
+      if (/chave/.test(e.message)) { sessionStorage.removeItem("hg_admin"); chave = ""; return telaLogin("Chave errada."); }
+      raiz.innerHTML = '<main><div class="card"><p class="err">Não consegui carregar: ' + esc(e.message) + '</p><button class="btn" onclick="location.reload()">Tentar de novo</button></div></main>';
+      return;
+    }
+    desenhar();
+  }
+
+  function ladoHTML(p, nome, ganha) {
+    var conv = p.visitas ? p.vendas / p.visitas : 0;
+    var h = '<div class="lado' + (ganha ? " ganha" : "") + '"><h3>' + nome + (ganha ? ' <span class="selo">melhor</span>' : "") + '</h3>';
+    h += '<div class="linha"><span>Visitas</span><b>' + p.visitas + '</b></div>';
+    if (nome === "Quiz") h += '<div class="linha"><span>Chegaram ao resultado</span><b>' + p.resultado + ' <small>(' + pct(p.resultado, p.visitas) + ')</small></b></div>';
+    h += '<div class="linha"><span>Abriram o pop-up do Básico</span><b>' + p.popup + '</b></div>';
+    h += '<div class="linha"><span>Foram para o checkout</span><b>' + p.checkout + ' <small>(' + pct(p.checkout, p.visitas) + ')</small></b></div>';
+    h += '<div class="linha"><span>Vendas pagas</span><b>' + p.vendas + ' <small>(' + pct(p.vendas, p.visitas) + ' das visitas)</small></b></div>';
+    h += '<div class="linha"><span>Pix/boleto pendente</span><b>' + p.pendentes + '</b></div>';
+    h += '<div class="linha"><span>Faturamento</span><b>' + brl(p.faturamento) + '</b></div>';
+    h += '<div class="linha"><span>Faturamento por visita</span><b>' + brl(p.visitas ? p.faturamento / p.visitas : 0) + '</b></div>';
+    return h + "</div>";
+  }
+
+  function desenhar() {
+    var Q = D.paginas.find(function (p) { return p.pagina === "quiz"; }) || {}, S = D.paginas.find(function (p) { return p.pagina === "site"; }) || {};
+    var vq = Q.visitas ? Q.faturamento / Q.visitas : 0, vs = S.visitas ? S.faturamento / S.visitas : 0;
+    var cq = Q.visitas ? Q.checkout / Q.visitas : 0, cs = S.visitas ? S.checkout / S.visitas : 0;
+    var qGanha = (Q.vendas || S.vendas) ? vq > vs : cq > cs, sGanha = (Q.vendas || S.vendas) ? vs > vq : cs > cq;
+    var totV = (Q.vendas || 0) + (S.vendas || 0) + (D.vendas_sem_pagina || 0);
+    var totF = D.vendas.filter(function (v) { return v.status === "pago" && new Date(v.at) >= new Date(D.desde); }).reduce(function (a, v) { return a + Number(v.valor || 0); }, 0);
+
+    var h = '<header><h1>🌱 Painel · Horta Guiada</h1><select id="dias">' +
+      [[1, "Últimas 24 horas"], [7, "Últimos 7 dias"], [30, "Últimos 30 dias"], [90, "Últimos 90 dias"], [365, "Último ano"]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === dias ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") +
+      '</select><button id="atual">Atualizar</button><button id="sair">Sair</button></header><main>';
+
+    h += '<div class="grid" style="margin-bottom:16px">' +
+      '<div class="kpi"><b>' + ((Q.visitas || 0) + (S.visitas || 0)) + '</b><span>visitas (quiz + site)</span></div>' +
+      '<div class="kpi"><b>' + ((Q.checkout || 0) + (S.checkout || 0)) + '</b><span>foram para o checkout</span></div>' +
+      '<div class="kpi"><b>' + totV + '</b><span>vendas pagas</span></div>' +
+      '<div class="kpi"><b>' + brl(totF) + '</b><span>faturamento</span></div>' +
+      '<div class="kpi"><b>' + D.total_clientes + '</b><span>clientes cadastrados no app</span></div></div>';
+
+    h += '<div class="card"><h2>Quiz × Página de vendas</h2><p class="sub">Quem ganha: com vendas, o que mais fatura por visita; sem vendas ainda, o que manda mais gente para o checkout. Link do teste A/B (horta-guiada.vercel.app/teste/) recebeu ' + D.teste_ab + ' visitas no período.</p>' +
+      '<div class="vs">' + ladoHTML(Q, "Quiz", qGanha) + ladoHTML(S, "Página de vendas", sGanha) + '</div>';
+    if (D.vendas_sem_pagina) h += '<p class="dica">' + D.vendas_sem_pagina + ' venda(s) paga(s) sem página identificada (link do checkout aberto direto, ou venda de antes do rastreio).</p>';
+    if ((Q.visitas || 0) + (S.visitas || 0) < 100) h += '<p class="dica">Poucas visitas ainda: espere passar de umas 100 visitas em cada lado antes de decidir.</p>';
+    h += '</div>';
+
+    // Funil do quiz
+    var t0 = D.telas.length ? Math.max.apply(null, D.telas.map(function (t) { return t.pessoas; })) : 0;
+    h += '<div class="card"><h2>Funil do quiz</h2><p class="sub">Quantas pessoas viram cada tela. A maior queda mostra onde o quiz perde gente.</p>';
+    if (!D.telas.length) h += '<p class="vazio">Ainda sem dados.</p>';
+    else h += '<div class="tabela"><table><tr><th>Tela</th><th class="n">Pessoas</th><th class="n">% do início</th><th style="width:40%"></th></tr>' + D.telas.map(function (t) {
+      return '<tr><td>' + esc(nomeTela(t.id)) + '</td><td class="n">' + t.pessoas + '</td><td class="n">' + pct(t.pessoas, t0) + '</td><td><div class="bar"><i style="width:' + (t0 ? 100 * t.pessoas / t0 : 0) + '%"></i></div></td></tr>';
+    }).join("") + '</table></div>';
+    h += '</div>';
+
+    // Por dia
+    h += '<div class="card"><h2>Dia a dia</h2><div class="tabela"><table><tr><th>Dia</th><th class="n">Visitas quiz</th><th class="n">Checkout quiz</th><th class="n">Vendas quiz</th><th class="n">Visitas site</th><th class="n">Checkout site</th><th class="n">Vendas site</th></tr>' +
+      (D.dias.length ? D.dias.map(function (d) { return '<tr><td>' + dia(d.d) + '</td><td class="n">' + d.quiz_visitas + '</td><td class="n">' + d.quiz_checkout + '</td><td class="n">' + d.quiz_vendas + '</td><td class="n">' + d.site_visitas + '</td><td class="n">' + d.site_checkout + '</td><td class="n">' + d.site_vendas + '</td></tr>'; }).join("") : '<tr><td colspan="7" class="vazio">Ainda sem dados.</td></tr>') +
+      '</table></div></div>';
+
+    // Origens
+    h += '<div class="card"><h2>Por criativo (UTM)</h2><p class="sub">Usa o utm_content (ou utm_campaign) do anúncio.</p><div class="tabela"><table><tr><th>Criativo / origem</th><th>Página</th><th class="n">Visitas</th><th class="n">Checkout</th><th class="n">Vendas</th></tr>' +
+      (D.origens.length ? D.origens.map(function (o) { return '<tr><td>' + esc(o.origem) + '</td><td><span class="tag ' + esc(o.pagina) + '">' + esc(o.pagina) + '</span></td><td class="n">' + o.visitas + '</td><td class="n">' + o.checkout + ' <small>(' + pct(o.checkout, o.visitas) + ')</small></td><td class="n">' + o.vendas + '</td></tr>'; }).join("") : '<tr><td colspan="5" class="vazio">Ainda sem dados.</td></tr>') +
+      '</table></div></div>';
+
+    // Vendas e clientes
+    h += '<div class="card"><div class="abas"><button data-aba="vendas" aria-pressed="' + (aba === "vendas") + '">Vendas (' + D.vendas.length + ')</button><button data-aba="clientes" aria-pressed="' + (aba === "clientes") + '">Clientes do app (' + D.total_clientes + ')</button></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><input class="busca" id="busca" placeholder="Buscar nome, e-mail ou WhatsApp" value="' + esc(busca) + '"><button class="btn claro" id="csv">Baixar planilha (CSV)</button></div>' +
+      '<div id="lista"></div>';
+    h += '<p class="sub" style="margin-top:10px">Webhook do Digital Hub: ' + (D.webhook && D.webhook.ultimo ? "último aviso " + dt(D.webhook.ultimo) + " · " + D.webhook.total + " avisos" : "nenhum aviso recebido ainda") + '.</p></div>';
+    h += '</main>';
+    raiz.innerHTML = h;
+
+    $("#dias").onchange = function () { dias = Number(this.value); sessionStorage.setItem("hg_dias", dias); carregar(); };
+    $("#atual").onclick = carregar;
+    $("#sair").onclick = function () { sessionStorage.removeItem("hg_admin"); chave = ""; telaLogin(); };
+    document.querySelectorAll("[data-aba]").forEach(function (b) { b.onclick = function () { aba = b.getAttribute("data-aba"); desenhar(); }; });
+    $("#busca").oninput = function () { busca = this.value; lista(); };
+    $("#csv").onclick = csv;
+    lista();
+  }
+
+  function filtrar(arr) {
+    var b = busca.trim().toLowerCase();
+    if (!b) return arr;
+    return arr.filter(function (x) { return [x.nome, x.email, x.whatsapp, x.produto].join(" ").toLowerCase().indexOf(b) >= 0; });
+  }
+  function lista() {
+    var el = $("#lista"), h;
+    if (aba === "vendas") {
+      var v = filtrar(D.vendas);
+      h = '<div class="tabela"><table><tr><th>Quando</th><th>Cliente</th><th>Produto</th><th class="n">Valor</th><th>Status</th><th>Página</th><th>Criativo</th><th>App</th></tr>' +
+        (v.length ? v.map(function (x) {
+          return '<tr><td>' + dt(x.pago_em || x.at) + '</td><td>' + esc(x.nome || "—") + '<br><small>' + esc(x.email || "") + '</small></td><td>' + esc(x.produto || "—") + '</td><td class="n">' + brl(x.valor) + '</td><td><span class="tag ' + esc(x.status) + '">' + esc(x.status) + '</span></td><td>' + (x.pagina ? '<span class="tag ' + esc(x.pagina) + '">' + esc(x.pagina) + '</span>' : "—") + '</td><td><small>' + esc(x.utm_content || x.utm_campaign || "—") + '</small></td><td>' + (x.cadastrou ? "✔" : "—") + '</td></tr>';
+        }).join("") : '<tr><td colspan="8" class="vazio">Nenhuma venda ainda. Elas aparecem aqui quando o Digital Hub avisar.</td></tr>') + '</table></div>';
+    } else {
+      var c = filtrar(D.clientes);
+      h = '<div class="tabela"><table><tr><th>Cadastro</th><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Plano</th><th>Compras</th><th>Último acesso</th></tr>' +
+        (c.length ? c.map(function (x) {
+          var z = zap(x.whatsapp);
+          return '<tr><td>' + dt(x.criado_em) + '</td><td>' + esc(x.nome || "—") + '</td><td>' + esc(x.email) + '</td><td>' + (z ? '<a href="' + z + '" target="_blank" rel="noopener">' + esc(x.whatsapp) + '</a>' : "—") + '</td><td>' + esc(x.plano || "—") + '</td><td><small>' + esc(x.compras || "—") + (x.pagina ? ' <span class="tag ' + esc(x.pagina) + '">' + esc(x.pagina) + '</span>' : "") + '</small></td><td>' + dt(x.ultimo_acesso) + '</td></tr>';
+        }).join("") : '<tr><td colspan="7" class="vazio">Ninguém se cadastrou no app ainda.</td></tr>') + '</table></div>';
+    }
+    el.innerHTML = h;
+  }
+  function csv() {
+    var linhas, nome;
+    if (aba === "vendas") {
+      nome = "horta-vendas.csv";
+      linhas = [["data", "nome", "email", "produto", "valor", "status", "pagina", "criativo", "cadastrou_app"]].concat(filtrar(D.vendas).map(function (x) { return [x.pago_em || x.at, x.nome, x.email, x.produto, x.valor, x.status, x.pagina, x.utm_content || x.utm_campaign, x.cadastrou ? "sim" : "nao"]; }));
+    } else {
+      nome = "horta-clientes.csv";
+      linhas = [["cadastro", "nome", "email", "whatsapp", "plano", "compras", "pagina", "ultimo_acesso"]].concat(filtrar(D.clientes).map(function (x) { return [x.criado_em, x.nome, x.email, x.whatsapp, x.plano, x.compras, x.pagina, x.ultimo_acesso]; }));
+    }
+    var txt = "﻿" + linhas.map(function (l) { return l.map(function (c) { c = c == null ? "" : String(c); return /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(";"); }).join("\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" })); a.download = nome; a.click();
+  }
+  function nomeTela(id) {
+    var N = { capa: "Capa (início)", culpa: "Tela: não é culpa sua", como: "Tela: como funciona", carregando: "Montando o plano", resultado: "Resultado + oferta" };
+    if (N[id]) return N[id];
+    var m = /^p(\d+)-(.+)$/.exec(id || "");
+    return m ? "Pergunta " + m[1] + " (" + m[2] + ")" : id;
+  }
+
+  carregar();
+})();
+</script>
+</body>
+</html>

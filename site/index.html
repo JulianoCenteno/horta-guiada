@@ -245,6 +245,7 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<script src="/rastreio.js" data-pagina="site"></script>
 <script src="https://tracker.appdigitalhub.com.br/tracker.js" async data-endpoint="https://tracker.appdigitalhub.com.br" data-checkout="appdigitalhub.com.br/c/"></script>
 </head>
 <body>
@@ -395,8 +396,7 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
   var ultimoFoco = null;
 
   function comUtm(url) {
-    if (!location.search) return url;
-    return url + (url.indexOf("?") < 0 ? "?" : "&") + location.search.slice(1);
+    return url + (url.indexOf("?") < 0 ? "?" : "&") + "sck=site" + (location.search ? "&" + location.search.slice(1) : "");
   }
   function irCheckout(chave) {
     var url = CHECKOUT[chave];
@@ -407,11 +407,13 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
       return;
     }
     var destino = comUtm(url);
+    if (window.hgEv) hgEv("checkout", null, { plano: chave });
     // Marca no Pixel de qual página a pessoa foi para o checkout (CheckoutSite)
     try { if (window.fbq) fbq("trackCustom", "CheckoutSite", { pagina: "site", plano: chave }); } catch (e) {}
     setTimeout(function () { location.href = destino; }, 300);
   }
   function abrirPopup() {
+    if (window.hgEv) hgEv("popup");
     ultimoFoco = document.activeElement;
     popup.classList.add("aberto"); popup.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";

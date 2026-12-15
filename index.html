@@ -223,6 +223,7 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<script src="/rastreio.js" data-pagina="quiz"></script>
 <script src="https://tracker.appdigitalhub.com.br/tracker.js" async data-endpoint="https://tracker.appdigitalhub.com.br" data-checkout="appdigitalhub.com.br/c/"></script>
 </head>
 <body>
@@ -463,7 +464,14 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  var ORDEM_TELA = { "t-capa": 0, "t-culpa": 1.5, "t-como": 4.5, "t-carregando": 9, "t-resultado": 10 }, telasVistas = {};
+  function marcarTela(id, ordem) {
+    if (telasVistas[id]) return; telasVistas[id] = true;
+    if (window.hgEv) hgEv("tela", ordem, { id: id });
+  }
+  marcarTela("capa", 0);
   function mostrar(id) {
+    if (id in ORDEM_TELA) marcarTela(id.replace("t-", ""), ORDEM_TELA[id]);
     document.querySelectorAll(".tela").forEach(function (t) { t.classList.toggle("ativa", t.id === id); });
     document.getElementById("barra-cta").classList.toggle("mostrar", id === "t-resultado");
     setTimeout(function () { window.dispatchEvent(new Event("scroll")); }, 50);
@@ -474,6 +482,7 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 
   function pergunta() {
     var q = PERGUNTAS[i], el = document.getElementById("t-pergunta");
+    marcarTela("p" + (i + 1) + "-" + q.id, i + 1);
     el.innerHTML = '<div class="cabeca-quiz"><button class="voltar" type="button" data-ir="voltar" aria-label="Pergunta anterior">' + ICONE_VOLTA + '</button><div class="progresso" aria-hidden="true"><span style="width:' + Math.round((i + 1) / PERGUNTAS.length * 100) + '%"></span></div><span class="suave pequeno"><strong>' + (i + 1) + " de " + PERGUNTAS.length + "</strong></span></div>" +
       "<h1>" + esc(q.t) + '</h1><div class="opcoes">' + q.o.map(function (o) {
         return '<button class="opcao" type="button" data-q="' + q.id + '" data-v="' + o[0] + '"><span class="bola" aria-hidden="true"' + (resp[q.id] === o[0] ? ' style="background:var(--folha);border-color:var(--folha)"' : "") + "></span><span>" + esc(o[1]) + (o[2] ? "<small>" + esc(o[2]) + "</small>" : "") + "</span></button>";
@@ -521,6 +530,7 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
     document.getElementById("pp-proj").innerHTML = noBasico ? "" : " Inclusive o seu projeto ideal, <strong>" + esc(p.nome) + "</strong>.";
     document.getElementById("r-motivos").innerHTML = "<h3>Escolhemos este porque você disse</h3><ul class='lista-check'>" + motivos + "</ul>" + extra;
     mostrar("t-resultado");
+    if (window.hgEv) hgEv("resultado", null, { projeto: id, respostas: resp });
   }
 
   // A barra fixa some enquanto o vídeo está na tela, para não cobrir o player.
@@ -564,8 +574,7 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
   var ultimoFoco = null;
 
   function comUtm(url) {
-    if (!location.search) return url;
-    return url + (url.indexOf("?") < 0 ? "?" : "&") + location.search.slice(1);
+    return url + (url.indexOf("?") < 0 ? "?" : "&") + "sck=quiz" + (location.search ? "&" + location.search.slice(1) : "");
   }
   function irCheckout(chave) {
     var url = CHECKOUT[chave];
@@ -576,11 +585,13 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
       return;
     }
     var destino = comUtm(url);
+    if (window.hgEv) hgEv("checkout", null, { plano: chave });
     // Marca no Pixel de qual página a pessoa foi para o checkout (CheckoutQuiz)
     try { if (window.fbq) fbq("trackCustom", "CheckoutQuiz", { pagina: "quiz", plano: chave }); } catch (e) {}
     setTimeout(function () { location.href = destino; }, 300);
   }
   function abrirPopup() {
+    if (window.hgEv) hgEv("popup");
     ultimoFoco = document.activeElement;
     popup.classList.add("aberto"); popup.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
