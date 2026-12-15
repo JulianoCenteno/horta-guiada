@@ -171,6 +171,25 @@ details.faq p { padding: 0 1rem 1rem; }
 .total { font-size: 1.25rem; }
 
 .demo { background: var(--tinta); color: var(--sol); text-align: center; font-size: 0.8rem; font-weight: 700; padding: 0.35rem; }
+/* Verdade ou mito (toque para virar) */
+.mitos { display: flex; flex-direction: column; gap: 0.7rem; }
+.mito { text-align: left; font: inherit; color: inherit; background: var(--cartao); border: 2px solid var(--linha); border-radius: 16px; padding: 1rem 1.05rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.35rem; }
+.mito .crenca { font-weight: 700; font-size: 1.05rem; }
+.mito .crenca::before { content: "\201C"; }
+.mito .crenca::after { content: "\201D"; }
+.mito .toque { color: var(--agua); font-weight: 700; font-size: 0.9rem; }
+.mito .resposta { display: none; }
+.mito.virado { border-color: var(--folha); background: var(--broto); }
+.mito.virado .toque { display: none; }
+.mito.virado .resposta { display: block; }
+.mito .selo-mito { display: inline-block; background: var(--alerta); color: #fff; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.1rem 0.55rem; border-radius: 999px; margin-right: 0.35rem; }
+/* Como você recebe */
+.passos-entrega { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.passos-entrega li { display: grid; grid-template-columns: 44px 1fr; gap: 0.7rem; align-items: start; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 0.85rem 0.9rem; }
+.passos-entrega .num { width: 40px; height: 40px; border-radius: 50%; background: var(--folha); color: #fff; font-weight: 700; font-size: 1.15rem; display: grid; place-items: center; }
+.confianca { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 0.9rem; font-size: 0.85rem; color: var(--tinta-suave); text-align: center; }
+.confianca span::before { content: "\2714\FE0E  "; color: var(--folha); font-weight: 700; }
+
 footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); text-align: center; display: flex; flex-direction: column; gap: 0.4rem; }
 
 /* ---- Página de vendas direta: 2 planos + pop-up de desconto ---- */
@@ -255,7 +274,7 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 
   <section class="hero" aria-labelledby="titulo">
     <span class="etiqueta escura" style="align-self:center">Para quem tem 50 anos ou mais</span>
-    <h1 id="titulo">Alface fresquinha em casa com um agrônomo de bolso que avisa o que fazer, em 2 minutos por dia</h1>
+    <h1 id="titulo">Sua horta na altura da cintura: sem terra, sem sujeira e sem se abaixar, com um app que avisa o que fazer em cada dia</h1>
     <p class="sub suave">Mesmo que você já tenha desistido de horta antes. Sem fazer conta, sem abaixar e com letra grande.</p>
     <div class="vplayer" data-id="vsl" data-src="../video/vsl.mp4" data-poster="../video/vsl-capa.jpg" data-label="Vídeo: por que as hortas caseiras morrem e como o app resolve"></div>
     <div class="selos-rapidos"><span>2 minutos por dia</span><span>Adubo em colheres</span><span>Letra grande</span><span>Garantia de 30 dias</span></div>
@@ -265,7 +284,7 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 
   <section class="secao">
     <span class="etiqueta escura">O problema que ninguém conta</span>
-    <h2>Se a sua horta já morreu antes, a culpa não foi sua</h2>
+    <h2>Se a sua horta já morreu antes, não é falta de mão boa</h2>
     <div class="cartao"><img class="foto" src="../app/img/problema.jpg" alt="Alfaces murchas e amareladas numa horta de canos"><p>A maioria das hortas caseiras morre entre a 2ª e a 5ª semana por um motivo que ninguém enxerga: <strong>o Desequilíbrio Silencioso da Água</strong>. Com as plantas bebendo, a acidez muda e o adubo fica fraco ou forte demais. Quando a folha amarela, o problema já tem dias.</p></div>
     <p>Livros, cursos e apostilas ensinam a <strong>montar</strong> e depois deixam você sozinho justo na fase em que a horta mais precisa de cuidado.</p>
     <div class="comparar">
@@ -296,6 +315,28 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
       <figure><img src="../app/img/fases.jpg" alt="Alface em três fases de crescimento" loading="lazy"><figcaption>Colheita em ~5 semanas</figcaption></figure>
     </div>
   </section>
+
+  <section class="secao">
+    <span class="etiqueta">Verdade ou mito?</span>
+    <h2>O que muita gente pensa da horta na água</h2>
+    <p class="suave">Toque em cada frase para ver a resposta.</p>
+    <div class="mitos">
+      <button class="mito" type="button" data-mito><span class="crenca">Precisa de bomba e gasta muita luz</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>Os projetos de pote e de caixa funcionam <strong>sem bomba e sem tomada</strong>. Só os maiores usam uma bombinha, que gasta parecido com uma lâmpada.</span></button>
+      <button class="mito" type="button" data-mito><span class="crenca">Junta mosquito da dengue</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>A água fica <strong>fechada e no escuro</strong>, dentro do pote ou da caixa. O mosquito não tem como entrar, e ainda evita limo e cheiro.</span></button>
+      <button class="mito" type="button" data-mito><span class="crenca">Precisa entender de química</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>O app faz a conta por você e responde em <strong>colheres</strong>: "coloque 2 colheres do adubo A". Nada de grama nem mililitro.</span></button>
+      <button class="mito" type="button" data-mito><span class="crenca">Tem que comprar equipamento caro</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>Dá para começar com <strong>pote de sorvete, garrafa ou galão</strong> reaproveitado. O app mostra a lista e o custo antes de você comprar qualquer coisa.</span></button>
+    </div>
+  </section>
+
+  <section class="secao">
+    <span class="etiqueta escura">Sem complicação</span>
+    <h2>Como você recebe a sua Horta Guiada</h2>
+    <ol class="passos-entrega">
+      <li><span class="num">1</span><span>Você paga na <strong>página oficial de pagamento</strong>, com cartão ou Pix.</span></li>
+      <li><span class="num">2</span><span>Na hora chega uma mensagem no seu <strong>WhatsApp</strong> e no seu <strong>e-mail</strong> com o link.</span></li>
+      <li><span class="num">3</span><span>Você toca no link e o app abre no celular. <strong>Não precisa baixar da loja nem criar senha difícil.</strong></span></li>
+    </ol>
+  </section>
 </main>
 
 <section class="wrap largo secao" id="planos" aria-labelledby="titulo-planos" style="padding-top:2rem">
@@ -305,26 +346,29 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
   <div class="planos" style="margin-top:1rem">
     <article class="plano destaque" aria-labelledby="t-completo">
       <span class="fita">Recomendado</span>
-      <h3 id="t-completo">Horta Guiada Completo</h3>
+      <h3 id="t-completo">Horta o Ano Todo</h3>
+      <p class="suave pequeno" style="margin-top:-0.4rem">Horta Guiada Completo · o mais escolhido</p>
       <div class="preco"><p class="de">De R$197</p><p class="por"><small>R$</small>29<span class="cent">,90</span></p><p class="suave pequeno">pagamento único · ou parcelado no cartão</p></div>
       <ul class="lista-plano">
         <li><span><strong>Todos os projetos</strong> (mais de 10): janela, área de serviço, varanda, quintal, torre e tomate</span></li>
+        <li class="bonus-l"><span><strong>Bônus Horta Sem Abaixar</strong>: a bancada na altura da cintura, com lista de material e montagem</span></li>
         <li><span>Quiz que escolhe o <strong>projeto ideal</strong> para o seu espaço</span></li>
         <li><span>Montagem passo a passo e lista de compras</span></li>
         <li><span>Tela "Hoje": a tarefa de 2 minutos e o calendário de colheita</span></li>
         <li><span>Calculadora do adubo em colheres e leitura da fitinha de acidez</span></li>
-        <li><span><strong>Doutor da Planta</strong>: diagnóstico por foto</span></li>
+        <li><span><strong>Doutor da Planta</strong>: folha amarela, bichinho ou limo? Tire uma foto e ele diz o que fazer</span></li>
         <li><span>Letra grande, botão "Ouvir" e uma pessoa de verdade para tirar dúvidas</span></li>
-        <li class="bonus-l"><span><strong>+ 5 bônus:</strong> Horta Sem Abaixar, Primeira Semana Guiada (áudios), Cartão do Vendedor, Receitas da Horta e Clube da Colheita</span></li>
+        <li class="bonus-l"><span><strong>+ mais 4 bônus:</strong> Primeira Semana Guiada (áudios), Cartão do Vendedor, Receitas da Horta e Clube da Colheita</span></li>
       </ul>
       <div class="capas" aria-hidden="true">
         <img src="capas/bonus-1.jpg" alt=""><img src="capas/bonus-2.jpg" alt=""><img src="capas/bonus-3.jpg" alt=""><img src="capas/bonus-4.jpg" alt=""><img src="capas/bonus-5.jpg" alt="">
       </div>
-      <a class="btn sol" href="#" data-plano="completo">Quero o Completo</a>
+      <a class="btn sol" href="#" data-plano="completo">Quero a horta o ano todo</a>
     </article>
 
     <article class="plano basico" aria-labelledby="t-basico">
-      <h3 id="t-basico">Horta Guiada Básico</h3>
+      <h3 id="t-basico">Primeira Colheita</h3>
+      <p class="suave pequeno" style="margin-top:-0.4rem">Horta Guiada Básico · para experimentar</p>
       <div class="preco"><p class="de">De R$47</p><p class="por"><small>R$</small>4<span class="cent">,99</span></p><p class="suave pequeno">pagamento único</p></div>
       <ul class="lista-plano">
         <li><span><strong>3 projetos de janela</strong>, sem bomba: Pote Kratky, Caixa Kratky e Janela de Temperos</span></li>
@@ -336,10 +380,11 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
         <li class="nao"><span>Doutor da Planta (diagnóstico por foto)</span></li>
         <li class="nao"><span>Os 5 bônus</span></li>
       </ul>
-      <a class="btn secundario" href="#" data-plano="basico">Quero o Básico</a>
+      <a class="btn secundario" href="#" data-plano="basico">Quero só experimentar</a>
     </article>
   </div>
 
+  <p class="confianca" style="margin-top:1rem"><span>Pagamento seguro na página oficial</span><span>Cartão ou Pix</span><span>Acesso na hora pelo link</span><span>Pessoa de verdade para ajudar</span></p>
   <div class="cartao garantia" style="margin-top:1rem">
     <div class="selo"><b>30</b>dias</div>
     <div><h3>Garantia de 30 dias nos dois planos</h3><p class="pequeno">Use o app por 30 dias. Se não achar fácil, ou simplesmente não gostar, mande uma mensagem e devolvemos todo o seu dinheiro.</p></div>
@@ -348,11 +393,14 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 
 <section class="wrap secao" style="padding-top:1.6rem">
   <h2>Perguntas frequentes</h2>
-  <details class="faq"><summary>Qual a diferença entre o Básico e o Completo?</summary><p>O Básico tem 3 projetos pequenos de janela, que não usam bomba. O Completo libera todos os projetos (varanda, quintal, torre, tomate), o Doutor da Planta e os 5 bônus. Se começar pelo Básico, dá para passar para o Completo depois, dentro do app.</p></details>
+  <details class="faq"><summary>Qual a diferença entre os dois planos?</summary><p>O Primeira Colheita (Básico) tem 3 projetos pequenos de janela, que não usam bomba. O Horta o Ano Todo (Completo) libera todos os projetos (varanda, quintal, torre, tomate), o Doutor da Planta e os 5 bônus. Se começar pelo Primeira Colheita, dá para passar para o completo depois, dentro do app.</p></details>
   <details class="faq"><summary>Não sou bom com celular. Vou conseguir?</summary><p>Foi pensado para isso: letra grande, uma tarefa por tela e botão "Ouvir" que lê tudo em voz alta. E se travar, tem uma pessoa para ajudar.</p></details>
-  <details class="faq"><summary>Moro em apartamento. Serve para mim?</summary><p>Serve. Tem projetos para janela, mesa, área de serviço e varanda. No plano Básico, os 3 projetos são de janela ou mesa.</p></details>
+  <details class="faq"><summary>Moro em apartamento. Serve para mim?</summary><p>Serve. Tem projetos para janela, mesa, área de serviço e varanda. No Primeira Colheita, os 3 projetos são de janela ou mesa.</p></details>
   <details class="faq"><summary>Quanto vou gastar com o material?</summary><p>Depende do projeto. Os menores começam por volta de R$30 a R$60 e o app mostra a estimativa antes de você comprar. Os valores mudam de cidade para cidade.</p></details>
   <details class="faq"><summary>Preciso entender de hidroponia?</summary><p>Não. O app explica tudo com palavras simples e diz o que fazer em cada dia.</p></details>
+  <details class="faq"><summary>Gasta muita luz? Junta mosquito da dengue?</summary><p>Os projetos de pote e de caixa não usam bomba nem tomada. Nos maiores, a bombinha gasta parecido com uma lâmpada. A água fica fechada e no escuro, então o mosquito não tem como entrar.</p></details>
+  <details class="faq"><summary>É seguro comer?</summary><p>Sim. É a mesma alface que você compra, só que quem decide o que vai na água é você. O app usa adubo próprio para hidroponia, vendido em casa agrícola e na internet, e você não precisa de veneno.</p></details>
+  <details class="faq"><summary>Tem vídeo de graça no YouTube. Por que pagar?</summary><p>O vídeo ensina a montar e depois te deixa sozinho(a). A Horta Guiada acompanha cada dia: diz a tarefa de hoje, faz a conta do adubo em colheres e avisa antes da folha amarelar. É a diferença entre ver uma receita e ter alguém do seu lado na cozinha.</p></details>
   <details class="faq"><summary>É pagamento único ou mensal?</summary><p>Você paga uma vez e usa por 12 meses. Depois disso, renova só se quiser.</p></details>
   <details class="faq"><summary>Como recebo o acesso?</summary><p>Logo depois do pagamento chega um link no seu e-mail (e no WhatsApp, se você informar). É só tocar e o app abre no celular.</p></details>
   <a class="btn sol" href="#planos">Escolher o meu plano</a>
@@ -369,13 +417,13 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 <div class="fundo-popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titulo" aria-hidden="true">
   <div class="popup">
     <span class="etiqueta escura" style="align-self:center">Espere! Oferta só desta página</span>
-    <h2 id="popup-titulo">Leve o Completo com desconto</h2>
-    <p class="centro">Por menos de <strong>R$10 a mais</strong> que o Básico, você libera <strong>todos os projetos</strong>, o <strong>Doutor da Planta</strong> e os <strong>5 bônus</strong>.</p>
+    <h2 id="popup-titulo">Leve a horta o ano todo com desconto</h2>
+    <p class="centro">Por menos de <strong>R$10 a mais</strong>, você libera <strong>todos os projetos</strong>, o <strong>Doutor da Planta</strong> e os <strong>5 bônus</strong>, incluindo a <strong>Horta Sem Abaixar</strong>.</p>
     <div class="preco"><p class="de">De R$29,90</p><p class="por"><small>R$</small>14<span style="font-size:1.6rem">,90</span></p></div>
     <span class="economia">Você economiza R$15</span>
     <div class="capas" aria-hidden="true"><img src="capas/bonus-1.jpg" alt=""><img src="capas/bonus-2.jpg" alt=""><img src="capas/bonus-3.jpg" alt=""><img src="capas/bonus-4.jpg" alt=""><img src="capas/bonus-5.jpg" alt=""></div>
-    <a class="btn sol" href="#" data-plano="desconto">Sim! Quero o Completo por R$14,90</a>
-    <a class="btn link" href="#" data-plano="basico-direto">Não, obrigado. Quero só o Básico por R$4,99</a>
+    <a class="btn sol" href="#" data-plano="desconto">Sim! Quero o completo por R$14,90</a>
+    <a class="btn link" href="#" data-plano="basico-direto">Não, obrigado. Quero só a Primeira Colheita por R$4,99</a>
   </div>
 </div>
 
@@ -391,6 +439,7 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
     basico: "https://appdigitalhub.com.br/c/1C69528F"      // Horta Guiada Básico R$4,99
   };
 
+  document.addEventListener("click", function (ev) { var m = ev.target.closest("[data-mito]"); if (m) m.classList.add("virado"); });
   var popup = document.getElementById("popup");
   var aviso = document.getElementById("aviso");
   var ultimoFoco = null;

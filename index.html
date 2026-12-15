@@ -204,6 +204,30 @@ details.faq p { padding: 0 1rem 1rem; }
 .aviso-teste { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 0.8rem 1.1rem; border-radius: 12px; z-index: 60; max-width: 92vw; font-size: 0.92rem; display: none; }
 .aviso-teste.mostrar { display: block; }
 
+/* Verdade ou mito (toque para virar) */
+.mitos { display: flex; flex-direction: column; gap: 0.7rem; }
+.mito { text-align: left; font: inherit; color: inherit; background: var(--cartao); border: 2px solid var(--linha); border-radius: 16px; padding: 1rem 1.05rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.35rem; }
+.mito .crenca { font-weight: 700; font-size: 1.05rem; }
+.mito .crenca::before { content: "\201C"; }
+.mito .crenca::after { content: "\201D"; }
+.mito .toque { color: var(--agua); font-weight: 700; font-size: 0.9rem; }
+.mito .resposta { display: none; }
+.mito.virado { border-color: var(--folha); background: var(--broto); }
+.mito.virado .toque { display: none; }
+.mito.virado .resposta { display: block; }
+.mito .selo-mito { display: inline-block; background: var(--alerta); color: #fff; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.1rem 0.55rem; border-radius: 999px; margin-right: 0.35rem; }
+/* Como você recebe */
+.passos-entrega { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.passos-entrega li { display: grid; grid-template-columns: 44px 1fr; gap: 0.7rem; align-items: start; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 0.85rem 0.9rem; }
+.passos-entrega .num { width: 40px; height: 40px; border-radius: 50%; background: var(--folha); color: #fff; font-weight: 700; font-size: 1.15rem; display: grid; place-items: center; }
+.confianca { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 0.9rem; font-size: 0.85rem; color: var(--tinta-suave); text-align: center; }
+.confianca span::before { content: "\2714\FE0E  "; color: var(--folha); font-weight: 700; }
+/* Linha do tempo do resultado */
+.linha-tempo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; text-align: center; }
+.linha-tempo div { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 0.6rem 0.35rem; font-size: 0.85rem; }
+.linha-tempo b { display: block; font-family: var(--fonte-titulo); color: var(--folha-escura); font-size: 1.05rem; }
+.perfil { background: var(--sol-claro); border: 2px solid var(--sol); border-radius: 14px; padding: 0.7rem 0.9rem; font-weight: 700; }
+
 footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); text-align: center; display: flex; flex-direction: column; gap: 0.4rem; }
 </style>
 <!-- Meta Pixel Code -->
@@ -233,40 +257,71 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 
   <!-- CAPA -->
   <section class="tela ativa" id="t-capa" aria-labelledby="capa-titulo">
-    <h1 id="capa-titulo" class="centro">Alface fresquinha na sua casa toda semana, mesmo que você já tenha desistido de horta antes</h1>
+    <h1 id="capa-titulo" class="centro">Descubra qual horta sem terra cabe na sua casa, e que você cuida em pé, sem precisar se abaixar</h1>
     <div class="foto-capa"><img src="app/img/hero.jpg" alt="Senhora sorrindo e colhendo alface de uma bancada de hidroponia na varanda"></div>
     <div class="cartao verde">
-      <h3>Você só vai precisar de:</h3>
+      <h3>Mesmo que suas plantas já tenham morrido antes:</h3>
       <ul class="lista-check">
-        <li>Um cantinho em casa: varanda, área de serviço, quintal ou janela</li>
-        <li>2 minutos por dia, cuidando em pé, sem abaixar</li>
-        <li>O app que avisa o que fazer em cada dia</li>
+        <li>Sem terra, sem sujeira e sem bicho de chão</li>
+        <li>Na altura da cintura: nada de costas e joelhos doendo</li>
+        <li>O app avisa o que fazer em cada dia, com letra grande</li>
       </ul>
     </div>
-    <button class="btn sol" type="button" data-ir="q1">Descobrir a horta ideal para mim</button>
-    <p class="centro suave pequeno">São 8 perguntas rápidas. Leva menos de 1 minuto.</p>
+    <button class="btn sol" type="button" data-ir="q1">Ver minha horta ideal</button>
+    <p class="centro suave pequeno">Responda 13 perguntinhas de um toque e receba o seu plano passo a passo. Leva 1 minuto.</p>
   </section>
 
   <!-- PERGUNTAS (geradas pelo script) -->
   <section class="tela" id="t-pergunta" aria-live="polite"></section>
 
-  <!-- TELA INTERMEDIÁRIA: A CULPA NÃO FOI SUA -->
+  <!-- AQUECIMENTO A: NÃO É FALTA DE MÃO BOA -->
   <section class="tela" id="t-culpa">
     <span class="etiqueta escura">Antes de continuar</span>
-    <h1>Se a sua horta já morreu antes, a culpa não foi sua</h1>
-    <div class="cartao"><img class="foto" src="app/img/problema.jpg" alt="Alfaces murchas e amareladas numa horta de canos"><p>A maioria das hortas caseiras morre entre a 2ª e a 5ª semana por um motivo que ninguém enxerga: <strong>a água muda sem dar sinal</strong>. Quando a folha amarela, o problema já tem dias.</p></div>
-    <p>Na Horta Guiada, o app avisa você <strong>antes</strong> disso acontecer. Vamos continuar?</p>
+    <h1 id="culpa-titulo">Não é falta de mão boa</h1>
+    <div class="cartao"><img class="foto" src="app/img/problema.jpg" alt="Alfaces murchas e amareladas numa horta de canos"><p>A maioria das hortas caseiras morre por 3 motivos: <strong>água demais ou de menos</strong>, <strong>terra com bichos e fungos</strong> e <strong>falta de alguém dizendo o que fazer em cada dia</strong>.</p></div>
+    <p>Não é você, é o método. A horta na água resolve os dois primeiros, e o app resolve o terceiro: ele avisa a tarefa do dia <strong>antes</strong> da folha amarelar.</p>
     <button class="btn" type="button" data-ir="proxima">Continuar</button>
   </section>
 
-  <!-- TELA INTERMEDIÁRIA: COMO FUNCIONA -->
+  <!-- AQUECIMENTO B: VERDADE OU MITO -->
+  <section class="tela" id="t-mito">
+    <span class="etiqueta">Verdade ou mito?</span>
+    <h1>O que muita gente pensa da horta na água</h1>
+    <p class="suave">Toque em cada frase para ver a resposta.</p>
+    <div class="mitos">
+      <button class="mito" type="button" data-mito><span class="crenca">Precisa de bomba e gasta muita luz</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>Os projetos de pote e de caixa funcionam <strong>sem bomba e sem tomada</strong>. Só os maiores usam uma bombinha, que gasta parecido com uma lâmpada.</span></button>
+      <button class="mito" type="button" data-mito><span class="crenca">Junta mosquito da dengue</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>A água fica <strong>fechada e no escuro</strong>, dentro do pote ou da caixa. O mosquito não tem como entrar, e ainda evita limo e cheiro.</span></button>
+      <button class="mito" type="button" data-mito><span class="crenca">Precisa entender de química</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>O app faz a conta por você e responde em <strong>colheres</strong>: "coloque 2 colheres do adubo A". Nada de grama nem mililitro.</span></button>
+      <button class="mito" type="button" data-mito><span class="crenca">Tem que comprar equipamento caro</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>Dá para começar com <strong>pote de sorvete, garrafa ou galão</strong> reaproveitado. O app mostra a lista e o custo antes de você comprar qualquer coisa.</span></button>
+    </div>
+    <button class="btn" type="button" data-ir="proxima">Continuar</button>
+  </section>
+
+  <!-- AQUECIMENTO C: COMO VOCÊ RECEBE -->
+  <section class="tela" id="t-entrega">
+    <span class="etiqueta escura">Sem complicação</span>
+    <h1>Como você recebe a sua Horta Guiada</h1>
+    <ol class="passos-entrega">
+      <li><span class="num">1</span><span>Você paga na <strong>página oficial de pagamento</strong>, com cartão ou Pix.</span></li>
+      <li><span class="num">2</span><span>Na hora chega uma mensagem no seu <strong>WhatsApp</strong> e no seu <strong>e-mail</strong> com o link.</span></li>
+      <li><span class="num">3</span><span>Você toca no link e o app abre no celular. <strong>Não precisa baixar da loja nem criar senha difícil.</strong></span></li>
+    </ol>
+    <div class="cartao verde">
+      <p><strong>Ficou com dúvida?</strong> Tem uma pessoa de verdade para te ajudar pelo WhatsApp.</p>
+      <p><strong>Garantia de 30 dias:</strong> se não gostar, é só mandar uma mensagem e devolvemos todo o seu dinheiro.</p>
+    </div>
+    <button class="btn" type="button" data-ir="proxima">Continuar</button>
+  </section>
+
+  <!-- AQUECIMENTO D: COMO FUNCIONA -->
   <section class="tela" id="t-como">
     <span class="etiqueta">Como funciona</span>
-    <h1>Da muda à colheita em cerca de 5 semanas</h1>
+    <h1>Não é um livro que você lê e esquece</h1>
     <div class="cartao"><img class="foto" src="app/img/fases.jpg" alt="Três pés de alface em fases diferentes de crescimento"></div>
     <ol class="lista-check" style="counter-reset:x">
       <li><span><strong>Monte</strong> com a lista de compras e o passo a passo, uma etapa por tela.</span></li>
-      <li><span><strong>Cuide</strong> 2 minutos por dia com a tarefa que o app mostra.</span></li>
+      <li><span><strong>Cuide</strong> 2 minutos por dia: o app mostra a tarefa de hoje, como "complete a água até a marca".</span></li>
+      <li><span><strong>Folha amarela?</strong> Tire uma foto e o app diz o que fazer.</span></li>
       <li><span><strong>Colha</strong> na data que o app calcula para a sua horta.</span></li>
     </ol>
     <button class="btn" type="button" data-ir="proxima">Continuar</button>
@@ -275,10 +330,10 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
   <!-- CARREGANDO -->
   <section class="tela carregando" id="t-carregando">
     <div class="girando" aria-hidden="true"></div>
-    <h2>Montando o seu projeto…</h2>
+    <h2 id="carga-titulo">Montando o seu plano…</h2>
     <ul class="passos-carga" id="passos-carga">
-      <li>Analisando o seu espaço</li>
-      <li>Escolhendo o sistema certo</li>
+      <li>Analisando o seu espaço e o sol</li>
+      <li>Escolhendo um sistema que você cuida sem se abaixar</li>
       <li>Calculando o custo dos materiais</li>
       <li>Preparando o seu calendário de colheita</li>
     </ul>
@@ -288,10 +343,12 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
   <section class="tela" id="t-resultado">
     <p class="suave"><strong id="r-nome">Pronto!</strong> Este é o seu projeto ideal:</p>
     <h1 id="r-projeto">Bancada NFT 12</h1>
+    <p class="perfil" id="r-perfil" hidden></p>
     <div class="cartao">
       <img class="foto" id="r-foto" src="app/img/nft.jpg" alt="">
       <div id="r-info"></div>
     </div>
+    <div class="linha-tempo" id="r-tempo"></div>
     <div class="cartao verde" id="r-motivos"></div>
 
     <div class="secao">
@@ -341,26 +398,29 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
       <div class="planos" style="margin-top:0.6rem">
         <article class="plano destaque" aria-labelledby="t-completo">
           <span class="fita">Recomendado</span>
-          <h3 id="t-completo">Horta Guiada Completo</h3>
+          <h3 id="t-completo">Horta o Ano Todo</h3>
+          <p class="suave pequeno" style="margin-top:-0.4rem">Horta Guiada Completo · o mais escolhido</p>
           <div class="preco"><p class="de">De R$197</p><p class="por"><small>R$</small>29<span class="cent">,90</span></p><p class="suave pequeno">pagamento único · ou parcelado no cartão</p></div>
           <ul class="lista-plano">
             <li><span><strong>Todos os projetos</strong> (mais de 10): janela, área de serviço, varanda, quintal, torre e tomate</span></li>
+            <li class="bonus-l"><span><strong>Bônus Horta Sem Abaixar</strong>: a bancada na altura da cintura, com lista de material e montagem</span></li>
             <li><span>Quiz que escolhe o <strong>projeto ideal</strong> para o seu espaço</span></li>
             <li><span>Montagem passo a passo e lista de compras</span></li>
             <li><span>Tela "Hoje": a tarefa de 2 minutos e o calendário de colheita</span></li>
             <li><span>Calculadora do adubo em colheres e leitura da fitinha de acidez</span></li>
-            <li><span><strong>Doutor da Planta</strong>: diagnóstico por foto</span></li>
+            <li><span><strong>Doutor da Planta</strong>: folha amarela, bichinho ou limo? Tire uma foto e ele diz o que fazer</span></li>
             <li><span>Letra grande, botão "Ouvir" e uma pessoa de verdade para tirar dúvidas</span></li>
-            <li class="bonus-l"><span><strong>+ 5 bônus:</strong> Horta Sem Abaixar, Primeira Semana Guiada (áudios), Cartão do Vendedor, Receitas da Horta e Clube da Colheita</span></li>
+            <li class="bonus-l"><span><strong>+ mais 4 bônus:</strong> Primeira Semana Guiada (áudios), Cartão do Vendedor, Receitas da Horta e Clube da Colheita</span></li>
           </ul>
           <div class="capas" aria-hidden="true">
             <img src="site/capas/bonus-1.jpg" alt=""><img src="site/capas/bonus-2.jpg" alt=""><img src="site/capas/bonus-3.jpg" alt=""><img src="site/capas/bonus-4.jpg" alt=""><img src="site/capas/bonus-5.jpg" alt="">
           </div>
-          <a class="btn sol" href="#" data-plano="completo">Quero o Completo</a>
+          <a class="btn sol" href="#" data-plano="completo">Quero a horta o ano todo</a>
         </article>
 
         <article class="plano basico" aria-labelledby="t-basico">
-          <h3 id="t-basico">Horta Guiada Básico</h3>
+          <h3 id="t-basico">Primeira Colheita</h3>
+          <p class="suave pequeno" style="margin-top:-0.4rem">Horta Guiada Básico · para experimentar</p>
           <div class="preco"><p class="de">De R$47</p><p class="por"><small>R$</small>4<span class="cent">,99</span></p><p class="suave pequeno">pagamento único</p></div>
           <ul class="lista-plano">
             <li><span><strong>3 projetos de janela</strong>, sem bomba: Pote Kratky, Caixa Kratky e Janela de Temperos</span></li>
@@ -373,10 +433,11 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
             <li class="nao"><span>Os 5 bônus</span></li>
           </ul>
           <p class="pequeno" id="nota-basico" hidden></p>
-          <a class="btn secundario" href="#" data-plano="basico">Quero o Básico</a>
+          <a class="btn secundario" href="#" data-plano="basico">Quero só experimentar</a>
         </article>
       </div>
 
+      <p class="confianca"><span>Pagamento seguro na página oficial</span><span>Cartão ou Pix</span><span>Acesso na hora pelo WhatsApp</span><span>Pessoa de verdade para ajudar</span></p>
       <div class="cartao garantia">
         <div class="selo"><b>30</b>dias</div>
         <div><h3>Garantia de 30 dias nos dois planos</h3><p class="pequeno">Use o app por 30 dias. Se não achar fácil, ou simplesmente não gostar, mande uma mensagem e devolvemos todo o seu dinheiro.</p></div>
@@ -385,11 +446,14 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 
     <div class="secao">
       <h2>Perguntas frequentes</h2>
-      <details class="faq"><summary>Qual a diferença entre o Básico e o Completo?</summary><p>O Básico tem 3 projetos pequenos de janela, que não usam bomba. O Completo libera todos os projetos (varanda, quintal, torre, tomate), o Doutor da Planta e os 5 bônus. Se começar pelo Básico, dá para passar para o Completo depois, dentro do app.</p></details>
+      <details class="faq"><summary>Qual a diferença entre os dois planos?</summary><p>O Primeira Colheita (Básico) tem 3 projetos pequenos de janela, que não usam bomba. O Horta o Ano Todo (Completo) libera todos os projetos (varanda, quintal, torre, tomate), o Doutor da Planta e os 5 bônus. Se começar pelo Primeira Colheita, dá para passar para o completo depois, dentro do app.</p></details>
       <details class="faq"><summary>Não sou bom com celular. Vou conseguir?</summary><p>Foi pensado para isso: letra grande, uma tarefa por tela, botão "Ouvir" que lê tudo em voz alta e entrada com código pelo WhatsApp, sem senha. E se travar, tem uma pessoa para ajudar.</p></details>
       <details class="faq"><summary>Moro em apartamento. Serve para mim?</summary><p>Serve. Tem projetos para janela, mesa, área de serviço e varanda. O quiz escolhe o que cabe no seu espaço.</p></details>
       <details class="faq"><summary>Quanto vou gastar com o material?</summary><p>Depende do projeto. Os menores começam por volta de R$30 a R$60 e o app mostra a estimativa antes de você comprar. Os valores mudam de cidade para cidade.</p></details>
       <details class="faq"><summary>Preciso entender de hidroponia?</summary><p>Não. O app explica tudo com palavras simples e diz o que fazer em cada dia.</p></details>
+      <details class="faq"><summary>Gasta muita luz? Junta mosquito da dengue?</summary><p>Os projetos de pote e de caixa não usam bomba nem tomada. Nos maiores, a bombinha gasta parecido com uma lâmpada. A água fica fechada e no escuro, então o mosquito não tem como entrar.</p></details>
+      <details class="faq"><summary>É seguro comer?</summary><p>Sim. É a mesma alface que você compra, só que quem decide o que vai na água é você. O app usa adubo próprio para hidroponia, vendido em casa agrícola e na internet, e você não precisa de veneno.</p></details>
+      <details class="faq"><summary>Tem vídeo de graça no YouTube. Por que pagar?</summary><p>O vídeo ensina a montar e depois te deixa sozinho(a). A Horta Guiada acompanha cada dia: diz a tarefa de hoje, faz a conta do adubo em colheres e avisa antes da folha amarelar. É a diferença entre ver uma receita e ter alguém do seu lado na cozinha.</p></details>
       <details class="faq"><summary>É pagamento único ou mensal?</summary><p>Você paga uma vez e usa por 12 meses. Depois disso, renova só se quiser.</p></details>
       <details class="faq"><summary>Como recebo o acesso?</summary><p>Logo depois do pagamento chega um link no seu WhatsApp e no seu e-mail. É só tocar e o app abre no celular.</p></details>
       <button class="btn sol" type="button" data-ir="oferta">Escolher o meu plano</button>
@@ -404,13 +468,13 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 <div class="fundo-popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titulo" aria-hidden="true">
   <div class="popup">
     <span class="etiqueta escura" style="align-self:center">Espere! Oferta só desta página</span>
-    <h2 id="popup-titulo">Leve o Completo com desconto</h2>
-    <p class="centro">Por menos de <strong>R$10 a mais</strong> que o Básico, você libera <strong>todos os projetos</strong>, o <strong>Doutor da Planta</strong> e os <strong>5 bônus</strong>.<span id="pp-proj"></span></p>
+    <h2 id="popup-titulo">Leve a horta o ano todo com desconto</h2>
+    <p class="centro">Por menos de <strong>R$10 a mais</strong>, você libera <strong>todos os projetos</strong>, o <strong>Doutor da Planta</strong> e os <strong>5 bônus</strong>, incluindo a <strong>Horta Sem Abaixar</strong>.<span id="pp-proj"></span></p>
     <div class="preco"><p class="de">De R$29,90</p><p class="por"><small>R$</small>14<span style="font-size:1.6rem">,90</span></p></div>
     <span class="economia">Você economiza R$15</span>
     <div class="capas" aria-hidden="true"><img src="site/capas/bonus-1.jpg" alt=""><img src="site/capas/bonus-2.jpg" alt=""><img src="site/capas/bonus-3.jpg" alt=""><img src="site/capas/bonus-4.jpg" alt=""><img src="site/capas/bonus-5.jpg" alt=""></div>
-    <a class="btn sol" href="#" data-plano="desconto">Sim! Quero o Completo por R$14,90</a>
-    <a class="btn link" href="#" data-plano="basico-direto">Não, obrigado. Quero só o Básico por R$4,99</a>
+    <a class="btn sol" href="#" data-plano="desconto">Sim! Quero o completo por R$14,90</a>
+    <a class="btn link" href="#" data-plano="basico-direto">Não, obrigado. Quero só a Primeira Colheita por R$4,99</a>
   </div>
 </div>
 
@@ -424,15 +488,21 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 <script>
 (function () {
   "use strict";
+  var COLHEITA = { folhas: "alface", temperos: "cheiro-verde e temperos", tomate: "tomate", tudo: "alface" };
   var PERGUNTAS = [
-    { id: "experiencia", t: "Você já tentou ter horta antes?", o: [["nunca", "Nunca tentei"], ["terra", "Tentei na terra e não deu certo"], ["tenho", "Já tenho uma horta"]] },
-    { id: "espaco", t: "Onde você teria espaço?", o: [["varanda", "Varanda"], ["quintal", "Quintal"], ["servico", "Área de serviço"], ["janela", "Janela ou mesa"]] },
-    { id: "sol", t: "Quanto sol bate nesse lugar?", o: [["manha", "Sol de manhã"], ["tarde", "Sol forte à tarde"], ["pouco", "Quase nenhum sol"]] },
-    { id: "postura", t: "Você prefere cuidar em pé ou pode se abaixar?", o: [["empe", "Prefiro tudo em pé", "Sem abaixar nem carregar peso"], ["tanto", "Tanto faz"]] },
-    { id: "colher", t: "O que você mais quer colher?", o: [["folhas", "Alface e outras folhas"], ["temperos", "Temperos", "Manjericão, salsa, cebolinha"], ["tomate", "Tomate e pimentão"], ["tudo", "Um pouco de tudo"]] },
-    { id: "orcamento", t: "Quanto quer investir no primeiro sistema?", o: [["ate200", "Até R$200"], ["ate500", "De R$200 a R$500"], ["mais500", "Mais de R$500"]] },
-    { id: "objetivo", t: "Qual é o seu maior objetivo?", o: [["limpa", "Comer comida limpa"], ["ocupacao", "Ter uma ocupação gostosa"], ["economia", "Economizar no mercado"], ["renda", "Ganhar uma renda extra"]] },
-    { id: "companhia", t: "Quem vai acompanhar a horta com você?", o: [["sozinho", "Vou cuidar sozinho"], ["conjuge", "Eu e meu marido ou minha esposa"], ["familia", "Filhos ou netos"]] }
+    { id: "fase", t: "Em que fase da vida você está?", o: [["aposentada", "Aposentada(o), com mais tempo para mim"], ["quase", "Quase me aposentando"], ["trabalho", "Ainda trabalho e quero algo para relaxar"], ["familia", "Cuido da casa e da família"]] },
+    { id: "espaco", t: "Onde você imagina a sua horta?", o: [["quintal", "Quintal, área ou laje"], ["varanda", "Varanda"], ["servico", "Área de serviço"], ["janela", "Janela ou cozinha", "Bom para apartamento"]] },
+    { id: "experiencia", t: "Você já teve horta ou plantas antes?", o: [["nunca", "Nunca plantei"], ["morreu", "Tentei, mas as plantas morreram"], ["trabalho", "Tenho, mas dá muito trabalho"], ["mae", "Cresci com a horta da minha mãe ou avó"]] },
+    { id: "atrapalha", t: "O que mais atrapalha (ou atrapalhava) numa horta?", o: [["abaixar", "Me abaixar", "As costas e os joelhos reclamam"], ["sujeira", "Terra, sujeira e bichos"], ["rega", "Não sei se rego demais ou de menos"], ["esqueco", "Esqueço de cuidar"], ["amarela", "Não sei o que fazer quando a folha amarela"]] },
+    { id: "postura", t: "Como você prefere cuidar das suas plantinhas?", o: [["empe", "Em pé, na altura da cintura", "Sem se abaixar nem carregar peso"], ["sentada", "Sentada, numa mesa"], ["tanto", "Tanto faz"]] },
+    { id: "sol", t: "Quanto sol bate nesse lugar?", o: [["manha", "Sol a manhã toda"], ["algumas", "Algumas horas de sol"], ["pouco", "Quase nenhum sol"], ["naosei", "Não sei dizer"]] },
+    { id: "colher", t: "O que você quer colher primeiro?", o: [["folhas", "Alface e outras folhas"], ["temperos", "Cheiro-verde e temperos", "Salsinha, cebolinha, manjericão"], ["tomate", "Tomate"], ["tudo", "Um pouco de tudo"]] },
+    { id: "paraquem", t: "Para quem você quer colher?", o: [["mim", "Para mim"], ["casa", "Para a casa e a família"], ["netos", "Para os netos verem a comida nascendo"], ["vizinhos", "Para dar ou vender aos vizinhos"]] },
+    { id: "importa", t: "O que mais importa para você numa horta?", o: [["limpa", "Comida limpa, sem veneno"], ["economia", "Economizar na feira"], ["ocupacao", "Uma ocupação gostosa, ver a hora passar"], ["lembranca", "Reviver a horta da minha mãe ou avó"]] },
+    { id: "orcamento", t: "Quanto quer gastar para montar?", o: [["ate200", "Quase nada", "Reaproveitando pote, garrafa e galão"], ["ate250", "Até uns R$250"], ["mais500", "Posso investir mais numa horta bonita"], ["naosei", "Ainda não sei"]] },
+    { id: "celular", t: "Como você se sente com o celular?", o: [["tranquila", "Uso WhatsApp todo dia, tranquilo(a)"], ["maismenos", "Mais ou menos"], ["ajuda", "Às vezes preciso de ajuda"]] },
+    { id: "tempo", t: "Quanto tempo por dia você teria para a horta?", o: [["5", "Uns 5 minutinhos"], ["15", "Uns 15 minutos"], ["mais", "Mais que isso"]] },
+    { id: "compromisso", t: function (r) { return "Se eu te mostrar o passo a passo para colher " + ({ temperos: "os seus primeiros temperos", tomate: "o seu primeiro tomate" }[r.colher] || "a sua primeira alface") + " em cerca de " + (r.colher === "tomate" ? "70" : "40") + " dias, você seguiria 2 minutos por dia?"; }, o: [["sim", "Sim, quero começar"], ["medo", "Quero, mas tenho medo de errar"]] }
   ];
   var ROTULO = {};
   PERGUNTAS.forEach(function (q) { q.o.forEach(function (o) { ROTULO[q.id + ":" + o[0]] = o[1]; }); });
@@ -448,7 +518,7 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
     "dutch-2": { nome: "Baldes de Tomate", img: "dutch", plantas: "2 pés de tomate", espaco: "Varanda com bastante sol", custo: "R$150 a R$250", energia: "Bomba de água pequena", ciclo: 70 }
   };
   function recomendar(r) {
-    var orc = r.orcamento || "ate500";
+    var orc = { ate200: "ate200", ate250: "ate500", mais500: "mais500" }[r.orcamento] || "ate500";
     if (r.colher === "temperos") return "temperos";
     if (r.colher === "tomate") return "dutch-2";
     if (r.colher === "tudo" && (r.espaco === "varanda" || r.espaco === "quintal") && orc !== "ate200") return "torre-28";
@@ -459,12 +529,13 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
     return "nft-12";
   }
 
-  var resp = {}, i = 0, intermediarias = { 1: "t-culpa", 4: "t-como" }, mostradas = {};
+  // Telas de aquecimento: aparecem depois de responder N perguntas.
+  var resp = {}, i = 0, intermediarias = { 3: ["t-culpa"], 6: ["t-mito"], 12: ["t-entrega", "t-como"] }, mostradas = {};
   var ICONE_VOLTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  var ORDEM_TELA = { "t-capa": 0, "t-culpa": 1.5, "t-como": 4.5, "t-carregando": 9, "t-resultado": 10 }, telasVistas = {};
+  var ORDEM_TELA = { "t-capa": 0, "t-culpa": 3.5, "t-mito": 6.5, "t-entrega": 12.3, "t-como": 12.6, "t-carregando": 14, "t-resultado": 15 }, telasVistas = {};
   function marcarTela(id, ordem) {
     if (telasVistas[id]) return; telasVistas[id] = true;
     if (window.hgEv) hgEv("tela", ordem, { id: id });
@@ -484,21 +555,25 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
     var q = PERGUNTAS[i], el = document.getElementById("t-pergunta");
     marcarTela("p" + (i + 1) + "-" + q.id, i + 1);
     el.innerHTML = '<div class="cabeca-quiz"><button class="voltar" type="button" data-ir="voltar" aria-label="Pergunta anterior">' + ICONE_VOLTA + '</button><div class="progresso" aria-hidden="true"><span style="width:' + Math.round((i + 1) / PERGUNTAS.length * 100) + '%"></span></div><span class="suave pequeno"><strong>' + (i + 1) + " de " + PERGUNTAS.length + "</strong></span></div>" +
-      "<h1>" + esc(q.t) + '</h1><div class="opcoes">' + q.o.map(function (o) {
+      "<h1>" + esc(typeof q.t === "function" ? q.t(resp) : q.t) + '</h1><div class="opcoes">' + q.o.map(function (o) {
         return '<button class="opcao" type="button" data-q="' + q.id + '" data-v="' + o[0] + '"><span class="bola" aria-hidden="true"' + (resp[q.id] === o[0] ? ' style="background:var(--folha);border-color:var(--folha)"' : "") + "></span><span>" + esc(o[1]) + (o[2] ? "<small>" + esc(o[2]) + "</small>" : "") + "</span></button>";
       }).join("") + "</div>";
     mostrar("t-pergunta");
   }
 
   function avancar() {
-    if (intermediarias[i] && !mostradas[i] && (i !== 1 || resp.experiencia === "terra" || resp.experiencia === "nunca")) {
-      mostradas[i] = true; mostrar(intermediarias[i]); return;
+    var fila = intermediarias[i] || [];
+    for (var k = 0; k < fila.length; k++) {
+      if (!mostradas[fila[k]]) { mostradas[fila[k]] = true; mostrar(fila[k]); return; }
     }
     if (i < PERGUNTAS.length) { pergunta(); return; }
     carregar();
   }
 
+  var LUGAR = { quintal: "de quintal", varanda: "de varanda", servico: "da área de serviço", janela: "de janela" };
   function carregar() {
+    document.getElementById("carga-titulo").textContent = "Montando o plano da sua horta " + (LUGAR[resp.espaco] || "") +
+      (resp.postura === "sentada" ? ", para cuidar sentado(a)" : ", em pé, sem se abaixar") + ", com " + (COLHEITA[resp.colher] || "alface") + "…";
     mostrar("t-carregando");
     var itens = document.querySelectorAll("#passos-carga li"), k = 0;
     itens.forEach(function (li) { li.classList.remove("feito"); });
@@ -519,14 +594,31 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
       '<div class="linha-info"><span>Custo estimado do material</span><span>' + p.custo + '</span></div>' +
       '<div class="linha-info"><span>Primeira colheita</span><span>cerca de ' + p.ciclo + ' dias</span></div>' +
       '<div class="linha-info"><span>Energia</span><span>' + p.energia + '</span></div>';
-    var motivos = ["espaco", "orcamento", "colher", "postura"].filter(function (k) { return resp[k]; }).map(function (k) { return "<li>" + esc(ROTULO[k + ":" + resp[k]]) + "</li>"; }).join("");
+    var motivos = ["espaco", "postura", "colher", "orcamento"].filter(function (k) { return resp[k] && resp[k] !== "naosei" && resp[k] !== "tanto"; }).map(function (k) { return "<li>" + esc(ROTULO[k + ":" + resp[k]]) + "</li>"; }).join("");
     var extra = "";
+    var DOR = {
+      abaixar: "<strong>Costas e joelhos?</strong> O seu projeto fica na altura da cintura. Você cuida em pé, sem se abaixar.",
+      sujeira: "<strong>Sem terra e sem sujeira:</strong> a planta cresce na água, então não tem bicho de chão nem barro.",
+      rega: "<strong>Nada de adivinhar a rega:</strong> na horta na água a planta bebe sozinha, e o app avisa quando completar.",
+      esqueco: "<strong>Esquece de cuidar?</strong> O app manda a tarefa do dia no seu WhatsApp. É só fazer o que ele mostra.",
+      amarela: "<strong>Folha amarela?</strong> Tire uma foto e o Doutor da Planta diz a causa provável e o que fazer agora."
+    };
+    if (DOR[resp.atrapalha]) extra += '<p class="pequeno">' + DOR[resp.atrapalha] + "</p>";
+    if (resp.experiencia === "morreu") extra += '<p class="pequeno"><strong>Suas plantas já morreram antes?</strong> Desta vez você não vai estar sozinho(a): o app acompanha cada dia até a colheita.</p>';
     if (resp.sol === "pouco") extra += '<p class="pequeno"><strong>Pouco sol?</strong> O app mostra como usar uma lâmpada de LED para plantas.</p>';
-    if (resp.companhia === "familia") extra += '<p class="pequeno"><strong>Filhos ou netos por perto?</strong> Eles podem acompanhar a horta pelo celular deles.</p>';
-    if (resp.objetivo === "renda") extra += '<p class="pequeno"><strong>Pensando em renda extra?</strong> Depois da compra você vai ver uma oferta especial sobre isso.</p>';
+    if (resp.celular === "ajuda" || resp.celular === "maismenos") extra += '<p class="pequeno"><strong>Não se dá bem com o celular?</strong> Letra grande, uma tarefa por tela, botão "Ouvir" que lê tudo em voz alta e uma pessoa de verdade para ajudar no WhatsApp.</p>';
+    if (resp.paraquem === "netos") extra += '<p class="pequeno"><strong>Os netos vão adorar:</strong> eles podem acompanhar a horta crescendo pelo celular deles.</p>';
+    if (resp.paraquem === "vizinhos") extra += '<p class="pequeno"><strong>Quer dar ou vender o que sobrar?</strong> O plano completo tem o Cartão do Vendedor, para oferecer aos vizinhos.</p>';
+    if (resp.compromisso === "medo") extra += '<p class="pequeno"><strong>Medo de errar?</strong> É exatamente para isso que o app existe: ele diz o que fazer em cada dia e avisa antes do problema.</p>';
+    var perfil = document.getElementById("r-perfil");
+    perfil.hidden = false;
+    perfil.textContent = "Seu perfil: Horta na Água " + (LUGAR[resp.espaco] || "") + (resp.postura === "sentada" ? ", para cuidar sentado(a)" : ", sem se abaixar") +
+      ". Primeira colheita: " + (COLHEITA[resp.colher] || "alface") + ". Tempo: 2 minutos por dia.";
+    var meio = Math.round(p.ciclo / 2.6);
+    document.getElementById("r-tempo").innerHTML = "<div><b>Hoje</b>monta com o passo a passo</div><div><b>Dia " + meio + "</b>as mudinhas já crescem</div><div><b>Dia " + p.ciclo + "</b>primeira colheita</div>";
     var noBasico = ["kratky-4", "temperos"].indexOf(id) >= 0, nb = document.getElementById("nota-basico");
     nb.hidden = false;
-    nb.innerHTML = noBasico ? "<strong>O seu projeto ideal (" + esc(p.nome) + ") está incluído no Básico.</strong>" : "<strong>Atenção:</strong> o seu projeto ideal (" + esc(p.nome) + ") <strong>não</strong> está no Básico. Ele faz parte do Completo.";
+    nb.innerHTML = noBasico ? "<strong>O seu projeto ideal (" + esc(p.nome) + ") está incluído neste plano.</strong>" : "<strong>Atenção:</strong> o seu projeto ideal (" + esc(p.nome) + ") <strong>não</strong> está neste plano. Ele faz parte do Horta o Ano Todo.";
     document.getElementById("pp-proj").innerHTML = noBasico ? "" : " Inclusive o seu projeto ideal, <strong>" + esc(p.nome) + "</strong>.";
     document.getElementById("r-motivos").innerHTML = "<h3>Escolhemos este porque você disse</h3><ul class='lista-check'>" + motivos + "</ul>" + extra;
     mostrar("t-resultado");
@@ -543,6 +635,8 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
   if (location.search) document.querySelectorAll("a[data-checkout]").forEach(function (a) { a.href = a.href + (a.href.indexOf("?") < 0 ? "?" : "&") + location.search.slice(1); });
 
   document.addEventListener("click", function (ev) {
+    var m = ev.target.closest("[data-mito]");
+    if (m) { m.classList.add("virado"); return; }
     var b = ev.target.closest("[data-ir],[data-q]");
     if (!b) return;
     if (b.hasAttribute("data-q")) {
@@ -552,7 +646,7 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
     var d = b.getAttribute("data-ir");
     if (d === "q1") { i = 0; resp = {}; mostradas = {}; pergunta(); }
     else if (d === "voltar") { if (i > 0) { i--; pergunta(); } else mostrar("t-capa"); }
-    else if (d === "proxima") { if (i < PERGUNTAS.length) pergunta(); else carregar(); }
+    else if (d === "proxima") { avancar(); }
     else if (d === "oferta") { document.getElementById("oferta").scrollIntoView({ behavior: "smooth" }); }
     else if (d === "capa") { mostrar("t-capa"); }
     else { mostrar("t-" + d); }
