@@ -41,7 +41,9 @@
     v.src = el.getAttribute("data-src");
     if (el.getAttribute("data-poster")) v.poster = el.getAttribute("data-poster");
     v.muted = true; v.defaultMuted = true;
-    var comSom = false, visivel = false;
+    var comSom = false, visivel = false, marcos = {};
+    // Rastreio do painel /admin: quem viu o vídeo, quem ligou o som e até onde assistiu (com som).
+    function ev(nome, valor) { if (marcos[nome + valor]) return; marcos[nome + valor] = true; if (window.hgEv) window.hgEv(nome, valor == null ? null : valor, { v: id }); }
 
     function capa(nome) { el.querySelectorAll(".vp-capa").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-c") === nome); }); }
     function tocar() { var p = v.play(); if (p && p.catch) p.catch(function () { capa(comSom ? "pausa" : "som"); }); }
@@ -56,10 +58,12 @@
       // Anda rápido no começo e devagar no final, como no VTurb.
       barra.style.width = (100 * (1 - Math.pow(1 - x, 2.4))) + "%";
       if (comSom && Math.floor(v.currentTime) % 3 === 0) guardar();
+      if (comSom) [10, 25, 50, 75, 90].forEach(function (m) { if (x * 100 >= m) ev("vsl_pct", m); });
     });
     v.addEventListener("ended", function () {
       if (!comSom) { v.currentTime = 0; tocar(); return; } // prévia sem som fica em repetição
       try { localStorage.removeItem(id); } catch (e) {}
+      ev("vsl_pct", 100);
       capa("fim");
     });
 
@@ -71,7 +75,7 @@
         capa(""); tocar(); return;
       }
       if (!comSom) {
-        comSom = true; v.muted = false;
+        comSom = true; v.muted = false; ev("vsl_som");
         var t = salvo();
         if (t > 8 && t < (v.duration || 1e9) - 5) { v.currentTime = t; v.pause(); capa("pausa"); return; }
         v.currentTime = 0; capa(""); tocar(); return;
@@ -84,6 +88,7 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
         visivel = es[0].isIntersecting;
+        if (visivel) ev("vsl_visto");
         if (comSom) return;
         if (visivel) tocar(); else v.pause();
       }, { threshold: 0.35 }).observe(el);

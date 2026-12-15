@@ -154,6 +154,12 @@ input.busca { font: inherit; padding: 8px 12px; border: 1px solid var(--linha); 
     if ((Q.visitas || 0) + (S.visitas || 0) < 100) h += '<p class="dica">Poucas visitas ainda: espere passar de umas 100 visitas em cada lado antes de decidir.</p>';
     h += '</div>';
 
+    // VSL
+    var linhaV = function (rot, k, base) { return '<tr><td>' + rot + '</td><td class="n">' + (Q[k] || 0) + ' <small>(' + pct(Q[k] || 0, Q[base] || 0) + ')</small></td><td class="n">' + (S[k] || 0) + ' <small>(' + pct(S[k] || 0, S[base] || 0) + ')</small></td></tr>'; };
+    h += '<div class="card"><h2>VSL (vídeo da Helena)</h2><p class="sub">Quantas pessoas viram o vídeo na tela, ligaram o som e até onde assistiram com som. No quiz o vídeo só aparece no resultado.</p><div class="tabela"><table><tr><th>Etapa</th><th class="n">Quiz</th><th class="n">Página</th></tr>' +
+      linhaV("Viram o vídeo (sem som)", "vsl_visto", "visitas") + linhaV("Tocaram para ouvir", "vsl_som", "vsl_visto") + linhaV("Assistiram 25%", "vsl_25", "vsl_som") + linhaV("Assistiram 50%", "vsl_50", "vsl_som") + linhaV("Assistiram 75%", "vsl_75", "vsl_som") + linhaV("Assistiram até o fim", "vsl_fim", "vsl_som") +
+      '</table></div></div>';
+
     // Funil do quiz
     var t0 = D.telas.length ? Math.max.apply(null, D.telas.map(function (t) { return t.pessoas; })) : 0;
     h += '<div class="card"><h2>Funil do quiz</h2><p class="sub">Quantas pessoas viram cada tela. A maior queda mostra onde o quiz perde gente.</p>';
