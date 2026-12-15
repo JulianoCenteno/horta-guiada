@@ -540,7 +540,7 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
     var na = function (el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; };
     barra.classList.toggle("mostrar", !na(vp) && !na(document.querySelector("#oferta .planos")));
   }, { passive: true });
-  if (location.search) document.querySelectorAll("[data-checkout]").forEach(function (a) { a.href = a.href + (a.href.indexOf("?") < 0 ? "?" : "&") + location.search.slice(1); });
+  if (location.search) document.querySelectorAll("a[data-checkout]").forEach(function (a) { a.href = a.href + (a.href.indexOf("?") < 0 ? "?" : "&") + location.search.slice(1); });
 
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-ir],[data-q]");
