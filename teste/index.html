@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horta Guiada — Sua horta em casa com um agrônomo de bolso</title>
+<meta name="description" content="App que guia você, passo a passo, a montar e cuidar de uma horta hidropônica em casa: 2 minutos por dia, adubo medido em colher, letra grande.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Horta Guiada — sua horta em casa, sem fazer conta">
+<meta property="og:description" content="O app avisa o que fazer em cada dia. 2 minutos por dia, cuidando em pé.">
+<meta property="og:image" content="https://horta-guiada.vercel.app/app/img/hero.jpg">
+<link rel="icon" href="../app/img/favicon.png">
+<script>
+/* Teste A/B: metade vai para o quiz (A), metade para a página direta (B).
+   A mesma pessoa sempre cai na mesma versão. Os parâmetros do anúncio (utm, fbclid) seguem junto,
+   e entra ?teste=quiz ou ?teste=site para separar as vendas no checkout. */
+(function () {
+  var v;
+  try { v = localStorage.getItem("hg_teste_ab"); } catch (e) {}
+  if (v !== "quiz" && v !== "site") {
+    v = Math.random() < 0.5 ? "quiz" : "site";
+    try { localStorage.setItem("hg_teste_ab", v); } catch (e) {}
+  }
+  var q = location.search ? location.search.slice(1) + "&" : "";
+  var destino = (v === "quiz" ? "/" : "/site/") + "?" + q + "teste=" + v + location.hash;
+  location.replace(destino);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/site/"></noscript>
+</head>
+<body style="background:#f4f8ef"></body>
+</html>
