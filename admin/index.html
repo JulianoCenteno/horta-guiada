@@ -135,7 +135,7 @@ input.busca { font: inherit; padding: 8px 12px; border: 1px solid var(--linha); 
     var cq = Q.visitas ? Q.checkout / Q.visitas : 0, cs = S.visitas ? S.checkout / S.visitas : 0;
     var qGanha = (Q.vendas || S.vendas) ? vq > vs : cq > cs, sGanha = (Q.vendas || S.vendas) ? vs > vq : cs > cq;
     var totV = (Q.vendas || 0) + (S.vendas || 0) + (D.vendas_sem_pagina || 0);
-    var totF = D.vendas.filter(function (v) { return v.status === "pago" && new Date(v.at) >= new Date(D.desde); }).reduce(function (a, v) { return a + Number(v.valor || 0); }, 0);
+    var totF = Number(Q.faturamento || 0) + Number(S.faturamento || 0) + D.vendas.filter(function (v) { return v.status === "pago" && ["quiz", "site"].indexOf(v.pagina) < 0 && new Date(v.at) >= new Date(D.desde); }).reduce(function (a, v) { return a + Number(v.valor || 0); }, 0);
 
     var h = '<header><h1>🌱 Painel · Horta Guiada</h1><select id="dias">' +
       [[1, "Últimas 24 horas"], [7, "Últimos 7 dias"], [30, "Últimos 30 dias"], [90, "Últimos 90 dias"], [365, "Último ano"]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === dias ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") +
