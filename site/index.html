@@ -406,7 +406,10 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
       clearTimeout(irCheckout.t); irCheckout.t = setTimeout(function () { aviso.classList.remove("mostrar"); }, 3500);
       return;
     }
-    location.href = comUtm(url);
+    var destino = comUtm(url);
+    // Marca no Pixel de qual página a pessoa foi para o checkout (CheckoutSite)
+    try { if (window.fbq) fbq("trackCustom", "CheckoutSite", { pagina: "site", plano: chave }); } catch (e) {}
+    setTimeout(function () { location.href = destino; }, 300);
   }
   function abrirPopup() {
     ultimoFoco = document.activeElement;
