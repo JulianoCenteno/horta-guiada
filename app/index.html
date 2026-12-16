@@ -642,6 +642,7 @@ details.faq p { padding: 0 1rem 1rem; }
         '<button class="btn secundario" data-ir="ajuda" type="button">Não resolveu? Falar com uma pessoa</button></section>';
     }
     h += '<button class="btn secundario" data-ir="fita" type="button">Medir a acidez da água</button>';
+    h += '<a class="btn secundario" href="../produtos/horta-guiada-doutor-da-planta.pdf" target="_blank" rel="noopener">Ver todos os problemas com fotos (PDF)</a>';
     return h;
   };
 
@@ -658,6 +659,9 @@ details.faq p { padding: 0 1rem 1rem; }
 
   telas.ajuda = function () {
     var h = '<h1>Ajuda</h1>';
+    h += '<section class="cartao"><h2>Tudo em PDF, para imprimir</h2><p>Prefere papel? Os mesmos passos do app, em letra grande' + (basico() ? '.' : ', e o Doutor da Planta com foto de cada problema.') + '</p><div class="btns">' +
+      (basico() ? '<a class="btn secundario" href="../produtos/horta-guiada-guia-basico.pdf" target="_blank" rel="noopener">Guia da Primeira Colheita (PDF)</a>'
+        : '<a class="btn secundario" href="../produtos/horta-guiada-guia-completo.pdf" target="_blank" rel="noopener">Guia Completo (PDF)</a><a class="btn secundario" href="../produtos/horta-guiada-doutor-da-planta.pdf" target="_blank" rel="noopener">Doutor da Planta com fotos (PDF)</a>') + '</div></section>';
     h += '<section class="cartao verde"><h2>Falar com uma pessoa</h2><p>Nossa equipe responde pelo WhatsApp de segunda a sábado, das 8h às 18h.</p><button class="btn" data-acao="whatsapp" type="button">Abrir conversa no WhatsApp</button></section>';
     h += '<section class="cartao"><h2>Primeira Semana Guiada</h2><p>Os recados dos 7 primeiros dias da horta.</p><button class="btn secundario" data-ir="semana" type="button">Abrir os recados</button></section>';
     h += '<section class="cartao hoje"><span class="etiqueta sol">Novidade todo mês</span><h2>Horta Guiada Plus</h2><p>' + (tem("plus") ? 'Projeto do Mês, Desafio, lembretes e encontros ao vivo.' : 'Lembretes no WhatsApp, Doutor da Planta sem limite e um projeto novo todo mês.') + '</p><button class="btn" data-ir="plus" type="button">' + (tem("plus") ? 'Abrir o Plus' : 'Conhecer o Plus') + '</button></section>';
