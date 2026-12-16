@@ -12,19 +12,10 @@
 <link rel="icon" href="../app/img/favicon.png">
 <script src="/rastreio.js" data-pagina="teste"></script>
 <script>
-/* Teste A/B: metade vai para o quiz (A), metade para a página direta (B).
-   A mesma pessoa sempre cai na mesma versão. Os parâmetros do anúncio (utm, fbclid) seguem junto,
-   e entra ?teste=quiz ou ?teste=site para separar as vendas no checkout. */
+/* Teste A/B encerrado em 16/12/2026: todo mundo vai para a página de vendas (/site/).
+   Os parâmetros do anúncio (utm, fbclid) seguem junto. */
 (function () {
-  var v;
-  try { v = localStorage.getItem("hg_teste_ab"); } catch (e) {}
-  if (v !== "quiz" && v !== "site") {
-    v = Math.random() < 0.5 ? "quiz" : "site";
-    try { localStorage.setItem("hg_teste_ab", v); } catch (e) {}
-  }
-  var q = location.search ? location.search.slice(1) + "&" : "";
-  var destino = (v === "quiz" ? "/" : "/site/") + "?" + q + "teste=" + v + location.hash;
-  location.replace(destino);
+  location.replace("/site/" + location.search + location.hash);
 })();
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=/site/"></noscript>
