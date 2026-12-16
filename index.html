@@ -229,6 +229,19 @@ details.faq p { padding: 0 1rem 1rem; }
 .perfil { background: var(--sol-claro); border: 2px solid var(--sol); border-radius: 14px; padding: 0.7rem 0.9rem; font-weight: 700; }
 
 footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); text-align: center; display: flex; flex-direction: column; gap: 0.4rem; }
+
+/* Bônus e mockups dos planos (15/12) */
+.bonus-grade { display: grid; grid-template-columns: 1fr; gap: 0.8rem; margin-top: 0.8rem; }
+.bonus-card { display: grid; grid-template-columns: 112px 1fr; gap: 0.9rem; align-items: center; background: var(--cartao); border: 2px solid #E6D9A8; border-radius: 16px; padding: 0.75rem; box-shadow: 0 6px 18px rgba(22,35,26,0.07); }
+.bonus-card img { width: 112px; height: auto; border-radius: 8px; box-shadow: 0 6px 14px rgba(0,0,0,0.22); display: block; }
+.bonus-card .n { display: inline-block; font-size: 0.75rem; font-weight: 700; background: var(--sol); color: var(--tinta); border-radius: 999px; padding: 0.12rem 0.55rem; }
+.bonus-card h3 { font-size: 1.2rem; margin: 0.3rem 0 0.25rem; }
+.bonus-card p { margin: 0; font-size: 0.98rem; }
+.bonus-total { margin-top: 0.9rem; text-align: center; font-weight: 700; background: #FFF6D6; border: 2px dashed var(--sol); border-radius: 14px; padding: 0.75rem; }
+.mockup-plano { position: relative; margin: 0.3rem 0 0.6rem; }
+.mockup-plano img { width: 100%; height: auto; display: block; border-radius: 14px; }
+.mockup-plano .digital { position: absolute; left: 8px; bottom: 8px; font-size: 0.72rem; font-weight: 700; background: rgba(255,255,255,0.93); color: var(--folha-escura); border-radius: 999px; padding: 0.2rem 0.6rem; }
+@media (min-width: 720px) { .bonus-grade { grid-template-columns: 1fr 1fr; } }
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -391,6 +404,20 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
       </div>
     </div>
 
+    <div class="secao" id="bonus">
+    <span class="etiqueta">Só no plano Horta o Ano Todo</span>
+    <h2>E você ainda recebe 5 bônus</h2>
+    <p class="suave">Tudo dentro do app e em PDF, liberado junto com o acesso.</p>
+    <div class="bonus-grade">
+      <article class="bonus-card"><img src="site/capas/bonus-1-g.jpg" alt="Capa do bônus Horta Sem Abaixar" loading="lazy" width="480" height="680"><div><span class="n">Bônus 1</span><h3>Horta Sem Abaixar</h3><p>Como montar e cuidar da sua horta em pé, na altura da cintura, sem forçar a coluna, os joelhos ou os braços. Com lista de material e montagem.</p></div></article>
+      <article class="bonus-card"><img src="site/capas/bonus-2-g.jpg" alt="Capa do bônus Primeira Semana Guiada" loading="lazy" width="480" height="680"><div><span class="n">Bônus 2</span><h3>Primeira Semana Guiada</h3><p>Um recado de 2 minutos para cada um dos 7 primeiros dias da sua horta, para você nunca ficar sem saber o que fazer.</p></div></article>
+      <article class="bonus-card"><img src="site/capas/bonus-3-g.jpg" alt="Capa do bônus Cartão do Vendedor" loading="lazy" width="480" height="680"><div><span class="n">Bônus 3</span><h3>Cartão do Vendedor</h3><p>A lista de cada projeto em letra bem grande, para mostrar no balcão da loja e comprar tudo certo de primeira.</p></div></article>
+      <article class="bonus-card"><img src="site/capas/bonus-4-g.jpg" alt="Capa do bônus Receitas da Horta" loading="lazy" width="480" height="680"><div><span class="n">Bônus 4</span><h3>Receitas da Horta</h3><p>10 receitas simples com alface, temperos, tomate, pimentão e morango, em letra grande.</p></div></article>
+      <article class="bonus-card"><img src="site/capas/bonus-5-g.jpg" alt="Capa do bônus Clube da Colheita" loading="lazy" width="480" height="680"><div><span class="n">Bônus 5</span><h3>Clube da Colheita</h3><p>O grupo de avisos e os encontros ao vivo de quem cultiva com a Horta Guiada.</p></div></article>
+    </div>
+    <p class="bonus-total">Os 5 bônus já estão incluídos no Horta o Ano Todo, sem pagar nada a mais.</p>
+    </div>
+
     <div class="secao" id="oferta">
       <span class="etiqueta">Escolha o seu plano</span>
       <h2>Comece a sua horta hoje</h2>
@@ -400,7 +427,8 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
           <span class="fita">Recomendado</span>
           <h3 id="t-completo">Horta o Ano Todo</h3>
           <p class="suave pequeno" style="margin-top:-0.4rem">Horta Guiada Completo · o mais escolhido</p>
-          <div class="preco"><p class="de">De R$197</p><p class="por"><small>R$</small>29<span class="cent">,90</span></p><p class="suave pequeno">pagamento único · ou parcelado no cartão</p></div>
+          <div class="mockup-plano"><img src="site/mockups/completo.jpg" alt="App Horta Guiada no celular com os 5 bônus" loading="lazy" width="1024" height="1024"><span class="digital">Produto digital · app no celular + PDFs</span></div>
+      <div class="preco"><p class="de">De R$197</p><p class="por"><small>R$</small>29<span class="cent">,90</span></p><p class="suave pequeno">pagamento único · ou parcelado no cartão</p></div>
           <ul class="lista-plano">
             <li><span><strong>Todos os projetos</strong> (mais de 10): janela, área de serviço, varanda, quintal, torre e tomate</span></li>
             <li class="bonus-l"><span><strong>Bônus Horta Sem Abaixar</strong>: a bancada na altura da cintura, com lista de material e montagem</span></li>
@@ -421,7 +449,8 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
         <article class="plano basico" aria-labelledby="t-basico">
           <h3 id="t-basico">Primeira Colheita</h3>
           <p class="suave pequeno" style="margin-top:-0.4rem">Horta Guiada Básico · para experimentar</p>
-          <div class="preco"><p class="de">De R$47</p><p class="por"><small>R$</small>4<span class="cent">,99</span></p><p class="suave pequeno">pagamento único</p></div>
+          <div class="mockup-plano"><img src="site/mockups/basico.jpg" alt="App Horta Guiada no celular com o projeto de pote na janela" loading="lazy" width="1024" height="1024"><span class="digital">Produto digital · app no celular</span></div>
+      <div class="preco"><p class="de">De R$47</p><p class="por"><small>R$</small>4<span class="cent">,99</span></p><p class="suave pequeno">pagamento único</p></div>
           <ul class="lista-plano">
             <li><span><strong>3 projetos de janela</strong>, sem bomba: Pote Kratky, Caixa Kratky e Janela de Temperos</span></li>
             <li><span>Montagem passo a passo e lista de compras</span></li>
