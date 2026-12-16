@@ -22,7 +22,15 @@
       });
     } catch (e) { return Promise.reject(e); }
   }
+  /* Robôs (revisão de anúncios do Meta, pré-visualização de links, navegador automático) não contam.
+     Em 16/12/2026 o robô do Meta abriu 28 vezes a página em 31 s e clicou em todos os botões de compra. */
+  var ua = navigator.userAgent || "";
+  var robo = navigator.webdriver === true || /bot|crawl|spider|facebookexternalhit|facebookcatalog|meta-externalagent|HeadlessChrome|Lighthouse|preview/i.test(ua);
+  var t0 = Date.now();
   function ev(evento, valor, dados, email) {
+    if (robo) return;
+    /* gente de verdade não clica em comprar no primeiro segundo e meio */
+    if (evento === "checkout" && Date.now() - t0 < 1500) return;
     var r = rpc("hg_ev", { p_sid: sid, p_pagina: pagina, p_evento: evento, p_valor: valor == null ? null : valor, p_dados: dados || null, p_email: email || null });
     if (r && r.catch) r.catch(function () {});
   }
