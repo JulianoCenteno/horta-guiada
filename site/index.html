@@ -3,263 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Horta Guiada — Sua horta em casa com um agrônomo de bolso</title>
-<meta name="description" content="App que guia você, passo a passo, a montar e cuidar de uma horta hidropônica em casa: 2 minutos por dia, adubo medido em colher, letra grande.">
+<title>Horta Guiada: 10 hortas sem terra, com um app que guia cada dia</title>
+<meta name="description" content="Escolha a horta que cabe na sua janela, varanda ou quintal. O app mostra a lista de compras, a montagem e a tarefa de 2 minutos do dia.">
 <link rel="icon" href="../app/img/favicon.png">
 <link rel="apple-touch-icon" href="../app/img/icone-192.png">
-<meta name="theme-color" content="#1F6B3A">
-<meta property="og:title" content="Horta Guiada — sua horta em casa, sem fazer conta">
-<meta property="og:description" content="O app avisa o que fazer em cada dia. 2 minutos por dia, cuidando em pé.">
-<meta property="og:image" content="../app/img/hero.jpg">
+<meta name="theme-color" content="#134A27">
+<meta property="og:title" content="10 hortas sem terra para montar em casa">
+<meta property="og:description" content="O app diz o que fazer a cada dia. 2 minutos, sem fazer conta.">
+<meta property="og:image" content="https://horta-guiada.vercel.app/app/img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-<style>
-:root {
-  /* Mesmo sistema visual do app: verde-folha, água e sol, tema claro de alto contraste para 50+.
-     Layout: coluna única de celular; o quiz troca de tela, a página de vendas rola. */
-  --folha: #1F6B3A;
-  --folha-escura: #134A27;
-  --broto: #E3F1E5;
-  --agua: #1D5F8C;
-  --agua-clara: #E2EEF6;
-  --sol: #F4C542;
-  --sol-claro: #FDF3D3;
-  --papel: #F6F9F5;
-  --cartao: #FFFFFF;
-  --tinta: #16231A;
-  --tinta-suave: #44544A;
-  --linha: #C9D7CD;
-  --alerta: #A8401B;
-  --alerta-claro: #FBE9E2;
-  --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
-  --fonte-texto: "Atkinson Hyperlegible", "Segoe UI", Roboto, Arial, sans-serif;
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-html { font-size: 19px; }
-body { margin: 0; background: var(--papel); color: var(--tinta); font-family: var(--fonte-texto); line-height: 1.55; }
-img { max-width: 100%; display: block; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--agua); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-
-.wrap { max-width: 560px; margin: 0 auto; padding: 0 1rem; }
-header.topo { background: var(--cartao); border-bottom: 1px solid var(--linha); }
-header.topo .wrap { display: flex; align-items: center; justify-content: center; padding-top: 0.6rem; padding-bottom: 0.6rem; }
-header.topo img { height: 46px; width: auto; }
-
-h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--folha-escura); line-height: 1.18; margin: 0; text-wrap: balance; }
-h1 { font-size: 1.75rem; }
-h2 { font-size: 1.4rem; }
-h3 { font-size: 1.12rem; }
-p { margin: 0; }
-.suave { color: var(--tinta-suave); }
-.pequeno { font-size: 0.85rem; }
-.centro { text-align: center; }
-
-.tela { display: none; padding: 1.2rem 0 2.5rem; }
-.tela.ativa { display: flex; flex-direction: column; gap: 1.1rem; }
-
-.btn {
-  min-height: 62px; width: 100%; border-radius: 14px; cursor: pointer;
-  border: 2px solid var(--folha); background: var(--folha); color: #fff;
-  font-weight: 700; font-size: 1.08rem; padding: 0.7rem 1rem; text-align: center;
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none;
-}
-.btn:hover { background: var(--folha-escura); }
-.btn.sol { background: var(--sol); border-color: #D9A916; color: var(--tinta); box-shadow: 0 4px 0 #D9A916; }
-.btn.sol:hover { background: #F7D267; }
-.btn.secundario { background: var(--cartao); color: var(--folha-escura); }
-.btn.link { background: none; border: 0; color: var(--tinta-suave); min-height: 48px; font-weight: 400; text-decoration: underline; }
-
-.foto-capa { border-radius: 18px; overflow: hidden; aspect-ratio: 1; }
-.foto-capa img { width: 100%; height: 100%; object-fit: cover; }
-
-.lista-check { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
-.lista-check li { display: flex; gap: 0.6rem; align-items: flex-start; }
-.lista-check li::before { content: ""; flex: none; width: 26px; height: 26px; margin-top: 2px; border-radius: 50%; background: var(--folha) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 18px no-repeat; }
-
-.cabeca-quiz { display: flex; align-items: center; gap: 0.7rem; }
-.voltar { width: 52px; height: 52px; border-radius: 12px; border: 2px solid var(--linha); background: var(--cartao); cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; }
-.voltar svg { width: 24px; height: 24px; }
-.progresso { flex: 1; height: 14px; border-radius: 999px; background: var(--broto); border: 1px solid #B9D8BF; overflow: hidden; }
-.progresso span { display: block; height: 100%; background: var(--folha); border-radius: 999px; transition: width 0.3s; }
-
-.opcoes { display: flex; flex-direction: column; gap: 0.65rem; }
-.opcao {
-  min-height: 66px; width: 100%; text-align: left; cursor: pointer;
-  border: 2px solid var(--linha); border-radius: 14px; background: var(--cartao);
-  padding: 0.7rem 1rem; font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 0.8rem;
-}
-.opcao:hover, .opcao:focus-visible { border-color: var(--folha); background: var(--broto); }
-.opcao small { display: block; font-weight: 400; color: var(--tinta-suave); font-size: 0.85rem; }
-.opcao .bola { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--tinta-suave); flex: none; }
-
-.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 18px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.75rem; }
-.cartao.verde { background: var(--broto); border-color: #B9D8BF; }
-.cartao.sol { background: var(--sol-claro); border: 2px solid var(--sol); }
-.cartao.agua { background: var(--agua-clara); border-color: #B7D0E2; }
-.cartao.alerta { background: var(--alerta-claro); border-color: #E7B9A6; }
-.cartao img.foto { border-radius: 12px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-
-.etiqueta { align-self: flex-start; font-size: 0.78rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 999px; background: var(--folha); color: #fff; }
-.etiqueta.escura { background: var(--tinta); color: var(--sol); }
-
-.carregando { align-items: center; text-align: center; padding-top: 2.5rem; }
-.girando { width: 70px; height: 70px; border-radius: 50%; border: 7px solid var(--broto); border-top-color: var(--folha); animation: gira 1s linear infinite; }
-@keyframes gira { to { transform: rotate(360deg); } }
-.passos-carga { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; text-align: left; width: 100%; }
-.passos-carga li { padding: 0.6rem 0.9rem; border-radius: 12px; background: var(--cartao); border: 1px solid var(--linha); color: var(--tinta-suave); }
-.passos-carga li.feito { color: var(--folha-escura); font-weight: 700; border-color: #B9D8BF; background: var(--broto); }
-
-.linha-info { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--linha); }
-.linha-info:first-child { border-top: 0; }
-.linha-info span:last-child { font-weight: 700; text-align: right; }
-
-.video {
-  aspect-ratio: 9 / 16; max-height: 70vh; width: 100%; border-radius: 18px; background: var(--tinta);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; color: #fff; text-align: center; padding: 1.5rem;
-  margin: 0 auto;
-}
-.video.vsl { padding: 0; overflow: hidden; display: block; background: #000; }
-.video.vsl video { width: 100%; height: 100%; display: block; object-fit: cover; }
-.video .play { width: 84px; height: 84px; border-radius: 50%; background: var(--sol); display: flex; align-items: center; justify-content: center; }
-.video .play svg { width: 34px; height: 34px; margin-left: 5px; }
-
-.secao { display: flex; flex-direction: column; gap: 0.9rem; padding-top: 1rem; }
-.raiz { display: flex; flex-direction: column; gap: 0.6rem; }
-.raiz .item { display: grid; grid-template-columns: 54px 1fr; gap: 0.8rem; align-items: start; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 0.9rem; }
-.raiz .letra { width: 54px; height: 54px; border-radius: 14px; background: var(--folha); color: #fff; font-family: var(--fonte-titulo); font-size: 1.7rem; display: flex; align-items: center; justify-content: center; }
-
-.grade-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-.grade-fotos figure { margin: 0; background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; }
-.grade-fotos img { aspect-ratio: 1; object-fit: cover; width: 100%; }
-.grade-fotos figcaption { padding: 0.45rem 0.6rem; font-size: 0.82rem; font-weight: 700; }
-
-.comparar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-.comparar .lado { border-radius: 16px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.92rem; }
-.comparar .ruim { background: var(--alerta-claro); border: 1px solid #E7B9A6; }
-.comparar .bom { background: var(--broto); border: 1px solid #B9D8BF; }
-.comparar ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; }
-
-.bonus { display: flex; flex-direction: column; gap: 0.6rem; }
-.bonus .b { display: flex; gap: 0.8rem; align-items: flex-start; background: var(--cartao); border: 1px dashed var(--folha); border-radius: 14px; padding: 0.85rem; }
-.bonus .num { flex: none; font-weight: 700; font-size: 0.8rem; background: var(--sol); color: var(--tinta); border-radius: 8px; padding: 0.2rem 0.5rem; }
-
-.preco { text-align: center; display: flex; flex-direction: column; gap: 0.3rem; align-items: center; }
-.preco .de { color: var(--tinta-suave); text-decoration: line-through; }
-.preco .por { font-family: var(--fonte-titulo); font-size: 3rem; color: var(--folha-escura); line-height: 1; }
-.preco .por small { font-size: 1.2rem; }
-
-.garantia { display: grid; grid-template-columns: 92px 1fr; gap: 0.9rem; align-items: center; }
-.selo { width: 92px; height: 92px; border-radius: 50%; background: var(--folha); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1.05; border: 4px double var(--sol); }
-.selo b { font-family: var(--fonte-titulo); font-size: 1.9rem; }
-
-details.faq { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; }
-details.faq summary { min-height: 60px; padding: 0.8rem 1rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; }
-details.faq p { padding: 0 1rem 1rem; }
-
-.barra-cta { position: sticky; bottom: 0; background: rgba(246,249,245,0.96); border-top: 1px solid var(--linha); padding: 0.6rem 0; z-index: 5; display: none; }
-.barra-cta.mostrar { display: block; }
-
-.bump { display: grid; grid-template-columns: 34px 84px 1fr; gap: 0.7rem; align-items: start; border: 2px dashed var(--alerta); background: #FFF8F2; border-radius: 14px; padding: 0.85rem; cursor: pointer; }
-.bump img { width: 84px; height: 112px; object-fit: cover; border-radius: 8px; border: 1px solid var(--linha); background: #fff; }
-.bump input { width: 30px; height: 30px; accent-color: var(--folha); margin: 0; }
-.bump strong { color: var(--alerta); }
-.resumo .linha-info span:first-child { color: var(--tinta-suave); }
-.total { font-size: 1.25rem; }
-
-.demo { background: var(--tinta); color: var(--sol); text-align: center; font-size: 0.8rem; font-weight: 700; padding: 0.35rem; }
-/* Verdade ou mito (toque para virar) */
-.mitos { display: flex; flex-direction: column; gap: 0.7rem; }
-.mito { text-align: left; font: inherit; color: inherit; background: var(--cartao); border: 2px solid var(--linha); border-radius: 16px; padding: 1rem 1.05rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.35rem; }
-.mito .crenca { font-weight: 700; font-size: 1.05rem; }
-.mito .crenca::before { content: "\201C"; }
-.mito .crenca::after { content: "\201D"; }
-.mito .toque { color: var(--agua); font-weight: 700; font-size: 0.9rem; }
-.mito .resposta { display: none; }
-.mito.virado { border-color: var(--folha); background: var(--broto); }
-.mito.virado .toque { display: none; }
-.mito.virado .resposta { display: block; }
-.mito .selo-mito { display: inline-block; background: var(--alerta); color: #fff; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.1rem 0.55rem; border-radius: 999px; margin-right: 0.35rem; }
-/* Como você recebe */
-.passos-entrega { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
-.passos-entrega li { display: grid; grid-template-columns: 44px 1fr; gap: 0.7rem; align-items: start; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 0.85rem 0.9rem; }
-.passos-entrega .num { width: 40px; height: 40px; border-radius: 50%; background: var(--folha); color: #fff; font-weight: 700; font-size: 1.15rem; display: grid; place-items: center; }
-.confianca { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 0.9rem; font-size: 0.85rem; color: var(--tinta-suave); text-align: center; }
-.confianca span::before { content: "\2714\FE0E  "; color: var(--folha); font-weight: 700; }
-
-footer { padding: 1.5rem 0 6rem; font-size: 0.8rem; color: var(--tinta-suave); text-align: center; display: flex; flex-direction: column; gap: 0.4rem; }
-
-/* ---- Página de vendas direta: 2 planos + pop-up de desconto ---- */
-main.wrap { display: flex; flex-direction: column; gap: 1.4rem; padding-top: 1.2rem; }
-.hero { display: flex; flex-direction: column; gap: 1rem; }
-.hero h1 { font-size: 1.85rem; text-align: center; }
-.hero .sub { text-align: center; font-size: 1.05rem; }
-@media (max-width: 759px) {
-  main.wrap { padding-top: 0.8rem; gap: 1.1rem; }
-  .hero { gap: 0.7rem; }
-  .hero h1 { font-size: 1.42rem; }
-  .hero .sub { font-size: 0.92rem; }
-}
-.selos-rapidos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
-.selos-rapidos span { background: var(--broto); border: 1px solid #B9D8BF; color: var(--folha-escura); font-weight: 700; font-size: 0.82rem; padding: 0.25rem 0.7rem; border-radius: 999px; }
-
-.planos { display: flex; flex-direction: column; gap: 1rem; }
-.plano { position: relative; background: var(--cartao); border: 2px solid var(--linha); border-radius: 20px; padding: 1.3rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: 0.8rem; }
-.plano.destaque { border: 3px solid var(--folha); box-shadow: 0 10px 30px rgba(19,74,39,0.14); }
-.plano .fita { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--folha); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 0.3rem 0.9rem; border-radius: 999px; }
-.plano h3 { font-size: 1.35rem; text-align: center; }
-.plano .preco .por { font-size: 2.8rem; }
-.plano .preco .por small { font-size: 1.1rem; }
-.plano .preco .cent { font-size: 1.5rem; }
-.lista-plano { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.97rem; }
-.lista-plano li { display: grid; grid-template-columns: 26px 1fr; gap: 0.55rem; align-items: start; }
-.lista-plano li::before { content: ""; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: var(--folha) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 16px no-repeat; }
-.lista-plano li.nao { color: var(--tinta-suave); text-decoration: line-through; text-decoration-color: rgba(68,84,74,0.5); }
-.lista-plano li.nao::before { background: #E4E9E5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2344544A' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 14px no-repeat; }
-.lista-plano li.bonus-l::before { background-color: var(--sol); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316231A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11h16v9H4zM2.5 7h19v4h-19zM12 7v13M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z'/%3E%3C/svg%3E"); }
-.plano .btn.secundario { border-color: var(--tinta-suave); color: var(--tinta); }
-
-.capas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; }
-.capas img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; border: 1px solid var(--linha); background: #fff; }
-
-/* Pop-up do desconto */
-.fundo-popup { position: fixed; inset: 0; background: rgba(22,35,26,0.62); z-index: 50; display: none; align-items: flex-end; justify-content: center; padding: 0.8rem; }
-.fundo-popup.aberto { display: flex; animation: aparece 0.2s ease-out; }
-@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
-.popup { background: var(--cartao); border-radius: 22px; max-width: 520px; width: 100%; max-height: calc(100vh - 1.6rem); overflow-y: auto; padding: 1.4rem 1.15rem 1.1rem; display: flex; flex-direction: column; gap: 0.85rem; border-top: 8px solid var(--sol); animation: sobe 0.25s ease-out; }
-@keyframes sobe { from { transform: translateY(40px); } to { transform: none; } }
-.popup h2 { text-align: center; font-size: 1.5rem; }
-.popup .capas { margin: 0 auto; max-width: 320px; }
-.popup .preco .por { font-size: 3.1rem; }
-.popup .economia { align-self: center; background: var(--alerta); color: #fff; font-weight: 700; padding: 0.3rem 0.9rem; border-radius: 999px; font-size: 0.92rem; }
-.aviso-teste { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 0.8rem 1.1rem; border-radius: 12px; z-index: 60; max-width: 92vw; font-size: 0.92rem; display: none; }
-.aviso-teste.mostrar { display: block; }
-
-@media (min-width: 760px) {
-  .wrap.largo { max-width: 900px; }
-  .planos { flex-direction: row; align-items: stretch; }
-  .planos .plano { flex: 1; }
-  .planos .plano.destaque { order: 2; }
-  .planos .plano.basico { order: 1; }
-  .fundo-popup { align-items: center; }
-}
-
-/* Bônus e mockups dos planos (15/12) */
-.bonus-grade { display: grid; grid-template-columns: 1fr; gap: 0.8rem; margin-top: 0.8rem; }
-.bonus-card { display: grid; grid-template-columns: 112px 1fr; gap: 0.9rem; align-items: center; background: var(--cartao); border: 2px solid #E6D9A8; border-radius: 16px; padding: 0.75rem; box-shadow: 0 6px 18px rgba(22,35,26,0.07); }
-.bonus-card img { width: 112px; height: auto; border-radius: 8px; box-shadow: 0 6px 14px rgba(0,0,0,0.22); display: block; }
-.bonus-card .n { display: inline-block; font-size: 0.75rem; font-weight: 700; background: var(--sol); color: var(--tinta); border-radius: 999px; padding: 0.12rem 0.55rem; }
-.bonus-card h3 { font-size: 1.2rem; margin: 0.3rem 0 0.25rem; }
-.bonus-card p { margin: 0; font-size: 0.98rem; }
-.bonus-total { margin-top: 0.9rem; text-align: center; font-weight: 700; background: #FFF6D6; border: 2px dashed var(--sol); border-radius: 14px; padding: 0.75rem; }
-.mockup-plano { position: relative; margin: 0.3rem 0 0.6rem; }
-.mockup-plano img { width: 100%; height: auto; display: block; border-radius: 14px; }
-.mockup-plano .digital { position: absolute; left: 8px; bottom: 8px; font-size: 0.72rem; font-weight: 700; background: rgba(255,255,255,0.93); color: var(--folha-escura); border-radius: 999px; padding: 0.2rem 0.6rem; }
-@media (min-width: 720px) { .bonus-grade { grid-template-columns: 1fr 1fr; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<link rel="preload" href="img/mockup_caixa_completo.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -281,257 +37,314 @@ src="https://www.facebook.com/tr?id=1145349394988651&ev=PageView&noscript=1"
 <script src="https://tracker.appdigitalhub.com.br/tracker.js" async data-endpoint="https://tracker.appdigitalhub.com.br" data-checkout="appdigitalhub.com.br/c/"></script>
 </head>
 <body>
-<header class="topo"><div class="wrap"><img src="../app/img/logo.png" alt="Horta Guiada" width="104" height="46"></div></header>
 
-<main class="wrap" id="principal">
+<div class="barra">Preço de lançamento · a partir de <b>R$ 4,99</b></div>
 
-  <section class="hero" aria-labelledby="titulo">
-    <span class="etiqueta escura" style="align-self:center">Para quem tem 50 anos ou mais</span>
-    <h1 id="titulo">Sua horta na altura da cintura: sem terra, sem sujeira e sem se abaixar, com um app que avisa o que fazer em cada dia</h1>
-    <p class="sub suave">Mesmo que você já tenha desistido de horta antes. Sem fazer conta, sem abaixar e com letra grande.</p>
+<!-- 1. TOPO -->
+<section class="hero" data-s="topo">
+  <div class="wrap">
+    <img class="logo" src="../app/img/logo.png" alt="Horta Guiada" width="118" height="52">
+    <h1>10 Hortas sem Terra para Montar em Casa, <em>com um app que diz o que fazer a cada dia</em></h1>
+    <p class="lead">Escolha a que cabe na sua janela, varanda ou quintal. O app mostra a lista de compras, a montagem e <b>a tarefa de 2 minutos do dia</b>. Sem fazer conta e sem precisar se abaixar.</p>
+    <img class="hero-foto" src="img/mockup_caixa_completo.webp" alt="Horta Guiada Completo: app no celular, guias em PDF e 5 bônus" width="1200" height="900">
+    <a href="#planos" class="cta">QUERO MINHA HORTA EM CASA</a>
+    <p class="mini">A partir de <b>R$ 4,99</b> · pagamento único · 30 dias de garantia</p>
+    <div class="chips"><span>📲 Acesso na hora</span><span>🔠 Letra grande</span><span>🥄 Adubo em colheres</span><span>🔒 Compra segura</span></div>
+  </div>
+</section>
+
+<!-- 2. QUAL HORTA CABE -->
+<section class="alt" data-s="qual_horta">
+  <div class="wrap">
+    <h2>Qual horta cabe <em>na sua casa?</em></h2>
+    <p class="sub">Toque nas respostas e veja a sua.</p>
+    <div class="sel" style="margin-top:0">
+      <p class="perg" style="margin-top:0">Onde você tem espaço?</p>
+      <div class="ops" id="onde"><button type="button" data-v="janela">Janela ou mesa</button><button type="button" data-v="servico">Área de serviço</button><button type="button" data-v="varanda">Varanda</button><button type="button" data-v="quintal">Quintal</button></div>
+      <p class="perg">O que você quer colher?</p>
+      <div class="ops" id="quer"><button type="button" data-v="folhas">Alface e folhas</button><button type="button" data-v="temperos">Temperos</button><button type="button" data-v="tomate">Tomate</button><button type="button" data-v="tudo">Um pouco de tudo</button></div>
+      <div class="res" id="horta" aria-live="polite"></div>
+      <small>O material você compra onde quiser. Os valores são estimativas e mudam de cidade para cidade.</small>
+    </div>
+    <a href="#planos" class="cta">QUERO MONTAR A MINHA</a>
+  </div>
+</section>
+
+<!-- 3. DOR -->
+<section data-s="dor">
+  <div class="wrap">
+    <h2>Você já tentou e <em>a horta morreu?</em></h2>
+    <img class="foto" src="img/problema.webp" alt="Alfaces murchas e amareladas" loading="lazy" width="800" height="530">
+    <ul class="lista">
+      <li>Regou todo dia, e mesmo assim <b>a folha amarelou</b></li>
+      <li>As costas e os joelhos reclamam <b>de tanto se abaixar</b></li>
+      <li>A terra deu <b>bicho, fungo e sujeira</b> pela casa</li>
+      <li>Viu vídeo, montou tudo e depois <b>não soube o que fazer</b></li>
+      <li>Acabou achando que <b>não leva jeito</b> para planta</li>
+    </ul>
+    <div class="destaque">Não é falta de mão boa.<br>É falta de alguém avisando o que fazer no dia certo.</div>
+  </div>
+</section>
+
+<!-- 4. VÍDEO DA HELENA -->
+<section class="alt" data-s="vsl">
+  <div class="wrap">
+    <h2>Veja como funciona <em>em 3 minutos</em></h2>
+    <p class="sub">Toque no vídeo para ouvir.</p>
     <div class="vplayer" data-id="vsl3" data-src="../video/vsl4.mp4" data-poster="../video/vsl4-capa.jpg" data-label="Vídeo: por que as hortas caseiras morrem e como o app resolve"></div>
-    <div class="selos-rapidos"><span>2 minutos por dia</span><span>Adubo em colheres</span><span>Letra grande</span><span>Garantia de 30 dias</span></div>
-    <a class="btn sol" href="#planos">Quero começar a minha horta</a>
-  </section>
-
-
-  <section class="secao">
-    <span class="etiqueta escura">O problema que ninguém conta</span>
-    <h2>Se a sua horta já morreu antes, não é falta de mão boa</h2>
-    <div class="cartao"><img class="foto" src="../app/img/problema.jpg" alt="Alfaces murchas e amareladas numa horta de canos"><p>A maioria das hortas caseiras morre entre a 2ª e a 5ª semana por um motivo que ninguém enxerga: <strong>o Desequilíbrio Silencioso da Água</strong>. Com as plantas bebendo, a acidez muda e o adubo fica fraco ou forte demais. Quando a folha amarela, o problema já tem dias.</p></div>
-    <p>Livros, cursos e apostilas ensinam a <strong>montar</strong> e depois deixam você sozinho justo na fase em que a horta mais precisa de cuidado.</p>
-    <div class="comparar">
-      <div class="lado ruim"><strong>Só com apostila</strong><ul><li>Monta e fica sem saber o que fazer depois</li><li>Descobre o problema quando a folha já amarelou</li><li>Faz conta de grama e mililitro</li><li>Acha que "não leva jeito"</li></ul></div>
-      <div class="lado bom"><strong>Com a Horta Guiada</strong><ul><li>Uma tarefa de 2 minutos por dia</li><li>O app avisa o que fazer em cada dia</li><li>Adubo medido em colheres</li><li>Colheita na data prevista</li></ul></div>
-    </div>
-  </section>
-
-  <section class="secao">
-    <span class="etiqueta">A solução</span>
-    <h2>O Método RAIZ</h2>
-    <div class="raiz">
-      <div class="item"><div class="letra">R</div><div><h3>Rotina de 2 minutos</h3><p>A tela "Hoje" mostra uma única tarefa simples: completar a água, medir a acidez ou simplesmente nada.</p></div></div>
-      <div class="item"><div class="letra">A</div><div><h3>Alerta antes do problema</h3><p>O app sabe a idade de cada planta e mostra o cuidado certo no dia certo.</p></div></div>
-      <div class="item"><div class="letra">I</div><div><h3>Identificação por foto</h3><p>Tirou foto da folha, recebe a causa provável e o que fazer agora. <span class="suave pequeno">(plano Completo)</span></p></div></div>
-      <div class="item"><div class="letra">Z</div><div><h3>Zero cálculo</h3><p>Diga quantos litros tem e o app responde quantas colheres de cada adubo usar.</p></div></div>
-    </div>
-  </section>
-
-  <section class="secao">
-    <h2>Projetos para qualquer cantinho</h2>
-    <div class="grade-fotos">
-      <figure><img src="../app/img/kratky.jpg" alt="Caixa Kratky com 4 alfaces na cozinha" loading="lazy"><figcaption>Janela ou mesa, sem bomba</figcaption></figure>
-      <figure><img src="../app/img/dwc.jpg" alt="Caixa flutuante com 6 alfaces na área de serviço" loading="lazy"><figcaption>Área de serviço</figcaption></figure>
-      <figure><img src="../app/img/nft.jpg" alt="Bancada de canos com 12 alfaces" loading="lazy"><figcaption>Varanda, sem abaixar</figcaption></figure>
-      <figure><img src="../app/img/torre.jpg" alt="Torre vertical com alfaces e temperos" loading="lazy"><figcaption>Pouco chão</figcaption></figure>
-      <figure><img src="../app/img/dutch.jpg" alt="Tomateiros em baldes na varanda" loading="lazy"><figcaption>Tomate na varanda</figcaption></figure>
-      <figure><img src="../app/img/fases.jpg" alt="Alface em três fases de crescimento" loading="lazy"><figcaption>Colheita em ~5 semanas</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="secao">
-    <span class="etiqueta">Verdade ou mito?</span>
-    <h2>O que muita gente pensa da horta na água</h2>
-    <p class="suave">Toque em cada frase para ver a resposta.</p>
-    <div class="mitos">
-      <button class="mito" type="button" data-mito><span class="crenca">Precisa de bomba e gasta muita luz</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>Os projetos de pote e de caixa funcionam <strong>sem bomba e sem tomada</strong>. Só os maiores usam uma bombinha, que gasta parecido com uma lâmpada.</span></button>
-      <button class="mito" type="button" data-mito><span class="crenca">Junta mosquito da dengue</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>A água fica <strong>fechada e no escuro</strong>, dentro do pote ou da caixa. O mosquito não tem como entrar, e ainda evita limo e cheiro.</span></button>
-      <button class="mito" type="button" data-mito><span class="crenca">Precisa entender de química</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>O app faz a conta por você e responde em <strong>colheres</strong>: "coloque 2 colheres do adubo A". Nada de grama nem mililitro.</span></button>
-      <button class="mito" type="button" data-mito><span class="crenca">Tem que comprar equipamento caro</span><span class="toque">Toque para ver ›</span><span class="resposta"><span class="selo-mito">MITO</span>Dá para começar com <strong>pote de sorvete, garrafa ou galão</strong> reaproveitado. O app mostra a lista e o custo antes de você comprar qualquer coisa.</span></button>
-    </div>
-  </section>
-
-  <section class="secao">
-    <span class="etiqueta escura">Sem complicação</span>
-    <h2>Como você recebe a sua Horta Guiada</h2>
-    <ol class="passos-entrega">
-      <li><span class="num">1</span><span>Você paga na <strong>página oficial de pagamento</strong>, com cartão ou Pix.</span></li>
-      <li><span class="num">2</span><span>Na hora chega uma mensagem no seu <strong>WhatsApp</strong> e no seu <strong>e-mail</strong> com o link.</span></li>
-      <li><span class="num">3</span><span>Você toca no link e o app abre no celular. <strong>Não precisa baixar da loja nem criar senha difícil.</strong></span></li>
-    </ol>
-  </section>
-</main>
-
-<section class="wrap secao" id="bonus">
-    <span class="etiqueta">Só no plano Horta o Ano Todo</span>
-    <h2>E você ainda recebe 5 bônus</h2>
-    <p class="suave">Tudo dentro do app e em PDF, liberado junto com o acesso.</p>
-    <div class="bonus-grade">
-      <article class="bonus-card"><img src="capas/bonus-1-g.jpg" alt="Capa do bônus Horta Sem Abaixar" loading="lazy" width="480" height="680"><div><span class="n">Bônus 1</span><h3>Horta Sem Abaixar</h3><p>Como montar e cuidar da sua horta em pé, na altura da cintura, sem forçar a coluna, os joelhos ou os braços. Com lista de material e montagem.</p></div></article>
-      <article class="bonus-card"><img src="capas/bonus-2-g.jpg" alt="Capa do bônus Primeira Semana Guiada" loading="lazy" width="480" height="680"><div><span class="n">Bônus 2</span><h3>Primeira Semana Guiada</h3><p>Um recado de 2 minutos para cada um dos 7 primeiros dias da sua horta, para você nunca ficar sem saber o que fazer.</p></div></article>
-      <article class="bonus-card"><img src="capas/bonus-3-g.jpg" alt="Capa do bônus Cartão do Vendedor" loading="lazy" width="480" height="680"><div><span class="n">Bônus 3</span><h3>Cartão do Vendedor</h3><p>A lista de cada projeto em letra bem grande, para mostrar no balcão da loja e comprar tudo certo de primeira.</p></div></article>
-      <article class="bonus-card"><img src="capas/bonus-4-g.jpg" alt="Capa do bônus Receitas da Horta" loading="lazy" width="480" height="680"><div><span class="n">Bônus 4</span><h3>Receitas da Horta</h3><p>10 receitas simples com alface, temperos, tomate, pimentão e morango, em letra grande.</p></div></article>
-      <article class="bonus-card"><img src="capas/bonus-5-g.jpg" alt="Capa do bônus Clube da Colheita" loading="lazy" width="480" height="680"><div><span class="n">Bônus 5</span><h3>Clube da Colheita</h3><p>O grupo de avisos e os encontros ao vivo de quem cultiva com a Horta Guiada.</p></div></article>
-    </div>
-    <p class="bonus-total">Os 5 bônus já estão incluídos no Horta o Ano Todo, sem pagar nada a mais.</p>
-  </section>
-
-<section class="wrap largo secao" id="planos" aria-labelledby="titulo-planos" style="padding-top:2rem">
-  <h2 id="titulo-planos" class="centro">Escolha o seu plano</h2>
-  <p class="centro suave">Pagamento único, 12 meses de acesso. Sem mensalidade.</p>
-
-  <div class="planos" style="margin-top:1rem">
-    <article class="plano destaque" aria-labelledby="t-completo">
-      <span class="fita">Recomendado</span>
-      <h3 id="t-completo">Horta o Ano Todo</h3>
-      <p class="suave pequeno" style="margin-top:-0.4rem">Horta Guiada Completo · o mais escolhido</p>
-      <div class="mockup-plano"><img src="mockups/completo.jpg" alt="App Horta Guiada no celular com os 5 bônus" loading="lazy" width="1024" height="1024"><span class="digital">Produto digital · app no celular + PDFs</span></div>
-  <div class="preco"><p class="de">De R$197</p><p class="por"><small>R$</small>29<span class="cent">,90</span></p><p class="suave pequeno">pagamento único · ou parcelado no cartão</p></div>
-      <ul class="lista-plano">
-        <li><span><strong>Todos os projetos</strong> (mais de 10): janela, área de serviço, varanda, quintal, torre e tomate</span></li>
-        <li class="bonus-l"><span><strong>Bônus Horta Sem Abaixar</strong>: a bancada na altura da cintura, com lista de material e montagem</span></li>
-        <li><span>Quiz que escolhe o <strong>projeto ideal</strong> para o seu espaço</span></li>
-        <li><span>Montagem passo a passo e lista de compras</span></li>
-        <li><span>Tela "Hoje": a tarefa de 2 minutos e o calendário de colheita</span></li>
-        <li><span>Calculadora do adubo em colheres e leitura da fitinha de acidez</span></li>
-        <li><span><strong>Doutor da Planta</strong>: folha amarela, bichinho ou limo? Tire uma foto e ele diz o que fazer</span></li>
-        <li><span><strong>Tudo também em PDF para imprimir</strong>: o Guia Completo e o Doutor da Planta com foto de cada problema e o que fazer</span></li>
-        <li><span>Letra grande, botão "Ouvir" e uma pessoa de verdade para tirar dúvidas</span></li>
-        <li class="bonus-l"><span><strong>+ mais 4 bônus:</strong> Primeira Semana Guiada (áudios), Cartão do Vendedor, Receitas da Horta e Clube da Colheita</span></li>
-      </ul>
-      <div class="capas" aria-hidden="true">
-        <img src="capas/bonus-1.jpg" alt=""><img src="capas/bonus-2.jpg" alt=""><img src="capas/bonus-3.jpg" alt=""><img src="capas/bonus-4.jpg" alt=""><img src="capas/bonus-5.jpg" alt="">
-      </div>
-      <a class="btn sol" href="#" data-plano="completo">Quero a horta o ano todo</a>
-    </article>
-
-    <article class="plano basico" aria-labelledby="t-basico">
-      <h3 id="t-basico">Primeira Colheita</h3>
-      <p class="suave pequeno" style="margin-top:-0.4rem">Horta Guiada Básico · para experimentar</p>
-      <div class="mockup-plano"><img src="mockups/basico.jpg" alt="App Horta Guiada no celular com o projeto de pote na janela" loading="lazy" width="1024" height="1024"><span class="digital">Produto digital · app no celular</span></div>
-  <div class="preco"><p class="de">De R$47</p><p class="por"><small>R$</small>4<span class="cent">,99</span></p><p class="suave pequeno">pagamento único</p></div>
-      <ul class="lista-plano">
-        <li><span><strong>3 projetos de janela</strong>, sem bomba: Pote Kratky, Caixa Kratky e Janela de Temperos</span></li>
-        <li><span>Montagem passo a passo e lista de compras</span></li>
-        <li><span>Tela "Hoje": a tarefa de 2 minutos e o calendário de colheita</span></li>
-        <li><span>Calculadora do adubo em colheres e leitura da fitinha de acidez</span></li>
-        <li><span>Letra grande e botão "Ouvir"</span></li>
-        <li><span><strong>Guia em PDF para imprimir</strong>, para quem prefere papel</span></li>
-        <li class="nao"><span>Projetos de varanda, quintal, torre e tomate</span></li>
-        <li class="nao"><span>Doutor da Planta (diagnóstico por foto e PDF com fotos)</span></li>
-        <li class="nao"><span>Os 5 bônus</span></li>
-      </ul>
-      <a class="btn secundario" href="#" data-plano="basico">Quero só experimentar</a>
-    </article>
-  </div>
-
-  <p class="confianca" style="margin-top:1rem"><span>Pagamento seguro na página oficial</span><span>Cartão ou Pix</span><span>Acesso na hora pelo link</span><span>Pessoa de verdade para ajudar</span></p>
-  <div class="cartao garantia" style="margin-top:1rem">
-    <div class="selo"><b>30</b>dias</div>
-    <div><h3>Garantia de 30 dias nos dois planos</h3><p class="pequeno">Use o app por 30 dias. Se não achar fácil, ou simplesmente não gostar, mande uma mensagem e devolvemos todo o seu dinheiro.</p></div>
+    <a href="#planos" class="cta">QUERO COMEÇAR A MINHA</a>
   </div>
 </section>
 
-<section class="wrap secao" style="padding-top:1.6rem">
-  <h2>Perguntas frequentes</h2>
-  <details class="faq"><summary>Qual a diferença entre os dois planos?</summary><p>O Primeira Colheita (Básico) tem 3 projetos pequenos de janela, que não usam bomba. O Horta o Ano Todo (Completo) libera todos os projetos (varanda, quintal, torre, tomate), o Doutor da Planta e os 5 bônus. Se começar pelo Primeira Colheita, dá para passar para o completo depois, dentro do app.</p></details>
-  <details class="faq"><summary>Não sou bom com celular. Vou conseguir?</summary><p>Foi pensado para isso: letra grande, uma tarefa por tela e botão "Ouvir" que lê tudo em voz alta. E se travar, tem uma pessoa para ajudar.</p></details>
-  <details class="faq"><summary>Moro em apartamento. Serve para mim?</summary><p>Serve. Tem projetos para janela, mesa, área de serviço e varanda. No Primeira Colheita, os 3 projetos são de janela ou mesa.</p></details>
-  <details class="faq"><summary>Quanto vou gastar com o material?</summary><p>Depende do projeto. Os menores começam por volta de R$30 a R$60 e o app mostra a estimativa antes de você comprar. Os valores mudam de cidade para cidade.</p></details>
-  <details class="faq"><summary>Preciso entender de hidroponia?</summary><p>Não. O app explica tudo com palavras simples e diz o que fazer em cada dia.</p></details>
-  <details class="faq"><summary>Gasta muita luz? Junta mosquito da dengue?</summary><p>Os projetos de pote e de caixa não usam bomba nem tomada. Nos maiores, a bombinha gasta parecido com uma lâmpada. A água fica fechada e no escuro, então o mosquito não tem como entrar.</p></details>
-  <details class="faq"><summary>É seguro comer?</summary><p>Sim. É a mesma alface que você compra, só que quem decide o que vai na água é você. O app usa adubo próprio para hidroponia, vendido em casa agrícola e na internet, e você não precisa de veneno.</p></details>
-  <details class="faq"><summary>Tem vídeo de graça no YouTube. Por que pagar?</summary><p>O vídeo ensina a montar e depois te deixa sozinho(a). A Horta Guiada acompanha cada dia: diz a tarefa de hoje, faz a conta do adubo em colheres e avisa antes da folha amarelar. É a diferença entre ver uma receita e ter alguém do seu lado na cozinha.</p></details>
-  <details class="faq"><summary>É pagamento único ou mensal?</summary><p>Você paga uma vez e usa por 12 meses. Depois disso, renova só se quiser.</p></details>
-  <details class="faq"><summary>Como recebo o acesso?</summary><p>Logo depois do pagamento chega um link no seu e-mail (e no WhatsApp, se você informar). É só tocar e o app abre no celular.</p></details>
-  <a class="btn sol" href="#planos">Escolher o meu plano</a>
+<!-- 5. MÉTODO + ADUBO -->
+<section data-s="metodo">
+  <div class="wrap">
+    <h2>Monta uma vez. Depois, <em>2 minutos por dia</em></h2>
+    <p class="sub">A raiz bebe direto da água com adubo. Não tem terra nem rega.</p>
+    <div class="metodo">
+      <figure><img src="img/met1.webp" alt="Mãos encaixando a muda no pote" loading="lazy" width="480" height="360"><figcaption><b>1. Monte</b>Uma etapa por tela, com a lista de compras pronta.</figcaption></figure>
+      <figure><img src="img/met2.webp" alt="Colher com adubo sobre a caixa" loading="lazy" width="480" height="360"><figcaption><b>2. Ponha o adubo</b>O app responde em colheres. Nada de grama.</figcaption></figure>
+      <figure><img src="img/met3.webp" alt="Tela do app com a tarefa de hoje" loading="lazy" width="480" height="360"><figcaption><b>3. Siga o “Hoje”</b>Uma tarefa por dia. Às vezes é só olhar.</figcaption></figure>
+      <figure><img src="img/met4.webp" alt="Mulher sorrindo com um maço de alface colhida" loading="lazy" width="480" height="360"><figcaption><b>4. Colha</b>A alface sai em cerca de 40 dias depois da muda.</figcaption></figure>
+    </div>
+    <div class="fases">
+      <figure><img src="img/fase1.webp" alt="Muda pequena" loading="lazy" width="400" height="400"><figcaption><b>Dia 1</b>a muda vai para a água</figcaption></figure>
+      <figure><img src="img/fase2.webp" alt="Alface crescendo" loading="lazy" width="400" height="400"><figcaption><b>Dia 15</b>as folhas abrem</figcaption></figure>
+      <figure><img src="img/fase3.webp" alt="Alface no ponto" loading="lazy" width="400" height="400"><figcaption><b>Dia 40</b>pronta para o prato</figcaption></figure>
+    </div>
+    <div class="sel">
+      <h3>Quanto adubo vai na água?</h3>
+      <p class="sub" style="margin:6px 0 12px">Toque no tamanho da sua caixa.</p>
+      <div class="ops quatro" id="litros"><button type="button" data-v="10">10 L</button><button type="button" data-v="20">20 L</button><button type="button" data-v="40">40 L</button><button type="button" data-v="60">60 L</button></div>
+      <table class="tab" style="margin-top:12px" aria-live="polite"><tbody id="dose"></tbody></table>
+      <small>Colher de chá rasa. Dose de referência para adubo em pó de 3 partes: confira sempre o rótulo do seu.</small>
+    </div>
+    <a href="#planos" class="cta">QUERO SEM FAZER CONTA</a>
+  </div>
 </section>
 
-<div class="barra-cta" id="barra-cta"><div class="wrap"><a class="btn sol" href="#planos">Ver os planos · a partir de R$4,99</a></div></div>
+<!-- 6. APP EM USO -->
+<section class="alt" data-s="app">
+  <div class="wrap">
+    <h2>O app <em>por dentro</em></h2>
+    <p class="sub">Letra grande, uma tarefa por tela e o botão “Ouvir”, que lê tudo em voz alta.</p>
+    <div class="cel-video"><video muted loop playsinline preload="none" poster="video/app_poster.webp" id="vapp" aria-label="Vídeo do app Horta Guiada em uso"><source src="video/app.mp4" type="video/mp4"></video></div>
+    <a href="#planos" class="cta">QUERO USAR O APP</a>
+    <p class="mini">Abre no celular por um link. Não precisa baixar da loja.</p>
+  </div>
+</section>
 
-<footer class="wrap">
-  <p>Horta Guiada © 2026</p>
-  <p>Os resultados dependem do cuidado e do espaço de cada pessoa. Custos de material são estimativas.</p>
-  <p>Produto desenvolvido por DIGITAL MAKER LTDA · CNPJ 57.021.478/0001-15. Proibido copiar ou revender.</p>
+<!-- 7. DOUTOR -->
+<section data-s="doutor">
+  <div class="wrap">
+    <h2>Algo estranho na planta? <em>Doutor da Planta</em></h2>
+    <p class="sub">Compare com a foto e veja o que fazer. Experimente:</p>
+    <div class="dr" id="dr"></div>
+    <div class="res" id="dr-r" aria-live="polite"></div>
+    <a href="#planos" class="cta">QUERO O DOUTOR DA PLANTA</a>
+    <p class="mini">Vem no Completo, no app e em PDF com fotos.</p>
+  </div>
+</section>
+
+<!-- 8. VITRINE -->
+<section class="alt" data-s="projetos">
+  <div class="wrap">
+    <h2>Os 10 projetos <em>do Completo</em></h2>
+    <p class="sub">Cada um com lista de compras e montagem passo a passo.</p>
+    <div class="gal" id="gal"></div>
+    <a href="#planos" class="cta">QUERO OS 10 PROJETOS</a>
+  </div>
+</section>
+
+<!-- 9. PDFs -->
+<section class="vitrines" data-s="pdf">
+  <div class="wrap">
+    <h2>Prefere papel? <em>Vem em PDF também</em></h2>
+    <p class="sub">Páginas reais dos guias e dos bônus, para ler no celular ou imprimir.</p>
+  </div>
+  <div class="loja paginas"><div class="loja-area"><button class="cseta esq" type="button" aria-label="Página anterior">‹</button><button class="cseta dir" type="button" aria-label="Próxima página">›</button><div class="trilho" id="paginas"></div></div></div>
+  <div class="wrap"><a href="#planos" class="cta">QUERO O APP E OS GUIAS</a></div>
+</section>
+
+<!-- 10. EM PÉ -->
+<section class="alt" data-s="empe">
+  <div class="wrap">
+    <h2>Na altura da cintura, <em>sem se abaixar</em></h2>
+    <img class="foto" src="img/empe.webp" alt="Homem cuidando da horta em pé, na varanda" loading="lazy" width="800" height="600">
+    <p>A bancada tem 90 cm. Você planta, cuida e colhe em pé, sem carregar balde nem saco de terra. O bônus <b>Horta Sem Abaixar</b> mostra o material e a montagem.</p>
+  </div>
+</section>
+
+<!-- 11. MITOS + COMPARAÇÃO -->
+<section data-s="comparar">
+  <div class="wrap">
+    <h2>E os vídeos <em>de graça?</em></h2>
+    <p class="sub">Eles ensinam a montar. O cuidado de cada dia fica com você.</p>
+    <table class="tem">
+      <thead><tr><th scope="col"><span aria-hidden="true">&nbsp;</span></th><th scope="col">Vídeo solto</th><th scope="col">Horta Guiada</th></tr></thead>
+      <tbody>
+        <tr><td>Depois de montar</td><td>Acabou o vídeo</td><td>Uma tarefa por dia</td></tr>
+        <tr><td>Adubo</td><td>Gramas e contas</td><td>Colheres</td></tr>
+        <tr><td>Folha amarelou</td><td>Você procura</td><td>Foto, causa e o que fazer</td></tr>
+        <tr><td>Na loja</td><td>Anota do vídeo</td><td>Lista pronta, letra grande</td></tr>
+        <tr><td>Dúvida</td><td>Comentário</td><td>Uma pessoa responde</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 12. FOTOS -->
+<section class="alt vitrines" data-s="fotos">
+  <div class="wrap">
+    <h2>Da sua janela <em>para o seu prato</em></h2>
+    <p class="sub">Arraste para o lado para ver mais.</p>
+  </div>
+  <div class="loja"><div class="loja-area"><button class="cseta esq" type="button" aria-label="Foto anterior">‹</button><button class="cseta dir" type="button" aria-label="Próxima foto">›</button><div class="trilho" id="fotos"></div></div></div>
+  <div class="wrap"><a href="#planos" class="cta">QUERO COLHER EM CASA</a></div>
+</section>
+
+<!-- 13. PARA QUEM + COMO RECEBE -->
+<section data-s="paraquem">
+  <div class="wrap">
+    <h2>Para quem <em>é</em></h2>
+    <ul class="lista ok">
+      <li>Para quem nunca plantou nada e quer começar por um pote na janela</li>
+      <li>Para quem já tentou na terra e desistiu</li>
+      <li>Para quem mora em apartamento</li>
+      <li>Para quem sente as costas ou os joelhos na hora de se abaixar</li>
+      <li>Para quem quer uma ocupação gostosa, sozinho ou com os netos</li>
+    </ul>
+    <h2 style="margin-top:44px">Como você <em>recebe</em></h2>
+    <div class="passos" style="margin-top:18px">
+      <div class="passo"><i>1</i><div><h3>Faça o pagamento</h3><p>Pix ou cartão, em ambiente seguro. Uma vez só.</p></div></div>
+      <div class="passo"><i>2</i><div><h3>Receba o link</h3><p>Chega no seu e-mail assim que o pagamento é aprovado. Se você informar o número, vai no WhatsApp também.</p></div></div>
+      <div class="passo"><i>3</i><div><h3>Toque e comece</h3><p>O app abre no celular e já ajuda você a escolher a horta.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. BÔNUS -->
+<section class="alt" data-s="bonus">
+  <div class="wrap">
+    <h2>5 bônus <em>no Completo</em></h2>
+    <p class="sub">No app e em PDF, liberados junto com o acesso.</p>
+    <div class="bonus"><img src="img/bonus1.webp" alt="Capa do Horta Sem Abaixar" loading="lazy" width="240" height="340"><div><small>BÔNUS 1</small><h3>Horta Sem Abaixar</h3><p>A bancada na altura da cintura, com material e montagem.</p></div></div>
+    <div class="bonus"><img src="img/bonus2.webp" alt="Capa do Primeira Semana Guiada" loading="lazy" width="240" height="340"><div><small>BÔNUS 2</small><h3>Primeira Semana Guiada</h3><p>Um recado para cada um dos 7 primeiros dias.</p></div></div>
+    <div class="bonus"><img src="img/bonus3.webp" alt="Capa do Cartão do Vendedor" loading="lazy" width="240" height="340"><div><small>BÔNUS 3</small><h3>Cartão do Vendedor</h3><p>A lista em letra bem grande, para mostrar no balcão da loja.</p></div></div>
+    <div class="bonus"><img src="img/bonus4.webp" alt="Capa do Receitas da Horta" loading="lazy" width="240" height="340"><div><small>BÔNUS 4</small><h3>Receitas da Horta</h3><p>10 receitas simples com o que você colher.</p></div></div>
+    <div class="bonus"><img src="img/bonus5.webp" alt="Capa do Clube da Colheita" loading="lazy" width="240" height="340"><div><small>BÔNUS 5</small><h3>Clube da Colheita</h3><p>O grupo de avisos e os encontros de quem cultiva com a gente.</p></div></div>
+  </div>
+</section>
+
+<!-- 15. PLANOS -->
+<section id="planos" data-s="planos">
+  <div class="wrap">
+    <h2>Escolha o <em>seu plano</em></h2>
+    <p class="sub">Pagamento único, 12 meses de acesso. Sem mensalidade.</p>
+    <div class="planos" style="margin-top:34px">
+    <div class="plano top">
+      <span class="fita">⭐ RECOMENDADO</span>
+      <img class="mockup" src="img/mockup_caixa_completo.webp" alt="Tudo o que vem no Horta Guiada Completo" loading="lazy" width="1200" height="900">
+      <h3>Horta o Ano Todo</h3>
+      <p class="que">O plano Completo</p>
+      <p class="preco"><small>R$</small> 29,90</p>
+      <p class="unico">pagamento único · Pix ou cartão</p>
+      <ul>
+        <li><b>Os 10 projetos:</b> janela, área de serviço, varanda, quintal, torre e tomate</li>
+        <li><b>App</b> com a tarefa do dia e a data da colheita</li>
+        <li>Lista de compras e montagem passo a passo</li>
+        <li>Adubo calculado em colheres</li>
+        <li><b>Doutor da Planta</b>, com foto de cada problema</li>
+        <li>Guia Completo em PDF para imprimir</li>
+        <li>Uma pessoa de verdade para tirar dúvidas</li>
+        <li class="bn">Horta Sem Abaixar</li>
+        <li class="bn">Primeira Semana Guiada</li>
+        <li class="bn">Cartão do Vendedor</li>
+        <li class="bn">Receitas da Horta</li>
+        <li class="bn">Clube da Colheita</li>
+      </ul>
+      <a class="cta" href="#" data-plano="completo">QUERO O COMPLETO</a>
+      <div class="selos"><span>🔒 Compra segura</span><span>📲 Acesso na hora</span><span>🛡️ 30 dias</span></div>
+    </div>
+    <div class="plano">
+      <img class="mockup" src="img/mockup_caixa_basico.webp" alt="Horta Guiada Básico: o app com 3 projetos de janela" loading="lazy" width="1200" height="900">
+      <h3>Primeira Colheita</h3>
+      <p class="que">O plano Básico</p>
+      <p class="preco"><small>R$</small> 4,99</p>
+      <p class="unico">pagamento único</p>
+      <ul>
+        <li><b>3 projetos de janela</b>, sem bomba</li>
+        <li>App com a tarefa do dia e a data da colheita</li>
+        <li>Lista de compras e montagem passo a passo</li>
+        <li>Adubo calculado em colheres</li>
+        <li>Guia Básico em PDF</li>
+        <li class="nao">Projetos de varanda, quintal, torre e tomate</li>
+        <li class="nao">Doutor da Planta</li>
+        <li class="nao">Os 5 bônus</li>
+      </ul>
+      <button class="cta cinza" id="btn-basico" type="button">QUERO SÓ O BÁSICO</button>
+    </div>
+    </div>
+    <p class="mini">Produto digital: app no celular e guias em PDF. Nada é enviado pelo correio, e o material da horta não está incluído.</p>
+  </div>
+</section>
+
+<!-- 16. GARANTIA + DÚVIDAS -->
+<section class="alt" data-s="garantia">
+  <div class="wrap">
+    <div class="garantia">
+      <div class="selo7"><span><b>30</b>dias de<br>garantia</span></div>
+      <div><h3>Use por 30 dias e decida</h3><p>Não gostou ou não achou fácil? Mande uma mensagem e devolvemos todo o seu dinheiro.</p></div>
+    </div>
+    <h2 style="margin:44px 0 18px">Perguntas <em>frequentes</em></h2>
+    <details><summary>Não sou bom com celular. Vou conseguir?</summary><p>O app tem letra grande, uma tarefa por tela e o botão “Ouvir”, que lê tudo em voz alta. Se travar, tem uma pessoa para ajudar.</p></details>
+    <details><summary>Moro em apartamento. Serve?</summary><p>Serve. Os 3 projetos do Básico são de janela ou mesa. O Completo tem também os de área de serviço e de varanda.</p></details>
+    <details><summary>Quanto gasto com o material?</summary><p>O menor projeto fica entre R$ 30 e R$ 60. O app mostra a estimativa antes de você comprar qualquer coisa. Os valores mudam de cidade para cidade.</p></details>
+    <details><summary>Preciso entender de hidroponia?</summary><p>Não. Hidroponia é só o nome de plantar na água com adubo. O app explica em palavras simples.</p></details>
+    <details><summary>Gasta luz? Junta mosquito da dengue?</summary><p>Os projetos de pote e de caixa Kratky não usam bomba nem tomada. Nos maiores, a bombinha gasta parecido com uma lâmpada. A água fica fechada e no escuro, então o mosquito não tem como entrar.</p></details>
+    <details><summary>É seguro comer?</summary><p>Sim. É alface comum, cultivada na água com adubo próprio para hidroponia, vendido em casa agrícola e na internet. Lave antes de comer, como qualquer verdura.</p></details>
+    <details><summary>É pagamento único ou mensal?</summary><p>Você paga uma vez e usa por 12 meses. Depois, renova só se quiser.</p></details>
+    <details><summary>Como recebo?</summary><p>O link chega no seu e-mail logo depois do pagamento. É só tocar e o app abre no celular.</p></details>
+    <details><summary>Qual a diferença entre os dois planos?</summary><p>O Básico tem 3 projetos pequenos de janela. O Completo tem os 10 projetos, o Doutor da Planta e os 5 bônus.</p></details>
+  </div>
+</section>
+
+<!-- 17. FECHO -->
+<section class="hero" data-s="fecho">
+  <div class="wrap">
+    <h2>Um pote, uma muda <em>e 2 minutos por dia</em></h2>
+    <p class="sub">Comece hoje pela horta mais simples. Daqui a uns 40 dias, a salada é sua.</p>
+    <img class="hero-foto" src="img/fecho.webp" alt="Mulher sorrindo com alface colhida em casa" loading="lazy" width="900" height="900">
+    <a href="#planos" class="cta">QUERO COMEÇAR HOJE</a>
+    <p class="mini">A partir de R$ 4,99 · acesso na hora · 30 dias de garantia</p>
+  </div>
+</section>
+
+<footer>
+  Horta Guiada · Produto digital · Acesso por e-mail<br>
+  Fotos ilustrativas. Os resultados dependem do cuidado, da luz e do espaço de cada pessoa. Custos de material são estimativas.<br>
+  Helena é a personagem que apresenta a Horta Guiada.<br>
+  Produto desenvolvido por DIGITAL MAKER LTDA · CNPJ 57.021.478/0001-15. Proibido copiar ou revender. © 2026
 </footer>
 
-<!-- POP-UP: quem clica no Básico recebe o Completo com desconto -->
-<div class="fundo-popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titulo" aria-hidden="true">
-  <div class="popup">
-    <span class="etiqueta escura" style="align-self:center">Espere! Oferta só desta página</span>
-    <h2 id="popup-titulo">Leve a horta o ano todo com desconto</h2>
-    <p class="centro">Por menos de <strong>R$10 a mais</strong>, você libera <strong>todos os projetos</strong>, o <strong>Doutor da Planta</strong> e os <strong>5 bônus</strong>, incluindo a <strong>Horta Sem Abaixar</strong>.</p>
-    <div class="preco"><p class="de">De R$29,90</p><p class="por"><small>R$</small>14<span style="font-size:1.6rem">,90</span></p></div>
-    <span class="economia">Você economiza R$15</span>
-    <div class="capas" aria-hidden="true"><img src="capas/bonus-1.jpg" alt=""><img src="capas/bonus-2.jpg" alt=""><img src="capas/bonus-3.jpg" alt=""><img src="capas/bonus-4.jpg" alt=""><img src="capas/bonus-5.jpg" alt=""></div>
-    <a class="btn sol" href="#" data-plano="desconto">Sim! Quero o completo por R$14,90</a>
-    <a class="btn link" href="#" data-plano="basico-direto">Não, obrigado. Quero só a Primeira Colheita por R$4,99</a>
+<div class="rodape-cta" id="rodape"><p>A partir de <b>R$ 4,99</b><br>acesso na hora</p><a href="#planos">VER PLANOS</a></div>
+
+<!-- POP-UP do Básico -->
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t">
+  <div class="pop-caixa">
+    <button class="x" type="button" data-fecha aria-label="Fechar">×</button>
+    <h3 id="pop-t">Espera! ✋</h3>
+    <p>O Básico tem <b>só 3 projetos de janela</b> e vem sem o Doutor da Planta.</p>
+    <img src="img/mockup_caixa_completo.webp" alt="" loading="lazy" width="1200" height="900">
+    <p class="pp">Leve o Completo, com 10 projetos e 5 bônus <s>R$ 29,90</s><b>R$ 14,90</b></p>
+    <p>Menos de R$ 10 a mais que o Básico.</p>
+    <a class="cta" href="#" data-plano="desconto">SIM, QUERO O COMPLETO</a>
+    <a class="nao-quero" href="#" data-plano="basico">Não, obrigado. Quero só os 3 projetos.</a>
   </div>
 </div>
 
-<div class="aviso-teste" id="aviso" role="status"></div>
-
-<script>
-(function () {
-  "use strict";
-  // Links do checkout no Digital Hub: preencher quando as 3 ofertas forem cadastradas.
-  var CHECKOUT = {
-    completo: "https://appdigitalhub.com.br/c/450F801A",   // Horta Guiada Completo R$29,90
-    desconto: "https://appdigitalhub.com.br/c/7B88A9E0",   // Horta Guiada Completo (oferta do pop-up) R$14,90
-    basico: "https://appdigitalhub.com.br/c/1C69528F"      // Horta Guiada Básico R$4,99
-  };
-
-  document.addEventListener("click", function (ev) { var m = ev.target.closest("[data-mito]"); if (m) m.classList.add("virado"); });
-  var popup = document.getElementById("popup");
-  var aviso = document.getElementById("aviso");
-  var ultimoFoco = null;
-
-  function comUtm(url) {
-    return url + (url.indexOf("?") < 0 ? "?" : "&") + "sck=site" + (location.search ? "&" + location.search.slice(1) : "");
-  }
-  function irCheckout(chave) {
-    var url = CHECKOUT[chave];
-    if (!url) {
-      aviso.textContent = "Página de teste: o checkout do plano \"" + chave + "\" ainda não foi cadastrado.";
-      aviso.classList.add("mostrar");
-      clearTimeout(irCheckout.t); irCheckout.t = setTimeout(function () { aviso.classList.remove("mostrar"); }, 3500);
-      return;
-    }
-    var destino = comUtm(url);
-    if (window.hgEv) hgEv("checkout", null, { plano: chave });
-    // Marca no Pixel de qual página a pessoa foi para o checkout (CheckoutSite)
-    try { if (window.fbq) fbq("trackCustom", "CheckoutSite", { pagina: "site", plano: chave }); } catch (e) {}
-    setTimeout(function () { location.href = destino; }, 300);
-  }
-  function abrirPopup() {
-    if (window.hgEv) hgEv("popup");
-    ultimoFoco = document.activeElement;
-    popup.classList.add("aberto"); popup.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    popup.querySelector("[data-plano='desconto']").focus();
-  }
-  function fecharPopup() {
-    popup.classList.remove("aberto"); popup.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (ultimoFoco) ultimoFoco.focus();
-  }
-
-  document.addEventListener("click", function (ev) {
-    var b = ev.target.closest("[data-plano]");
-    if (b) {
-      ev.preventDefault();
-      var p = b.getAttribute("data-plano");
-      if (p === "basico") { abrirPopup(); return; }
-      if (p === "basico-direto") { fecharPopup(); irCheckout("basico"); return; }
-      if (p === "desconto") { fecharPopup(); irCheckout("desconto"); return; }
-      irCheckout("completo"); return;
-    }
-    if (ev.target === popup) fecharPopup();
-  });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && popup.classList.contains("aberto")) fecharPopup(); });
-
-  // Barra fixa aparece depois do vídeo e some quando os planos estão na tela.
-  var barra = document.getElementById("barra-cta"), planos = document.getElementById("planos");
-  function barraCta() {
-    var r = planos.getBoundingClientRect(), passou = window.scrollY > window.innerHeight * 1.2;
-    var vendo = r.top < window.innerHeight && r.bottom > 0;
-    var vp = document.querySelector(".vplayer"), rv = vp ? vp.getBoundingClientRect() : null;
-    if (rv && rv.top < window.innerHeight && rv.bottom > 0) vendo = true;
-    barra.classList.toggle("mostrar", passou && !vendo);
-  }
-  window.addEventListener("scroll", barraCta, { passive: true }); barraCta();
-})();
-</script>
+<script src="trilho.js"></script>
+<script src="pagina.js"></script>
 <script src="../video/player.js" defer></script>
 </body>
 </html>
