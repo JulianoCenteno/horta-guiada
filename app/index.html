@@ -135,6 +135,11 @@ p { margin: 0; }
   display: flex; align-items: center; gap: 0.8rem;
 }
 .opcao:hover { border-color: var(--folha); background: var(--broto); }
+.sintomas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.sintoma { display: flex; flex-direction: column; padding: 0; text-align: left; font: inherit; font-weight: 700; color: inherit; background: var(--cartao); border: 2px solid var(--linha); border-radius: 14px; overflow: hidden; cursor: pointer; }
+.sintoma img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+.sintoma span { padding: 0.6rem 0.7rem 0.75rem; font-size: 0.95rem; line-height: 1.3; }
+.sintoma[aria-pressed="true"] { border-color: var(--folha); background: var(--broto); box-shadow: 0 0 0 2px var(--folha); }
 .opcao .marcador { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--tinta-suave); flex: none; }
 .opcao small { display: block; font-weight: 400; color: var(--tinta-suave); font-size: 0.85rem; }
 
@@ -408,12 +413,12 @@ details.faq p { padding: 0 1rem 1rem; }
   ];
 
   var SINTOMAS = [
-    { id: "amarela", t: "Folhas amareladas por igual", causa: "O adubo da água ficou fraco ou a água já está velha.", fazer: ["Meça a acidez com a fitinha.", "Se a água tem mais de 2 semanas, troque toda a água.", "Coloque adubo novo usando a calculadora do app."] },
-    { id: "queimada", t: "Pontas das folhas marrons ou queimadas", causa: "Adubo forte demais ou calor demais.", fazer: ["Complete o reservatório só com água pura, sem adubo.", "Proteja a horta do sol forte do meio-dia.", "Veja de novo daqui a 3 dias."] },
-    { id: "raiz", t: "Raiz marrom com cheiro ruim", causa: "Água parada ou quente, com pouco ar para a raiz.", fazer: ["Veja se a bomba está ligando.", "Troque toda a água do reservatório.", "Cubra o reservatório para não pegar sol.", "Tire as plantas muito doentes para não passar para as outras."] },
-    { id: "murcha", t: "Planta murcha mesmo com água no reservatório", causa: "A água não está chegando na planta ou faz muito calor.", fazer: ["Veja se a bomba está funcionando e se a água corre em todos os canos.", "Procure mangueira dobrada ou entupida.", "Nos dias muito quentes, coloque a horta na sombra à tarde."] },
-    { id: "bicho", t: "Bichinhos nas folhas", causa: "Provavelmente pulgão, comum em horta caseira.", fazer: ["Tire os bichinhos com a mão ou com um pano úmido.", "Lave as folhas com um jato fraco de água.", "Repita a cada 2 dias por uma semana."] },
-    { id: "limo", t: "Limo verde na água ou nos canos", causa: "Luz está entrando na água.", fazer: ["Cubra o reservatório e os canos transparentes.", "Tampe os furos que estão sem planta.", "Na próxima troca de água, lave o limo com escova e água, sem sabão."] }
+    { id: "amarela", foto: "amarela", t: "Folhas amareladas por igual", causa: "O adubo da água ficou fraco ou a água já está velha.", fazer: ["Meça a acidez com a fitinha.", "Se a água tem mais de 2 semanas, troque toda a água.", "Coloque adubo novo usando a calculadora do app."] },
+    { id: "queimada", foto: "queimada", t: "Pontas das folhas marrons ou queimadas", causa: "Adubo forte demais ou calor demais.", fazer: ["Complete o reservatório só com água pura, sem adubo.", "Proteja a horta do sol forte do meio-dia.", "Veja de novo daqui a 3 dias."] },
+    { id: "raiz", foto: "raiz", t: "Raiz marrom com cheiro ruim", causa: "Água parada ou quente, com pouco ar para a raiz.", fazer: ["Veja se a bomba está ligando.", "Troque toda a água do reservatório.", "Cubra o reservatório para não pegar sol.", "Tire as plantas muito doentes para não passar para as outras."] },
+    { id: "murcha", foto: "murcha", t: "Planta murcha mesmo com água no reservatório", causa: "A água não está chegando na planta ou faz muito calor.", fazer: ["Veja se a bomba está funcionando e se a água corre em todos os canos.", "Procure mangueira dobrada ou entupida.", "Nos dias muito quentes, coloque a horta na sombra à tarde."] },
+    { id: "bicho", foto: "pulgao", t: "Bichinhos nas folhas", causa: "Provavelmente pulgão, comum em horta caseira.", fazer: ["Tire os bichinhos com a mão ou com um pano úmido.", "Lave as folhas com um jato fraco de água.", "Repita a cada 2 dias por uma semana."] },
+    { id: "limo", foto: "limo", t: "Limo verde na água ou nos canos", causa: "Luz está entrando na água.", fazer: ["Cubra o reservatório e os canos transparentes.", "Tampe os furos que estão sem planta.", "Na próxima troca de água, lave o limo com escova e água, sem sabão."] }
   ];
 
   var SEMANA = [{"dia": 1, "titulo": "As mudas chegaram na horta", "tarefa": "Conferir cada copinho e tirar a primeira foto", "texto": ["Bom dia! Hoje é um dia especial: as mudas foram para a horta. Parabéns por ter chegado até aqui.", "Hoje a tarefa é só olhar com calma. Passe por cada copinho e veja se a muda está firme, em pé, e se a raiz encosta na água. Se alguma estiver tombada, ajeite com cuidado, segurando pela espuma, nunca pelas folhas.", "Escute a bomba: a água deve estar correndo nos canos. No Kratky e na caixa flutuante, confira se a água encosta no fundo dos copinhos.", "Antes de terminar, tire a primeira foto da horta e guarde no Diário do app. Daqui a 5 semanas você vai olhar para essa foto e sorrir.", "Até amanhã!"]}, {"dia": 2, "titulo": "Murchar um pouco é normal", "tarefa": "Olhar o nível da água sem mexer nas mudas", "texto": ["Bom dia! Se alguma muda amanheceu um pouco murcha, fique tranquilo. É normal no segundo dia. A planta trocou de casa e está se acostumando. Em dois ou três dias ela se levanta.", "A tarefa de hoje é olhar a marca do nível da água. Se baixou, complete só com água pura, sem adubo.", "Uma dica importante: não fique tirando as mudas do lugar para ver a raiz. Cada vez que a gente mexe, a planta leva um susto. Deixe ela trabalhar em paz.", "Se o dia estiver muito quente, nas horas de sol forte, uma sombra leve ajuda as mudas novinhas.", "Até amanhã!"]}, {"dia": 3, "titulo": "A primeira medição da acidez", "tarefa": "Medir a acidez com a fitinha", "texto": ["Bom dia! Hoje você vai fazer a sua primeira medição. Não tem segredo.", "Pegue uma fitinha, mergulhe na água do reservatório por dois segundos e espere trinta segundos. Depois abra o app, toque em Medir a acidez e escolha a cor mais parecida.", "O bom é entre cinco e meio e seis e meio. Se estiver nessa faixa, ótimo: não precisa fazer nada. Se estiver fora, o app diz exatamente quantas gotinhas de corretor usar.", "Anote o número no app ou na folha de anotações. Com o tempo você vai perceber como a sua água se comporta.", "Até amanhã!"]}, {"dia": 4, "titulo": "Raiz branca é raiz feliz", "tarefa": "Olhar as raízes com a lanterna", "texto": ["Bom dia! Hoje vamos conhecer a parte da planta que trabalha escondida: a raiz.", "Com uma lanterna pequena, olhe por baixo de um copinho, sem tirar a muda do lugar. Raiz saudável é branquinha ou creme, e começa a crescer para fora do copinho.", "Se você vir raiz marrom e com cheiro ruim, abra o Doutor da Planta no app. Mas, nos primeiros dias, o normal é ver raiz bonita.", "Aproveite para conferir se a bomba continua ligando sozinha, se você usa timer de tomada.", "Até amanhã!"]}, {"dia": 5, "titulo": "Luz na planta, escuro na água", "tarefa": "Conferir a luz e tampar furos vazios", "texto": ["Bom dia! A planta gosta de luz nas folhas. Mas a água gosta de escuro. Quando entra luz na água, nasce limo verde.", "A tarefa de hoje é dar uma volta na horta e ver se tem algum furo sem planta. Se tiver, tampe com um copinho vazio ou um pedaço de fita escura.", "Veja também se o reservatório está bem tampado e na sombra.", "Repare onde bate o sol ao longo do dia. A alface gosta de sol da manhã. Se o sol da tarde estiver muito forte, uma tela de sombra ajuda.", "Até amanhã!"]}, {"dia": 6, "titulo": "Segunda medição e água nova", "tarefa": "Medir a acidez e completar a água", "texto": ["Bom dia! Hoje é dia de medir a acidez de novo, igual ao terceiro dia. Fitinha na água, trinta segundos, e compare a cor no app.", "Depois, olhe o nível. Nesta fase as plantas começam a beber mais. Complete com água pura até a marca.", "Você deve estar percebendo as folhas novas abrindo no meio da muda. É o sinal de que ela pegou de vez.", "Se tiver netos ou filhos acompanhando pelo Acesso Família, mande uma foto para eles hoje. Eles vão adorar ver o progresso.", "Até amanhã!"]}, {"dia": 7, "titulo": "Uma semana de horta", "tarefa": "Revisar a semana e tirar a segunda foto", "texto": ["Bom dia! Você completou a primeira semana. Isso é uma conquista de verdade: a fase mais delicada da horta já passou.", "Tire a segunda foto e compare com a do primeiro dia, no Diário do app. Repare como as folhas cresceram.", "A partir de agora a rotina fica ainda mais simples. O app continua mostrando a tarefa de cada dia, sempre de dois minutos. A primeira troca completa de água acontece no dia catorze, e o app avisa.", "Se ficou alguma dúvida, toque em Falar com uma pessoa. Estamos aqui.", "Bom trabalho, e até amanhã!"]}];
@@ -434,8 +439,7 @@ details.faq p { padding: 0 1rem 1rem; }
         { dia: 8, texto: "As folhas começaram a abrir", tam: 2 },
         { dia: 15, texto: "Já dá para ver o formato da alface", tam: 3 }
       ],
-      filtro: "todos", recomendado: null, letra: "",
-      familia: [{ nome: "Ana", parentesco: "Filha", desde: "há 5 dias" }]
+      filtro: "todos", recomendado: null, letra: ""
     };
   }
 
@@ -535,9 +539,8 @@ details.faq p { padding: 0 1rem 1rem; }
       var t = tarefaDoDia(dia + n);
       h += '<li><span class="quando">' + esc(quandoTexto(n, somaDias(HOJE, n))) + '</span><span>' + esc(t.t) + '</span></li>';
     }
-    h += '</ul><p class="suave pequeno">Você recebe um lembrete no WhatsApp no dia de cada tarefa.</p></section>';
+    h += '</ul><p class="suave pequeno">Abra o app todo dia: a tarefa aparece nesta tela.</p></section>';
 
-    if (S.familia && S.familia.length) h += '<section class="cartao"><h3>Família acompanhando</h3><p>' + S.familia.map(function (f) { return esc(f.nome) + ' (' + esc(f.parentesco.toLowerCase()) + ')'; }).join(", ") + ' vê a sua horta pelo celular.</p><button class="btn secundario" data-ir="familia" type="button">Acesso Família</button></section>';
     var colhidas = p.plantas, valor = colhidas * S.preco;
     h += '<section class="cartao agua"><h3>Quanto esta colheita vale</h3><p>' + colhidas + ' ' + (p.cultura === "tomate" ? "pés" : "pés de alface") + ' × R$' + S.preco + ' (preço médio no mercado) = <strong>R$' + valor + '</strong></p>' +
       '<p class="suave pequeno">Ajuste o preço que você paga no seu mercado:</p>' +
@@ -558,7 +561,7 @@ details.faq p { padding: 0 1rem 1rem; }
       '<button class="btn secundario" data-ir="adubo" type="button">Calculadora do adubo ' + ICONE_SETA + '</button>' +
       '<button class="btn secundario" data-ir="fita" type="button">Medir a acidez da água ' + ICONE_SETA + '</button>' +
       '<button class="btn secundario" data-ir="projetos" type="button">Ver outros projetos ' + ICONE_SETA + '</button></div>';
-    h += '<p class="suave pequeno">Custos são estimativas de exemplo e mudam de cidade para cidade.</p>';
+    h += '<p class="suave pequeno">Custos são estimativas e mudam de cidade para cidade.</p>';
     return h;
   };
 
@@ -574,7 +577,6 @@ details.faq p { padding: 0 1rem 1rem; }
       (ultimo
         ? (S.inicio ? '<button class="btn" data-ir="hoje" type="button">Ir para Hoje</button>' : '<button class="btn" data-acao="plantei" type="button">' + ICONE_OK + ' Coloquei as mudas</button>')
         : '<button class="btn" data-acao="passo+" type="button">Próxima ' + ICONE_SETA + '</button>') + '</div>';
-    h += '<p class="suave pequeno">No app final cada etapa tem foto real e um vídeo de 30 segundos.</p>';
     return h;
   };
 
@@ -602,7 +604,7 @@ details.faq p { padding: 0 1rem 1rem; }
     }
     h += '<section class="cartao agua" aria-live="polite"><h3>Coloque na água</h3><div>' + linhas.map(function (l) { return '<div class="resultado-colher"><span>' + esc(l[0]) + '<br><span class="suave pequeno">' + esc(l[2]) + '</span></span><strong>' + esc(l[1]) + '</strong></div>'; }).join("") + '</div></section>';
     h += '<section class="cartao"><h3>Como misturar</h3><ol class="passos"><li>Coloque uma parte de cada vez na água do reservatório.</li><li>Mexa bem antes de colocar a próxima.</li><li>Nunca misture as partes puras entre si, fora da água.</li><li>Depois de 1 hora, meça a acidez com a fitinha.</li></ol></section>';
-    h += '<p class="suave pequeno">Doses de exemplo. No app final, você escolhe a marca do seu adubo e o app usa a dose do rótulo.</p>';
+    h += '<p class="suave pequeno">Dose de referência para hidroponia caseira. Se o rótulo do seu adubo mostrar outra dose, siga o rótulo.</p>';
     return h;
   };
   function fracao(n) {
@@ -625,17 +627,17 @@ details.faq p { padding: 0 1rem 1rem; }
       else if (i < 3) h += '<section class="cartao alerta" aria-live="polite"><span class="etiqueta" style="background:var(--alerta)">Ácida demais</span><h2>Acidez ' + FITA[i].ph + ': precisa subir</h2><ol class="passos"><li>Pingue algumas gotas do corretor de acidez "para subir" (pH+) no reservatório.</li><li>Mexa bem e espere 1 hora.</li><li>Meça de novo com outra fitinha.</li></ol></section>';
       else h += '<section class="cartao alerta" aria-live="polite"><span class="etiqueta" style="background:var(--alerta)">Pouco ácida</span><h2>Acidez ' + FITA[i].ph + ': precisa baixar</h2><ol class="passos"><li>Pingue algumas gotas do corretor de acidez "para baixar" (pH−) no reservatório.</li><li>Mexa bem e espere 1 hora.</li><li>Meça de novo com outra fitinha.</li></ol></section>';
     }
-    h += '<p class="suave pequeno">No app final você também pode tirar foto da fitinha e o app lê a cor sozinho.</p>';
+    h += '<p class="suave pequeno">Ficou em dúvida entre duas cores? Olhe a fitinha na luz do dia, perto da janela.</p>';
     return h;
   };
 
   telas.doutor = function () {
-    if (basico()) return '<h1>Doutor da Planta</h1><p>Tire uma foto da folha ou da raiz e veja a causa provável e o que fazer agora.</p>' + cartaoCompleto("Libere o Doutor da Planta") + '<button class="btn secundario" data-ir="fita" type="button">Medir a acidez da água</button>';
-    var h = '<h1>Doutor da Planta</h1><p>Tire uma foto da folha ou da raiz e veja o que fazer.</p>';
-    h += '<section class="cartao"><label class="btn" for="foto-doutor" style="cursor:pointer">Tirar ou escolher uma foto</label><input id="foto-doutor" type="file" accept="image/*" style="position:absolute;left:-9999px">' +
-      (S.fotoDoutor ? '<img src="' + S.fotoDoutor + '" alt="Foto da planta enviada" style="border-radius:12px;max-height:240px;object-fit:cover;width:100%">' : "") + '</section>';
-    h += '<section class="cartao"><h3>' + (S.fotoDoutor ? "O que você está vendo na planta?" : "Ou escolha o que você está vendo") + '</h3><p class="suave pequeno">No app final a foto é analisada sozinha. Neste protótipo, escolha abaixo.</p><div class="opcoes">' +
-      SINTOMAS.map(function (s) { return '<button class="opcao" type="button" data-acao="sintoma" data-id="' + s.id + '"><span class="marcador" aria-hidden="true"' + (S.sintoma === s.id ? ' style="background:var(--folha);border-color:var(--folha)"' : "") + '></span>' + esc(s.t) + '</button>'; }).join("") + '</div></section>';
+    if (basico()) return '<h1>Doutor da Planta</h1><p>Compare a sua planta com as fotos e veja a causa provável e o que fazer agora.</p>' + cartaoCompleto("Libere o Doutor da Planta") + '<button class="btn secundario" data-ir="fita" type="button">Medir a acidez da água</button>';
+    var h = '<h1>Doutor da Planta</h1><p>Toque na foto mais parecida com a sua planta e veja o que fazer.</p>';
+    h += '<section class="cartao"><h3>O que você está vendo na planta?</h3><div class="sintomas">' +
+      SINTOMAS.map(function (s) { return '<button class="sintoma" type="button" data-acao="sintoma" data-id="' + s.id + '" aria-pressed="' + (S.sintoma === s.id) + '"><img src="../site/img/dr/' + s.foto + '.webp" alt="" width="300" height="300"><span>' + esc(s.t) + '</span></button>'; }).join("") + '</div></section>';
+    h += '<section class="cartao"><h3>Quer comparar com calma?</h3><p>Coloque aqui a foto da sua planta. Ela fica grande na tela, para você comparar com as fotos acima.</p><label class="btn secundario" for="foto-doutor" style="cursor:pointer">' + (S.fotoDoutor ? "Trocar a foto" : "Colocar a foto da minha planta") + '</label><input id="foto-doutor" type="file" accept="image/*" style="position:absolute;left:-9999px">' +
+      (S.fotoDoutor ? '<img src="' + S.fotoDoutor + '" alt="Foto da sua planta" style="border-radius:12px;max-height:340px;object-fit:contain;width:100%">' : "") + '</section>';
     if (S.sintoma) {
       var s = SINTOMAS.filter(function (x) { return x.id === S.sintoma; })[0];
       h += '<section class="cartao hoje" id="resposta-doutor" aria-live="polite"><span class="etiqueta sol">Resposta</span><h2>' + esc(s.t) + '</h2><p><strong>Causa provável:</strong> ' + esc(s.causa) + '</p><h3>O que fazer agora</h3><ol class="passos">' + s.fazer.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ol>' +
@@ -652,21 +654,29 @@ details.faq p { padding: 0 1rem 1rem; }
     h += '<div class="album">' + S.diario.slice().reverse().map(function (e) {
       return '<figure class="foto" style="margin:0"><div class="img">' + (e.img ? '<img src="' + e.img + '" alt="Foto da horta no dia ' + e.dia + '">' : mudinha(e.tam || 1)) + '</div><p><strong>Dia ' + e.dia + '</strong><br>' + esc(e.texto) + '</p></figure>';
     }).join("") + '</div>';
-    h += '<button class="btn secundario" data-acao="compartilhar" type="button">Mandar o álbum para a família</button>';
-    h += '<button class="btn secundario" data-ir="familia" type="button">Convidar a família para acompanhar</button>';
+    h += '<button class="btn secundario" data-ir="familia" type="button">Contar para a família</button>';
     return h;
   };
+
+  // Contato de suporte. Se um dia tiver WhatsApp, trocar aqui e no cartão "Falar com uma pessoa".
+  var SUPORTE = "digitalmaker23@gmail.com";
+  function linkSuporte(assunto, texto) { return "mailto:" + SUPORTE + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(texto); }
+  function linkZap(texto) { return "https://wa.me/?text=" + encodeURIComponent(texto); }
+  function noticiaHorta() {
+    var p = projeto(S.projetoId), d = Math.max(1, diaDaHorta());
+    return S.inicio ? "Olha a minha horta! Hoje é o dia " + d + " da minha " + p.nome + ", com " + p.plantas + " " + rotuloPlantas(p) + "." : "Estou montando uma horta em casa: " + p.nome + ", com " + p.plantas + " " + rotuloPlantas(p) + ".";
+  }
 
   telas.ajuda = function () {
     var h = '<h1>Ajuda</h1>';
     h += '<section class="cartao"><h2>Tudo em PDF, para imprimir</h2><p>Prefere papel? Os mesmos passos do app, em letra grande' + (basico() ? '.' : ', e o Doutor da Planta com foto de cada problema.') + '</p><div class="btns">' +
       (basico() ? '<a class="btn secundario" href="../produtos/horta-guiada-guia-basico.pdf" target="_blank" rel="noopener">Guia da Primeira Colheita (PDF)</a>'
         : '<a class="btn secundario" href="../produtos/horta-guiada-guia-completo.pdf" target="_blank" rel="noopener">Guia Completo (PDF)</a><a class="btn secundario" href="../produtos/horta-guiada-doutor-da-planta.pdf" target="_blank" rel="noopener">Doutor da Planta com fotos (PDF)</a>') + '</div></section>';
-    h += '<section class="cartao verde"><h2>Falar com uma pessoa</h2><p>Nossa equipe responde pelo WhatsApp de segunda a sábado, das 8h às 18h.</p><button class="btn" data-acao="whatsapp" type="button">Abrir conversa no WhatsApp</button></section>';
+    h += '<section class="cartao verde"><h2>Falar com uma pessoa</h2><p>Nossa equipe responde por e-mail. Conte o que está acontecendo e, se puder, mande uma foto da planta.</p><a class="btn" href="' + esc(linkSuporte("Ajuda com a minha horta", "Olá! Preciso de ajuda com a minha horta.\n\nProjeto: " + projeto(S.projetoId).nome + (S.inicio ? "\nDia da horta: " + Math.max(1, diaDaHorta()) : "") + "\n\nO que está acontecendo:\n")) + '">Escrever um e-mail</a><p class="suave pequeno">O botão não abriu? Escreva para <strong style="overflow-wrap:anywhere">' + SUPORTE + '</strong></p><button class="btn secundario" data-acao="copiar-suporte" type="button">Copiar o e-mail</button></section>';
     h += '<section class="cartao"><h2>Primeira Semana Guiada</h2><p>Os recados dos 7 primeiros dias da horta.</p><button class="btn secundario" data-ir="semana" type="button">Abrir os recados</button></section>';
-    h += '<section class="cartao hoje"><span class="etiqueta sol">Novidade todo mês</span><h2>Horta Guiada Plus</h2><p>' + (tem("plus") ? 'Projeto do Mês, Desafio, lembretes e encontros ao vivo.' : 'Lembretes no WhatsApp, Doutor da Planta sem limite e um projeto novo todo mês.') + '</p><button class="btn" data-ir="plus" type="button">' + (tem("plus") ? 'Abrir o Plus' : 'Conhecer o Plus') + '</button></section>';
+    h += '<section class="cartao hoje"><span class="etiqueta sol">Novidade todo mês</span><h2>Horta Guiada Plus</h2><p>' + (tem("plus") ? 'Projeto do Mês, Desafio, lembretes e encontros ao vivo.' : 'Lembretes no WhatsApp e um projeto novo todo mês.') + '</p><button class="btn" data-ir="plus" type="button">' + (tem("plus") ? 'Abrir o Plus' : 'Conhecer o Plus') + '</button></section>';
     h += '<section class="cartao"><h2>Guias extras</h2><p>Ervas e chás, horta de inverno e outros projetos.</p><button class="btn secundario" data-ir="loja" type="button">Ver os guias</button></section>';
-    h += '<section class="cartao"><h2>Acesso Família</h2><p>Filhos e netos acompanham a horta pelo celular deles.</p><button class="btn secundario" data-ir="familia" type="button">Ver quem acompanha</button></section>';
+    h += '<section class="cartao"><h2>Contar para a família</h2><p>Mande no WhatsApp como está a sua horta hoje.</p><button class="btn secundario" data-ir="familia" type="button">Escrever a mensagem</button></section>';
     h += '<h2>Perguntas comuns</h2>';
     var faq = [
       ["Esqueci de fazer a tarefa ontem. E agora?", "Sem problema. Faça hoje. Um dia sem olhar não estraga a horta."],
@@ -682,30 +692,12 @@ details.faq p { padding: 0 1rem 1rem; }
 
 
   telas.familia = function () {
-    var fam = S.familia || [], vagas = 2 - fam.length, p = projeto(S.projetoId);
-    var h = '<button class="btn secundario" data-volta="1" type="button">' + ICONE_VOLTA + ' Voltar</button>';
-    h += '<span class="etiqueta">Acesso Família</span><h1>A família acompanhando a sua horta</h1>';
-    h += '<p>Até 2 pessoas da família acompanham a horta pelo celular delas. Elas não precisam pagar nada.</p>';
-    h += '<section class="cartao verde"><h3>O que a família vê</h3><ul class="passos">' +
-      '<li>A tarefa do dia e se você já fez</li><li>O álbum de fotos da horta, semana a semana</li><li>O aviso quando a colheita estiver perto</li><li>Podem marcar a tarefa como feita, quando ajudarem</li></ul></section>';
-    h += '<section class="cartao"><h3>Quem já acompanha</h3>';
-    if (!fam.length) h += '<p class="suave">Ninguém ainda. Convide abaixo.</p>';
-    h += fam.map(function (f, i) {
-      return '<div class="linha-info"><span><strong>' + esc(f.nome) + '</strong><br><span class="suave pequeno">' + esc(f.parentesco) + (f.desde ? ' · acompanha ' + esc(f.desde) : ' · convite enviado') + '</span></span><span><button class="btn-topo" type="button" data-acao="fam-remover" data-i="' + i + '">Remover</button></span></div>';
-    }).join("");
-    h += '<p class="suave pequeno">' + (vagas > 0 ? 'Você ainda pode convidar ' + vagas + (vagas === 1 ? ' pessoa.' : ' pessoas.') : 'As 2 vagas estão ocupadas.') + '</p></section>';
-    if (vagas > 0) {
-      h += '<section class="cartao"><h3>Convidar alguém</h3><form id="form-familia" class="btns">' +
-        '<label for="fam-nome" class="suave">Nome</label><input class="campo" id="fam-nome" autocomplete="off" required>' +
-        '<label for="fam-par" class="suave">Quem é</label><select class="campo" id="fam-par"><option>Filho ou filha</option><option>Neto ou neta</option><option>Marido ou esposa</option><option>Irmão ou irmã</option><option>Outra pessoa</option></select>' +
-        '<button class="btn" type="submit">Criar convite</button></form></section>';
-    }
-    if (S.conviteTexto) {
-      h += '<section class="cartao hoje" aria-live="polite"><span class="etiqueta sol">Convite pronto</span><p>' + esc(S.conviteTexto) + '</p><button class="btn" type="button" data-acao="fam-copiar">Copiar e mandar no WhatsApp</button></section>';
-    }
+    var h = '<button class="btn secundario" data-volta="1" type="button">' + ICONE_VOLTA + ' Voltar</button><h1>Contar para a família</h1>';
+    h += '<p>A mensagem já está pronta. Toque no botão e escolha para quem mandar.</p>';
+    h += '<section class="cartao hoje"><span class="etiqueta sol">Sua mensagem</span><p>' + esc(noticiaHorta()) + '</p><a class="btn" href="' + esc(linkZap(noticiaHorta())) + '" target="_blank" rel="noopener">Mandar no WhatsApp</a><button class="btn secundario" data-acao="noticia-copiar" type="button">Copiar a mensagem</button></section>';
+    h += '<p class="suave">Quer mandar foto também? Na conversa do WhatsApp, toque no clipe ou na câmera e escolha a foto da sua horta.</p>';
     return h;
   };
-
 
   telas.semana = function () {
     var d = Math.max(1, Math.min(7, S.semanaDia || Math.min(7, Math.max(1, diaDaHorta())))), x = SEMANA[d - 1];
@@ -828,7 +820,7 @@ details.faq p { padding: 0 1rem 1rem; }
     var h = '<button class="btn secundario" data-volta="1" type="button">' + ICONE_VOLTA + ' Voltar</button><span class="etiqueta sol">Horta Guiada Plus</span>';
     if (!tem("plus")) {
       h += '<h1>A sua horta com novidade todo mês</h1><p>O app já guia a sua horta. O Plus vai além:</p>';
-      h += '<section class="cartao verde"><ul class="passos"><li><strong>Doutor da Planta sem limite</strong> de fotos</li><li><strong>Lembrete no WhatsApp</strong> no dia certo de cada cuidado</li><li><strong>Projeto do Mês</strong>: um projeto novo e fácil todo mês</li><li><strong>Desafio do Mês</strong>, com recado em áudio</li><li><strong>Encontro ao vivo</strong> mensal para tirar dúvidas, com gravação</li></ul></section>';
+      h += '<section class="cartao verde"><ul class="passos"><li><strong>Lembrete no WhatsApp</strong> no dia certo de cada cuidado</li><li><strong>Projeto do Mês</strong>: um projeto novo e fácil todo mês</li><li><strong>Desafio do Mês</strong>, com recado em áudio</li><li><strong>Encontro ao vivo</strong> mensal para tirar dúvidas, com gravação</li></ul></section>';
       h += '<section class="cartao"><h2>Este mês: ' + esc(PLUS_MES.nome) + '</h2><p>' + esc(PLUS_MES.resumo) + '</p></section>';
       h += '<div class="btns">' + botaoCompra(COMPRA.plusMensal, "Quero o Plus") + '</div><p class="suave pequeno">Cancela quando quiser. O app continua funcionando sem o Plus.</p>';
       return h + formCodigo("plus");
@@ -839,9 +831,9 @@ details.faq p { padding: 0 1rem 1rem; }
     h += '<section class="cartao"><h2>Desafio do Mês</h2><p>Usar a sua colheita em 3 pratos diferentes.</p>' + PLUS_MES.desafio.map(function (d, i) {
       return '<button class="opcao" type="button" data-acao="desafio" data-i="' + i + '"><span class="marcador" aria-hidden="true"' + (feitos[i] ? ' style="background:var(--folha);border-color:var(--folha)"' : "") + '></span><span><strong>Dia ' + d[0] + ':</strong> ' + esc(d[1]) + '</span></button>';
     }).join("") + '<button class="btn secundario" type="button" data-acao="ouvir-desafio">Ouvir o recado do desafio</button></section>';
-    h += '<section class="cartao verde"><h2>Lembretes no WhatsApp</h2><p>' + (S.lembretes ? '<strong>Ligados.</strong> Os avisos chegam no seu celular só quando tiver algo para fazer. Para parar, responda PARAR.' : 'Receba um aviso curto no dia certo: trocar a água, medir a acidez, colher.') + '</p>' + (S.lembretes ? '' : '<button class="btn" type="button" data-acao="lembretes">Ligar lembretes no WhatsApp</button>') + '</section>';
+    var cli = {}; try { cli = JSON.parse(localStorage.getItem("hg_cliente") || "{}") || {}; } catch (e) {}
+    h += '<section class="cartao verde"><h2>Lembretes no WhatsApp</h2><p>Um aviso curto no dia certo: trocar a água, medir a acidez, colher. Para ligar, mande o pedido para a nossa equipe.</p><a class="btn" href="' + esc(linkSuporte("Quero os lembretes do Plus", "Olá! Quero ligar os lembretes do Horta Guiada Plus.\n\nNome: " + (cli.nome || S.nome || "") + "\nWhatsApp: " + (cli.whatsapp || "") + "\nHorta: " + projeto(S.projetoId).nome + (S.inicio ? "\nPlantada em: " + new Date(S.inicio).toLocaleDateString("pt-BR") : ""))) + '">Pedir os lembretes</a><p class="suave pequeno">Se preferir, escreva para <strong style="overflow-wrap:anywhere">' + SUPORTE + '</strong></p></section>';
     h += '<section class="cartao"><h2>Encontros ao vivo</h2><p>Um encontro por mês para tirar dúvidas. O link chega no WhatsApp no dia. As gravações aparecem aqui.</p><p class="suave pequeno">Nenhuma gravação ainda.</p></section>';
-    h += '<section class="cartao"><h2>Doutor da Planta sem limite</h2><p>Tire quantas fotos quiser.</p><button class="btn secundario" data-ir="doutor" type="button">Abrir o Doutor da Planta</button></section>';
     return h;
   };
 
@@ -887,20 +879,9 @@ details.faq p { padding: 0 1rem 1rem; }
       S.quizI = 1; salvar(); desenhar();
     });
     var fd = document.getElementById("foto-doutor");
-    if (fd) fd.addEventListener("change", function () { lerFoto(fd, function (u) { S.fotoDoutor = u; S.sintoma = null; desenhar(); aviso("Foto recebida. Agora escolha o que você vê."); }); });
+    if (fd) fd.addEventListener("change", function () { lerFoto(fd, function (u) { S.fotoDoutor = u; S.sintoma = null; desenhar(); aviso("Foto pronta. Agora compare com as outras."); }); });
     var fdi = document.getElementById("foto-diario");
     if (fdi) fdi.addEventListener("change", function () { lerFoto(fdi, function (u) { S.diario.push({ dia: Math.max(1, diaDaHorta()), texto: "Foto de hoje", img: u }); desenhar(); aviso("Foto guardada no diário."); }); });
-    var ff = document.getElementById("form-familia");
-    if (ff) ff.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var nome = document.getElementById("fam-nome").value.trim(), par = document.getElementById("fam-par").value;
-      if (!nome) return;
-      S.familia = S.familia || [];
-      if (S.familia.length >= 2) { aviso("As 2 vagas já estão ocupadas."); return; }
-      S.familia.push({ nome: nome, parentesco: par });
-      S.conviteTexto = "Oi, " + nome + "! Estou com uma horta em casa e quero que você acompanhe pelo celular. Toque no link para entrar: horta-guiada.app/familia (link de exemplo)";
-      desenhar(); aviso("Convite criado.");
-    });
     document.querySelectorAll(".form-codigo").forEach(function (fc) {
       fc.addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -993,15 +974,12 @@ details.faq p { padding: 0 1rem 1rem; }
         break;
       case "vendedor": abrirVendedor(); break;
       case "copiar-lista": copiar("Lista de compras: " + p.nome + "\n" + listaCompras(p).map(function (x) { return "- " + x; }).join("\n"), "Lista copiada. Cole no WhatsApp."); break;
-      case "compartilhar": copiar("Olha a minha horta! Hoje é o dia " + Math.max(1, diaDaHorta()) + " da minha " + p.nome + ".", "Mensagem copiada. Cole no WhatsApp da família."); break;
-      case "whatsapp": aviso("No app final, este botão abre o WhatsApp do suporte."); break;
+      case "copiar-suporte": copiar(SUPORTE, "E-mail copiado."); break;
       case "exemplo": var l = S.letra; S = estadoExemplo(); S.letra = l; historico = []; ir("hoje", true); break;
       case "semana-dia": S.semanaDia = Number(alvo.getAttribute("data-d")); desenhar(); break;
       case "ouvir-semana": falar(document.getElementById("texto-semana").innerText); break;
-      case "fam-remover": S.familia.splice(Number(alvo.getAttribute("data-i")), 1); S.conviteTexto = null; desenhar(); break;
-      case "fam-copiar": copiar(S.conviteTexto, "Convite copiado. Cole no WhatsApp."); break;
+      case "noticia-copiar": copiar(noticiaHorta(), "Mensagem copiada."); break;
       case "desafio": S.desafio = S.desafio || {}; var di = alvo.getAttribute("data-i"); S.desafio[di] = !S.desafio[di]; desenhar(); if (S.desafio[di]) aviso("Muito bem! Mais um passo do desafio."); break;
-      case "lembretes": S.lembretes = true; desenhar(); aviso("Lembretes ligados. A mensagem de boas-vindas chega no WhatsApp."); break;
       case "ouvir-desafio": falar("Desafio do mês. Neste mês, a meta é colher a sua primeira bandeja de microverdes e usar em três pratos diferentes. No dia cinco, monte a primeira bandeja. No dia quinze, colha e use no primeiro prato. No dia vinte, monte a segunda bandeja, com outra semente. E no fim do mês, mande a foto do seu prato preferido no encontro ao vivo. Vamos juntos!"); break;
       case "em-breve": aviso("A compra por aqui abre em breve. Fale com a gente em Ajuda."); break;
       case "filtro": S.filtro = alvo.getAttribute("data-f"); desenhar(); break;
